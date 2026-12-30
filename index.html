@@ -2286,7 +2286,14 @@ body #edZoom .zoomTop{margin-inline:-5px!important}
 
 @media(max-width:760px){body select:is(#linkKind,#materialPick,#sampleStyle,#leftSet,#rightSet,#style,#part,#cFormat27){height:42px!important;min-height:42px!important;max-height:none!important}}
 
-</style><style id="tutorial111">body #toast.toast,body.isEdition.withNear27 #toast.toast{bottom:auto!important;height:fit-content;max-height:min(30vh,12em);overflow:auto;line-height:1.5}#hbTour27 #t27Lead{overflow-wrap:anywhere}#hbTour27 #t27List button{min-width:0;white-space:normal;overflow-wrap:anywhere}#hbTour27 #t27List button span{white-space:nowrap}@media(max-width:480px){body.isEdition #edition .edhead #help27 .t27Badge{display:inline-flex!important;font-size:9px!important;padding:2px 3px!important;min-width:0!important;line-height:12px;height:auto;margin:0}body.isEdition #edition .edhead #help27{gap:3px!important;padding-inline:6px!important}}@media(max-width:355px){body.isEdition #edition .edhead #irFollowBtn27 svg{display:none!important}body.isEdition #edition .edhead #irFollowBtn27,body.isEdition #edition .edhead>#sampleBtn27,body.isEdition #edition .edhead #allDown27{font-size:12px!important}body.isEdition #edition .edhead>#sampleBtn27{left:46%!important}body.isEdition #edition .edhead #help27{padding-inline:4px!important}body.isEdition #edition .edhead .edbrand h1{font-size:17px!important}}</style></head>
+</style><style id="tutorial111">body #toast.toast,body.isEdition.withNear27 #toast.toast{bottom:auto!important;height:fit-content;max-height:min(30vh,12em);overflow:auto;line-height:1.5}#hbTour27 #t27Lead{overflow-wrap:anywhere}#hbTour27 #t27List button{min-width:0;white-space:normal;overflow-wrap:anywhere}#hbTour27 #t27List button span{white-space:nowrap}@media(max-width:480px){body.isEdition #edition .edhead #help27 .t27Badge{display:inline-flex!important;font-size:9px!important;padding:2px 3px!important;min-width:0!important;line-height:12px;height:auto;margin:0}body.isEdition #edition .edhead #help27{gap:3px!important;padding-inline:6px!important}}@media(max-width:355px){body.isEdition #edition .edhead #irFollowBtn27 svg{display:none!important}body.isEdition #edition .edhead #irFollowBtn27,body.isEdition #edition .edhead>#sampleBtn27,body.isEdition #edition .edhead #allDown27{font-size:12px!important}body.isEdition #edition .edhead>#sampleBtn27{left:46%!important}body.isEdition #edition .edhead #help27{padding-inline:4px!important}body.isEdition #edition .edhead .edbrand h1{font-size:17px!important}}</style><style id="quickPreviewStyle27">
+#edZoom #edView[data-wait27]{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#edZoom #edView[data-wait27]::before{content:"";width:10px;height:10px;display:inline-block;box-sizing:border-box;border-radius:50%;border:1.6px solid #d6a185;border-top-color:#932410;animation:quickPreview27 1s linear infinite}
+@keyframes quickPreview27{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#edZoom #edView[data-wait27]::before{animation:none}}
+@media(max-width:380px){#edZoom #edView[data-wait27]::before{display:none}}
+</style>
+</head>
 <body class="isEdition wx-boot"><header><div class="wrap">
 <div class="logo">
   <svg viewBox="0 0 55 60" aria-hidden="true" fill="none" stroke="#a32416" stroke-width="2.3" stroke-linejoin="round">
@@ -20938,16 +20945,83 @@ function demoBoard(canvas,item,images,mode,area,act,back,initial=null){
  if(area===$('edBig'))area.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(baseMode&&kind!=='open')returnCover();else next()}};
  redraw();sync()
 }
-async function edExpand(i,m='both',initial=null,rising=false){
- fullIndex=(i+BUNDLE.length)%BUNDLE.length;fullMode=m;window.syncPick?.();let j=fullIndex,item=BUNDLE[j];
- let src=await galleryOriginal(item);if(j!==fullIndex||m!==fullMode)return;
- let area=$('edBig');if(area.firstElementChild)stopMotion(area.firstElementChild);
- const canvas=editionView(src.images,item,m,true);
- area.replaceChildren(canvas);area.style.background=m==='pieces'?'#e6ddd2':'';
- demoBoard(canvas,item,src.images,m,area,$('edView'),$('edBack'),initial);WXGallery.register(canvas,item,m,area);
- 
- if(!$('edZoom').open)$('edZoom').showModal();window.wxRoute40?.preview();window.fitUX?.player();
- if(rising&&!reduceMedia.matches)canvas.animate([{opacity:0},{opacity:1}],{duration:280,easing:'cubic-bezier(.18,.82,.26,1)'})
+// 模板的指令和小图随页面到达。合成原图在后台继续，导出始终走 galleryOriginal。
+let quickPreviewTicket27=0;
+function stopQuickPreview27(){
+  ++quickPreviewTicket27;
+  const area=$('edBig');delete area.dataset.loading27;area.removeAttribute('aria-busy');
+  $('edView').removeAttribute('data-wait27');$('edTitle').removeAttribute('data-quick27');
+}
+$('edZoom').addEventListener('close',()=>{if(!$('edZoom').open)stopQuickPreview27()});
+function edExpand(i,m='both',initial=null,rising=false,unseal=false){
+ const dialog=$('edZoom'),area=$('edBig'),act=$('edView'),back=$('edBack');
+ const j=fullIndex=(i+BUNDLE.length)%BUNDLE.length,item=BUNDLE[j],stamp=++quickPreviewTicket27;
+ fullMode=m;window.syncPick?.();
+ if(area.firstElementChild)stopMotion(area.firstElementChild);
+ demoControllers.delete(area);
+ let wantOpen=!!unseal;
+ const label=({both:'拆红包',details:'领取详情',bubble:'聊天气泡',pieces:'单看挂件'})[m];
+ const kind=initial||({both:'open',details:'small',pieces:'pieces',bubble:'chat'})[m];
+ const preview=cv(1053,({both:2320,details:1989,bubble:550,pieces:1179})[m]);
+ const current=()=>stamp===quickPreviewTicket27&&dialog.open&&fullIndex===j&&fullMode===m&&area.firstElementChild===preview;
+ const poster=initialPaint27[item.id],support=m==='both'&&kind==='open';
+ if(support&&poster){
+   preview.style.background="var(--nameplate) center/100% 100% no-repeat,url("+poster+") center/100% 100% no-repeat";
+ }else if(m==='bubble'&&poster){
+   preview.style.background='url('+poster+') center bottom/100% 421.818% no-repeat';
+ }else{
+   const old=$('edpic'+item.id),paper=old?.querySelector('canvas');
+   if(paper&&edMode===m&&!old.dataset.preparing&&!old.classList.contains('quickArt27'))ctx(preview).drawImage(paper,0,0,preview.width,preview.height);
+   else{
+     const g=ctx(preview);g.fillStyle='#fcf5e9';g.fillRect(0,0,preview.width,preview.height);
+     words(g,'正在载入'+label+'…',526,preview.height*.47,45,'#99401c',500);
+     words(g,'现在可以复制提示词',526,preview.height*.47+69,32,'#856958',400)
+   }
+ }
+ area.replaceChildren(preview);area.style.background=m==='pieces'?'#e6ddd2':'';
+ area.dataset.state=preview.dataset.state=kind;area.dataset.loading27='true';area.setAttribute('aria-busy','true');area.setAttribute('aria-expanded',String(kind==='small'||kind==='tall'));
+ preview.setAttribute('aria-label',item.name+' · '+label);
+ $('edTitle').textContent=variantKey(item)+' '+item.name+' · '+label;
+ $('edTitle').dataset.quick27='true';
+ for(const bt of $('edScenes').children){const on=bt.dataset.scene===m;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',String(on))}
+ back.hidden=true;back.onclick=null;act.removeAttribute('aria-expanded');act.dataset.wait27='true';
+ function queuedLabel(){
+   act.textContent=wantOpen?'正在打开…':support?'点开红包':'正在载入…';
+   area.setAttribute('aria-label',item.name+' · '+act.textContent+'，可先复制提示词');
+   act.title=wantOpen?'再点一次取消打开':support?'高清图载入后自动打开':'正在准备画面';
+ }
+ const tap=()=>{if(!current()||!support)return;wantOpen=!wantOpen;queuedLabel()};
+ area.onclick=act.onclick=tap;area.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();area.onclick?.()}};
+ queuedLabel();
+ if(!dialog.open)dialog.showModal();
+ window.wxRoute40?.preview();
+ if(support)WXGallery.register(preview,item,m,area);else WXGallery.revisit();
+ window.fitUX?.player();
+ function finishWait(){
+   delete area.dataset.loading27;area.removeAttribute('aria-busy');act.removeAttribute('data-wait27');act.removeAttribute('title');$('edTitle').removeAttribute('data-quick27')
+ }
+ galleryOriginal(item).then(src=>{
+   if(!current())return;
+   let canvas=preview;
+   if(support){
+     preview.style.background='';
+   }else{
+     canvas=editionView(src.images,item,m,true);area.replaceChildren(canvas)
+   }
+   finishWait();demoBoard(canvas,item,src.images,m,area,act,back,initial);
+   if(!support)WXGallery.register(canvas,item,m,area);
+   window.fitUX?.player();
+   if(rising&&!reduceMedia.matches)canvas.animate([{opacity:0},{opacity:1}],{duration:280,easing:'cubic-bezier(.18,.82,.26,1)'});
+   if(wantOpen&&support)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(current()&&area.dataset.state==='open')demoControllers.get(area)?.move('small')
+   }))
+ }).catch(err=>{
+   if(stamp!==quickPreviewTicket27||!dialog.open||fullIndex!==j||fullMode!==m)return;
+   finishWait();area.dataset.loading27='error';act.textContent='重新加载';act.title='原图暂时无法载入，可以先复制提示词';
+   area.setAttribute('aria-label',item.name+' · 重新加载，仍可复制提示词');
+   area.onclick=act.onclick=()=>edExpand(j,m,initial,rising,wantOpen);
+   console.warn('预览未完成',item.id,err?.message)
+ })
 }
 let activeRoll=null;
 const initialPaint27={"A01":"static/4eebe61f4324e6afb69e5ae4ade9ae95.webp","A02":"static/ad95bfd4c223bc5c62d60238aabe11db.webp","A03":"static/7706cb8a0b5ac051e7fb440646545267.webp","A04":"static/98904fd2af22ed0c49e2f5ce12b21d84.webp","A05":"static/d2ed927c8d28c0253e3ad6672a4b0406.webp","A06":"static/b240048c139953c4d3dc5bce0b0a096f.webp","B01":"static/c99b2cd05fa02eb5784e337a165c25fa.webp","B02":"static/f5a5ba0ccb26603ea2f0beb8433674f2.webp","B04":"static/7573f28f645147a38abfe1268301c175.webp","B05":"static/ac292005b17f97bae7a3f83989e682ed.webp","B06":"static/c970bd66d388f9f3136bbd7c28f18e5c.webp","B07":"static/5f9fedbb5f4c9a0079ee8ad5d23dec5a.webp","B08":"static/aa50df8a6d11217154d447065fccbaa5.webp","C01":"static/e18b75088f19f5f36f09b3fa9422208c.webp","C02":"static/232919498a8eb97911994c7ba5a93819.webp","C03":"static/e2642b811be1001cf795102f55622bbf.webp","C04":"static/88accf3df0dc19bc492d668a88469ff8.webp","C05":"static/85eceef687f26593edbe5f9565eca61c.webp","C06":"static/47989cdd1d3416d2ac52144ec207aa4a.webp","C07":"static/84c784d1c4d6f1ebedd1955c8a3cae6e.webp","D01":"static/5e2ab0df1723defdca8763d7c3e3df10.webp","D02":"static/e9a5eae7f828fa22e9aeee3f4022b36e.webp","D03":"static/afbb387d97aa8d12e4bb0c46ceb3810d.webp","D04":"static/c9969f906fb8e02b63166c96043ae6e1.webp","D05":"static/9e5107c0188fb0daf5594bcaf6870d38.webp","D07":"static/d5660e5408f3703810c059beff33d1ea.webp","E02":"static/f07f28992fc0978690bcf577893c4e0a.webp","E06":"static/8a1db732d2e96c3d502038590f2d980a.webp","E07":"static/702634d4f50e96baa6e13932f199ab31.webp","E08":"static/0aefc8ab780060f7d2e54b8c1054adcd.webp","F01":"static/14b685fc1dc63ae72a88afffc9879570.webp","F02":"static/2b289974040184cfbd7939af13c93021.webp","F04":"static/f34fbb21510e5f71c0a96f6ef837c2ee.webp","F06":"static/7a35eb1005844e7d7848c603ea36afbc.webp","F07":"static/4a0d96b81a49e4337300a38d190883f3.webp","G01":"static/54893b866261adce8cfbe0f4d848a251.webp","G04":"static/e826364dcb44a5e36bb0708809d251bf.webp","G05":"static/43b2d257a35de5ba219ec70ff7460427.webp","G07":"static/42501897ee6b268d6bfd4b2e4a1abdc8.webp","G08":"static/341bed7282aa130b6812d8555fe42e23.webp","H01":"static/1a871cd60c4e5a0aca3b75719de8077c.webp","H02":"static/a09b712b6abee838b66a84ff8aa40834.webp","H03":"static/e58d1a4bc5aade69f0300e2a31bcc00a.webp","H04":"static/c92f40cb5b8acb5f6998c27c74a8f32d.webp","H05":"static/6748111beb08b5a3c735095a54baf412.webp","H06":"static/3e04a4574f015272b6996a3ea8586788.webp","H07":"static/d4238475a1545e473bdbc7e1a2e6a8ab.webp","I01":"static/1c4b758fc95a49b4a0aef3277fcf8a99.webp","I03":"static/4d5adbef7deeba57b404aa96a4e93929.webp","I04":"static/b0062a7945400336454c58f38fbfda58.webp","I05":"static/8704d9212e832bb872032ee80d4107c7.webp","I06":"static/fdf8e75e39ac0c876c8235375cb0322f.webp","I08":"static/af7c8312722efbd364f67ae8b01c442e.webp","J02":"static/b3d520681aa33b025d679415d826ab14.webp","J03":"static/a291f7305c1f53b452696d1c5f1503d8.webp","J04":"static/c023234025f1efa597de3f88f0a8b4a9.webp","J06":"static/fc5cfbe6be8cea97cded4ff5d568c003.webp","J08":"static/4372e87dc43551cb0520245b0eb5f001.webp","K02":"static/94e108953c1f04ef6c7e4852010bd03f.webp","K03":"static/a18d1cc07724d23de9b6643f4556863d.webp","K05":"static/b1523ecc3d39d2a9ff68c53321edb415.webp","K07":"static/4795a779f249277761bede81b25c95a9.webp","K08":"static/d208ab1e248a3722cab8b1aab192a73f.webp","L01":"static/f6ec92f2f99a4b685736e72a480f3e5e.webp","L02":"static/df1f04fcc6329344f45e75d205457b10.webp","L04":"static/1f5d9a5c0ec8f07b1c749a0c8845fb95.webp","L05":"static/0612217e39529106971315b5f72869a8.webp","L06":"static/1c579f50d04c896694e950feaf8a6316.webp","L08":"static/61d65438be964b53ab17768e0677155a.webp","M01":"static/16410153f7a17091ed7da0edb6d34a2a.webp","M02":"static/728ba472a83c0fe8a733d610b6abd85d.webp","M03":"static/222b6485a9139b82949f33667870baac.webp","M04":"static/b238261ccf135e0107a19037d0ff24e2.webp","M05":"static/aa9b045e952442085c9632e1c002221d.webp","M06":"static/a6bbcead8990790462db64db9da873f7.webp","M07":"static/7fa45d17c3edacdb9de0886a291fa999.webp","M08":"static/73bbb35cb084196e15fbe0e86755592a.webp","N01":"static/b1ef00f55e5b3cfa035767dbdbadc686.webp","N02":"static/a2f2c2b357865aec1ca6bb643590b9d8.webp","N03":"static/581ef6cb2b9522462e58f391527f300a.webp","N04":"static/ba5ab4b61aeb0d57bf6e1673823d7b4d.webp","N05":"static/94b9e77def532b373f2439f560394d7f.webp","N06":"static/60b8b7ffc1489b5f129acf1111f28df7.webp","O01":"static/8b2c86c133350a8aef434b04376eaec8.webp","O02":"static/e2fb4f8d2d0d3580f161dd272fcd87b9.webp","O03":"static/935a34479128ff11c72ac9b3ff99784a.webp","O04":"static/5e9634904e774b02b51e04e2673be806.webp","O05":"static/fa3f87d9ba8a84cc2a3b00e71d569f41.webp","O06":"static/acacae6f4661f98f465e42e6acf71b17.webp","O07":"static/70de7d2e267af9e1686bb6cfdaf37c93.webp","O08":"static/23fdf546b71e43287838fd70ab419312.webp","P01":"static/608794a4714bbff386c79042f8b40fb2.webp","P02":"static/bcd21f42e558f2cabe02277db62d53c3.webp","P03":"static/eb687af87a8fa58bf37aa77a1795a5e2.webp","P04":"static/8c03e84a4a3dbb51a8454f7ae854e0bf.webp","P05":"static/8c5cae98d1f65e229fd5fa418bf6bea2.webp","P06":"static/a17bbbe425c521f701eee17014a5a662.webp","P07":"static/f0d55888aeb706cb6f244c2297480e2f.webp","P08":"static/9499896fa54000ed1364e95bad00ff68.webp","Q01":"static/c709f1b1ba1c9970913032a6a94a9c0e.webp","Q02":"static/33ce0c75573b42c15e4df43a62c38fc3.webp","Q03":"static/a5c5ed9ba3ffe19b308872166139f915.webp","Q04":"static/ff3994cb9cf06ead1d102938bb887f63.webp","Q08":"static/8573cfdcefac1d0c5b6bdba56f890475.webp","R01":"static/9525c2f6524d7d37e2167b5dba3293bb.webp","R02":"static/3d60d985feab1be015f309134fcad78a.webp","R04":"static/4d148a069c319c8c1cb7c02e8b37365e.webp","R06":"static/14f6517f046fe310a75ad7a22dbfa315.webp","R07":"static/d9d7780f6902efc63c3e7d1d96a4ded2.webp","R08":"static/f9158e6f2d5039269763992b1fb8663e.webp","S01":"static/4128dc794babff5e1d2ebfe07325b8a0.webp","S02":"static/495d022f8ce1b76dbc2b5dbfcb3d6ec2.webp","S03":"static/9c8bea5d077c51f17945a953f8700f20.webp","S04":"static/a9db041bdb9778408ab3cb2c35f258a3.webp","S05":"static/2052ae9075369b6f3a2776f231254476.webp","S06":"static/b39be7b2d2e8c56cdf93fa3e671ca1ac.webp","T01":"static/3e5c547895054a11ff69203962d6e18a.webp","T02":"static/b75cf01b67944bf9288ff16c9593113b.webp","T03":"static/095c58d6d27c3ed7631ca8d0a4ecb572.webp","T04":"static/646a32729c33514840a408db06108471.webp","T05":"static/a28e54ce36f5300dc7eab3acff7faf79.webp","T06":"static/5f8bbc67a9836eb35c87af651edb32ce.webp","T07":"static/0d9612d2cb396e79d0f187dcd45a4f3e.webp","T08":"static/1591ec82344ab0f33a975c7ca6642478.webp","T09":"static/3d0643002ede9e020fab3ad86f883e31.webp","T10":"static/aeaae31275553d1adb84e32a5b9646a6.webp","T11":"static/2dc192ca9913ab86a1dcd0e192ff19e3.webp","T12":"static/997c394049f6e1854653241d925f6a68.webp","T13":"static/319d3e7f60049f9104680fa09ffb94bc.webp","T14":"static/e199441462450d7903881ffaff325dad.webp","T15":"static/3a61ce3cd05aa4ffe8671d08069a209b.webp","T16":"static/7c4c3d91ce70c01d97c24e253ceeb5ce.webp","T17":"static/1c4896eb9631947ab8fb88521e5c3d04.webp","T18":"static/ecc6c9ea8abd31e8c2ac960799f9ee66.webp","T19":"static/25e707b667c0d64ecf41b44c63c1ba2e.webp","T20":"static/f60cb6081719537a2c64381bb97ab6b0.webp"};
@@ -25690,7 +25764,7 @@ window.wxStudio=(()=>{
 
 ;window.fitUX=(()=>{
 const by=id=>document.getElementById(id),one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),nav=by('uxNav'),dock=by('uxDock'),grid=by('edgrid'),btn=by('styleBtn'),fly=by('styleFly'),small=matchMedia('(max-width:675px)'),mob=matchMedia('(max-width:760px)'),more=by('uxMore');
-let list=[],limit=8,win=false,watchScroll=0,version=0,emptyBefore,uiReady=false,sel=null;
+let list=[],limit=8,win=false,watchScroll=0,emptyBefore,uiReady=false,sel=null;
 const put=(node,s)=>{if(node&&node.textContent!==s)node.textContent=s};
 const showFly=on=>{fly.hidden=!on;btn.setAttribute('aria-expanded',String(on));if(on){fly.scrollTop=0;fly.style.maxHeight=Math.max(150,innerHeight-nav.getBoundingClientRect().bottom-14)+'px'}};
 btn.onclick=()=>showFly(fly.hidden);
@@ -25759,15 +25833,10 @@ function player(){
 by('uxSound').onclick=()=>{WXGallery.toggleAudio(BUNDLE[fullIndex].id);player()};
 by('uxPause').onclick=()=>{const id=BUNDLE[fullIndex].id;WXGallery.pauseOne(id,!WXGallery.player(id).paused);player()};
 by('uxAssets').onclick=()=>{const id=BUNDLE[fullIndex].id;if(wxMedia==='still')by('edZoom').close();by('edpic'+id).closest('.edcard').querySelector('.minor27>button:last-child').click()};
-by('edZoom').addEventListener('close',()=>{++version;WXGallery.revisit()});
-async function view(card,unseal){
- const item=BUNDLE.find(o=>o.id===card.querySelector('input').value);if(!item)return;
- const ticket=++version;card.classList.add('uxBusy');card.setAttribute('aria-busy','true');
- try{
- await galleryOriginal(item);if(version!==ticket||by('edition').hidden||card.hidden)return;
- await edExpand(BUNDLE.indexOf(item),unseal?'both':edMode);
- if(unseal&&ticket===version&&by('edZoom').open){await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));if(version===ticket&&BUNDLE[fullIndex]===item&&by('edBig').dataset.state==='open')demoControllers.get(by('edBig'))?.move('small')}
- }catch(e){alertError(e)}finally{card.classList.remove('uxBusy');card.removeAttribute('aria-busy')}
+by('edZoom').addEventListener('close',()=>WXGallery.revisit());
+function view(card,unseal){
+ const item=BUNDLE.find(o=>o.id===card.querySelector('input').value);if(!item||card.hidden||by('edition').hidden)return;
+ try{edExpand(BUNDLE.indexOf(item),unseal?'both':edMode,null,false,unseal)}catch(e){alertError(e)}
 }
 grid.addEventListener('click',e=>{
  const card=e.target.closest('.edcard');if(!card)return;
@@ -26534,7 +26603,7 @@ document.addEventListener('focusin',e=>{if(!host.contains(e.target))reset()});
 document.addEventListener('keydown',e=>{ignoreFocus=false;if(e.key==='Escape'&&!panel.hidden){e.preventDefault();reset()}},true);
 window.addEventListener('resize',position,{passive:true});window.addEventListener('blur',reset);
 })();
-</script><!--wxRelease27-dialog--><dialog id="rl27" aria-labelledby="rl27-title"><div class="rl27-head"><div><strong>红包小帮手</strong><h2 id="rl27-title">更新记录</h2></div><button type="button" aria-label="关闭更新记录" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div id="rl27-list" tabindex="0" role="region" aria-label="按日期倒序排列的发布记录"><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.1</span></div><h3>跟着动图，把指令发给 Agent</h3><dl><dt>看清复制和粘贴</dt><dd>安装、三视图、静态、GIF 和视频教程都从网页复制开始，接着演示在 Agent 的输入框中粘贴、发送和查看结果。</dd><dt>先练习，再制作</dt><dd>单栏对话里可以练习添加参考图、粘贴完整指令、发送和查看示例回复。练习只在本地运行。</dd><dt>按顺序跟着做</dt><dd>动图默认连续播放，可以暂停、回看或按章节跳转。开启减少动态效果时默认暂停。每段都保留文字说明。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.0</span></div><h3>跟着动图做第一款红包</h3><dl><dt>看动图，跟着点</dt><dd>右上角「使用教程」先显示 GIF。六个章节共 18 段，可暂停、回放、拖动进度或放大查看。想看原来的说明，点「文字教程」。</dd><dt>试着给 Agent 发一条消息</dt><dd>复制安装指令，发给能生成图片的 Agent。再用 A01「开门见喜」练习附图、粘贴和发送。练习只在本地运行，不上传照片，不消耗模型额度。</dd><dt>把自己的作品做完</dt><dd>从安装 Skill、制作三视图到静态、GIF、视频红包，逐步演示改图、重新裁剪、上传挂件、保留声音和整套导出。</dd><dt>选好就能用</dt><dd>先切换静态图、GIF 或视频，点开红包即可复制这一款的提示词。多选时点底部「使用所选」。工作区整套导出前可以核对清单，随时返回编辑。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.0.0</span></div><h3>红包小帮手上线</h3><dl><dt>先挑喜欢的风格</dt><dd>首发 20 组、136 款红包。A、H、M、T 四组标了金色小星，点开红包就能看领取效果。浏览长列表时，点右下角的箭头可回到顶部。</dd><dt>同一款，三种玩法</dt><dd>每款都有静图、GIF 和视频，配好 408 条提示词。可以跨组多选，再从红包旁边下载示例或复制提示词。</dd><dt>换成自己的角色</dt><dd>从照片制作手绘或 3D 搪胶三视图。把生成的素材带回「做自己的红包」，按画面裁剪、预览和导出。</dd><dt>关注阿真Irene</dt><dd>点页顶「关注阿真Irene」查看二维码，了解后续更新。</dd></dl></article></div></dialog><script>;(function installRelease27(){
+</script><!--wxRelease27-dialog--><dialog id="rl27" aria-labelledby="rl27-title"><div class="rl27-head"><div><strong>红包小帮手</strong><h2 id="rl27-title">更新记录</h2></div><button type="button" aria-label="关闭更新记录" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div id="rl27-list" tabindex="0" role="region" aria-label="按日期倒序排列的发布记录"><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.1</span></div><h3>跟着动图，把指令发给 Agent</h3><dl><dt>网页版选款</dt><dd>点开模板即可复制提示词。高清图加载时也能选款、切换样式，或先回到 Agent 里粘贴指令。</dd><dt>看清复制和粘贴</dt><dd>安装、三视图、静态、GIF 和视频教程都从网页复制开始，接着演示在 Agent 的输入框中粘贴、发送和查看结果。</dd><dt>先练习，再制作</dt><dd>单栏对话里可以练习添加参考图、粘贴完整指令、发送和查看示例回复。练习只在本地运行。</dd><dt>按顺序跟着做</dt><dd>动图默认连续播放，可以暂停、回看或按章节跳转。开启减少动态效果时默认暂停。每段都保留文字说明。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.0</span></div><h3>跟着动图做第一款红包</h3><dl><dt>看动图，跟着点</dt><dd>右上角「使用教程」先显示 GIF。六个章节共 18 段，可暂停、回放、拖动进度或放大查看。想看原来的说明，点「文字教程」。</dd><dt>试着给 Agent 发一条消息</dt><dd>复制安装指令，发给能生成图片的 Agent。再用 A01「开门见喜」练习附图、粘贴和发送。练习只在本地运行，不上传照片，不消耗模型额度。</dd><dt>把自己的作品做完</dt><dd>从安装 Skill、制作三视图到静态、GIF、视频红包，逐步演示改图、重新裁剪、上传挂件、保留声音和整套导出。</dd><dt>选好就能用</dt><dd>先切换静态图、GIF 或视频，点开红包即可复制这一款的提示词。多选时点底部「使用所选」。工作区整套导出前可以核对清单，随时返回编辑。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.0.0</span></div><h3>红包小帮手上线</h3><dl><dt>先挑喜欢的风格</dt><dd>首发 20 组、136 款红包。A、H、M、T 四组标了金色小星，点开红包就能看领取效果。浏览长列表时，点右下角的箭头可回到顶部。</dd><dt>同一款，三种玩法</dt><dd>每款都有静图、GIF 和视频，配好 408 条提示词。可以跨组多选，再从红包旁边下载示例或复制提示词。</dd><dt>换成自己的角色</dt><dd>从照片制作手绘或 3D 搪胶三视图。把生成的素材带回「做自己的红包」，按画面裁剪、预览和导出。</dd><dt>关注阿真Irene</dt><dd>点页顶「关注阿真Irene」查看二维码，了解后续更新。</dd></dl></article></div></dialog><script>;(function installRelease27(){
  const modal=document.getElementById('rl27'),area=document.getElementById('rl27-list'),close=modal.querySelector('button');
  let trigger;
  function open(ev){
