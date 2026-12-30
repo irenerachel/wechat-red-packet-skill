@@ -28,91 +28,79 @@
   "items": [
     {
       "id": "install",
-      "title": "复制 GitHub 安装指令",
+      "title": "从网页复制安装指令，粘贴到 Agent 输入框",
       "short": "安装 Skill",
-      "duration": 7,
+      "duration": 8.1,
       "steps": [
         {
-          "title": "在首页点「复制安装指令」",
-          "text": "找到「新手教程」里的第 01 步。已安装 Skill 的用户可以跳过。",
+          "title": "在网页上点「复制安装指令」",
+          "text": "看到「已复制」后，打开能生图的 Agent，推荐 Codex。",
           "start": 0,
-          "end": 3.4
+          "end": 3.25
         },
         {
-          "title": "看到「已复制」，切到 Codex",
-          "text": "在对话框粘贴并发送，Agent 会从 GitHub 获取并安装 Skill。",
-          "start": 3.4,
-          "end": 7
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 3.25,
+          "end": 8.1
         }
       ],
       "gif": "install.gif",
       "mp4": "install.mp4",
       "poster": "install.webp",
       "captions": "install.vtt",
-      "gifBytes": 967625,
-      "videoBytes": 576086,
+      "gifBytes": 1249114,
+      "mp4Bytes": 948458,
       "section": 0,
-      "label": "复制安装指令",
-      "hint": "展开首页的「新手教程」，在第 01 步点「复制安装指令」。",
-      "detail": "出现「已复制」后，打开能生图的 Agent。已经安装过，可以直接看下一章。",
+      "label": "复制，粘贴到 Agent",
+      "hint": "在首页点「复制安装指令」，切到能生图的 Agent，点输入框粘贴。",
+      "detail": "强烈推荐 Codex，也可用支持生图和安装 Skill 的 Antigravity。Mac 按 Command + V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
       "key": "install",
       "chapterNumber": 0
     },
     {
       "id": "agent-install",
-      "title": "把安装指令发给 Agent",
-      "short": "安装对话",
-      "duration": 15.25,
+      "title": "核对指令，发送并查看安装结果",
+      "short": "安装 Skill",
+      "duration": 9.7,
       "steps": [
         {
-          "title": "在 Agent 里新建对话",
-          "text": "首选能生图的 Codex，也可用 Antigravity。安装时无需附图。",
+          "title": "整条安装指令已经粘贴好了",
+          "text": "看清仓库名 wechat-red-packet-skill，这一步只发文字。",
           "start": 0,
-          "end": 3.2
+          "end": 3.45
         },
         {
-          "title": "复制安装指令",
-          "text": "点网页第 01 步的「复制安装指令」。已有指令时，直接粘贴即可。",
-          "start": 3.2,
-          "end": 6
+          "title": "点输入框右下角的发送箭头",
+          "text": "Agent 会从 GitHub 读取项目并安装。等待它确认结果。",
+          "start": 3.45,
+          "end": 5.9
         },
         {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
-        },
-        {
-          "title": "核对仓库名称，再点发送",
-          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
-          "start": 9.05,
-          "end": 11.8
-        },
-        {
-          "title": "安装是否成功",
-          "text": "核对 136 款模板、408 条提示词和 272 张挂件，缺失时请 Agent 重新检查。",
-          "start": 11.8,
-          "end": 15.25
+          "title": "看 Agent 回复，确认已安装",
+          "text": "核对 136 款模板、408 条提示词和 272 张挂件。已装好就能发照片。",
+          "start": 5.9,
+          "end": 9.7
         }
       ],
       "gif": "agent-install.gif",
       "mp4": "agent-install.mp4",
       "poster": "agent-install.webp",
       "captions": "agent-install.vtt",
-      "gifBytes": 896693,
-      "mp4Bytes": 611318,
+      "gifBytes": 378224,
+      "mp4Bytes": 281995,
       "section": 0,
-      "label": "在 Agent 里安装",
-      "hint": "强烈推荐 Codex，也可以使用能生成图片并安装 Skill 的 Antigravity。",
-      "detail": "新建对话，粘贴整段安装指令，点发送。等 Agent 确认安装成功，再把照片发给它。按提示重启或新开对话。",
+      "label": "发送，确认安装",
+      "hint": "确认输入框里有完整的 GitHub 地址和安装要求，再点发送箭头。",
+      "detail": "这一次只发文字。等 Agent 确认安装成功，按提示刷新或新开对话。已经装好就直接开始做三视图。",
       "key": "install",
       "chapterNumber": 1
     },
     {
       "id": "views",
-      "title": "选择画风，复制三视图指令",
+      "title": "选画风，附上照片并粘贴三视图指令",
       "short": "角色三视图",
-      "duration": 13.2,
+      "duration": 18.95,
       "steps": [
         {
           "title": "打开首页的「手绘」",
@@ -133,86 +121,80 @@
           "end": 7.6
         },
         {
-          "title": "点右下角「复制三视图指令」",
-          "text": "用自己的照片或角色参考图，无需保存示例角色。",
+          "title": "复制手绘三视图指令",
+          "text": "看到「已复制」，回到刚才的 Agent 对话。",
           "start": 7.6,
-          "end": 10
+          "end": 10.85
         },
         {
-          "title": "切回同一个 Agent",
-          "text": "附上自己的参考图，再粘贴指令。三视图满意后记得保存。",
-          "start": 10,
-          "end": 13.2
+          "title": "在 Agent 里附上照片或正面角色图",
+          "text": "点输入框旁的加号，选择清晰照片。也可以把图片拖进对话。",
+          "start": 10.85,
+          "end": 14.1
+        },
+        {
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 14.1,
+          "end": 18.95
         }
       ],
       "gif": "views.gif",
       "mp4": "views.mp4",
       "poster": "views.webp",
       "captions": "views.vtt",
-      "gifBytes": 1330532,
-      "videoBytes": 1152381,
+      "gifBytes": 2164969,
+      "mp4Bytes": 1798146,
       "section": 1,
-      "label": "选画风，取指令",
-      "hint": "选手绘或 3D 搪胶，复制自己喜欢的那一版。",
-      "detail": "示例使用手绘版。在首页点「3D 搪胶」可以复制另一种画风。已有三视图可跳到喜欢的红包类型。",
+      "label": "附照片，粘贴指令",
+      "hint": "选好画风，点「复制三视图指令」。回到 Agent，点「＋」附上照片，再粘贴整段指令。",
+      "detail": "演示用手绘版。想要玩偶质感，选「3D 搪胶」后再复制。已有三视图可以直接选款。",
       "key": "views",
       "chapterNumber": 0
     },
     {
       "id": "agent-views",
-      "title": "发角色图，保存一张三视图",
-      "short": "发图做三视图",
-      "duration": 15.25,
+      "title": "发送指令，检查并保存三视图",
+      "short": "角色三视图",
+      "duration": 11,
       "steps": [
         {
-          "title": "先附上照片或 IP 图",
-          "text": "用清晰的正面照片或卡通角色图。练习里只用示例图，不会真正上传。",
+          "title": "核对图片和刚粘贴的指令",
+          "text": "照片和三视图指令在同一条消息里。",
           "start": 0,
-          "end": 3.2
+          "end": 4.75
         },
         {
-          "title": "复制三视图指令",
-          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
-          "start": 3.2,
-          "end": 6
-        },
-        {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
-        },
-        {
-          "title": "核对附件和指令，再一起发送",
-          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
-          "start": 9.05,
-          "end": 11.8
+          "title": "点输入框右下角的发送箭头",
+          "text": "后面在同一个对话里继续，方便 Agent 沿用之前的形象。",
+          "start": 4.75,
+          "end": 7.2
         },
         {
           "title": "保存三视图",
-          "text": "确认正面、侧面和背面是同一个角色，保存后选款时还要再附上。",
-          "start": 11.8,
-          "end": 15.25
+          "text": "确认三张是同一角色，后面做红包时再把这张图附上。",
+          "start": 7.2,
+          "end": 11
         }
       ],
       "gif": "agent-views.gif",
       "mp4": "agent-views.mp4",
       "poster": "agent-views.webp",
       "captions": "agent-views.vtt",
-      "gifBytes": 1057964,
-      "mp4Bytes": 702698,
+      "gifBytes": 2700108,
+      "mp4Bytes": 1152107,
       "section": 1,
-      "label": "发图，保存三视图",
-      "hint": "附上自己的照片或角色图，把三视图指令粘贴到刚才的对话。",
-      "detail": "确认正面、正侧面和背面的造型、配色、比例一致，再把图存好。后面提交选款指令时还要附上它。",
+      "label": "发送，保存三视图",
+      "hint": "看到照片缩略图和三视图指令在同一条消息里，再点发送。",
+      "detail": "检查正面、正侧面和背面的比例、服装与配色。保存这张图，做红包时还要一起附上。",
       "key": "views",
       "chapterNumber": 1
     },
     {
       "id": "still",
-      "title": "单款复制静态图提示词",
+      "title": "选静态图，附上三视图并粘贴提示词",
       "short": "静态图",
-      "duration": 12.2,
+      "duration": 17.05,
       "steps": [
         {
           "title": "先切换到「静态图」",
@@ -227,86 +209,80 @@
           "end": 5.7
         },
         {
-          "title": "点放大预览底部的「复制提示词」",
-          "text": "请 Agent 交付无字主封面和两张透明挂件。",
+          "title": "点「复制提示词」",
+          "text": "看到「已复制」，回到刚才的 Agent 对话。",
           "start": 5.7,
-          "end": 9
+          "end": 8.95
         },
         {
-          "title": "看到「已复制」，切回同一个 Agent",
-          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
-          "start": 9,
+          "title": "在 Agent 里附上上一步保存的三视图",
+          "text": "确认输入框里已经出现三视图的缩略图，别只发文字。",
+          "start": 8.95,
           "end": 12.2
+        },
+        {
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 12.2,
+          "end": 17.05
         }
       ],
       "gif": "still.gif",
       "mp4": "still.mp4",
       "poster": "still.webp",
       "captions": "still.vtt",
-      "gifBytes": 1781752,
-      "videoBytes": 1139445,
+      "gifBytes": 1870130,
+      "mp4Bytes": 1521293,
       "section": 2,
-      "label": "选款，复制指令",
-      "hint": "点「静态图」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
-      "detail": "「全部」默认复制视频指令。做静态图时，请先切到「静态图」。",
+      "label": "选款，附图粘贴",
+      "hint": "选「静态图」，点开 A01 的画面，再点「复制提示词」。回到 Agent 附上三视图，粘贴指令。",
+      "detail": "先选好格式，再复制对应的整套指令。这里要附上一步生成的三视图。",
       "key": "still",
       "chapterNumber": 0
     },
     {
       "id": "agent-still",
-      "title": "附上三视图，收齐三份静态素材",
-      "short": "静态图对话",
-      "duration": 15.25,
+      "title": "发送静态图指令，保存三份素材",
+      "short": "静态红包",
+      "duration": 11,
       "steps": [
         {
-          "title": "先附上角色三视图",
-          "text": "回到同一个 Agent 对话。把上一步保存的三视图再附上。",
+          "title": "核对图片和刚粘贴的指令",
+          "text": "长指令可以上下滚动查看。确认格式、款号和附件无误。",
           "start": 0,
-          "end": 3.2
+          "end": 4.75
         },
         {
-          "title": "复制静态图整套指令",
-          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
-          "start": 3.2,
-          "end": 6
+          "title": "点输入框右下角的发送箭头",
+          "text": "后面在同一个对话里继续，方便 Agent 沿用之前的形象。",
+          "start": 4.75,
+          "end": 7.2
         },
         {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
-        },
-        {
-          "title": "核对附件和指令，再一起发送",
-          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
-          "start": 9.05,
-          "end": 11.8
-        },
-        {
-          "title": "保存三份文件",
-          "text": "分别保存主封面、气泡挂件、封面挂件。透明挂件保持 PNG 格式。",
-          "start": 11.8,
-          "end": 15.25
+          "title": "保存三份静态素材",
+          "text": "无字主封面、气泡挂件和封面挂件。放进工作区检查开合。",
+          "start": 7.2,
+          "end": 11
         }
       ],
       "gif": "agent-still.gif",
       "mp4": "agent-still.mp4",
       "poster": "agent-still.webp",
       "captions": "agent-still.vtt",
-      "gifBytes": 1075897,
-      "mp4Bytes": 745064,
+      "gifBytes": 2242012,
+      "mp4Bytes": 1403439,
       "section": 2,
-      "label": "发三视图，拿素材",
-      "hint": "三视图和整套指令一起发回同一个 Agent。",
-      "detail": "保存主封面 JPG、气泡挂件 PNG、封面挂件 PNG。预览中带黄色「开」字的整张图用来看效果。",
+      "label": "发送，保存素材",
+      "hint": "核对三视图和指令，点发送。等 Agent 生成主封面和两张挂件。",
+      "detail": "分别保存主封面 JPG、气泡挂件 PNG 和封面挂件 PNG。带黄色「开」字的整张效果图用来预览。",
       "key": "still",
       "chapterNumber": 1
     },
     {
       "id": "gif",
-      "title": "单款复制GIF 红包提示词",
+      "title": "选 GIF 红包，附图并粘贴提示词",
       "short": "GIF 红包",
-      "duration": 12.2,
+      "duration": 17.05,
       "steps": [
         {
           "title": "先切换到「GIF 红包」",
@@ -321,78 +297,72 @@
           "end": 5.7
         },
         {
-          "title": "点放大预览底部的「复制提示词」",
-          "text": "请 Agent 生成循环动图，并检查首尾是否连贯。",
+          "title": "点「复制提示词」",
+          "text": "看到「已复制」，回到刚才的 Agent 对话。",
           "start": 5.7,
-          "end": 9
+          "end": 8.95
         },
         {
-          "title": "看到「已复制」，切回同一个 Agent",
-          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
-          "start": 9,
+          "title": "在 Agent 里附上上一步保存的三视图",
+          "text": "确认输入框里已经出现三视图的缩略图，别只发文字。",
+          "start": 8.95,
           "end": 12.2
+        },
+        {
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 12.2,
+          "end": 17.05
         }
       ],
       "gif": "gif.gif",
       "mp4": "gif.mp4",
       "poster": "gif.webp",
       "captions": "gif.vtt",
-      "gifBytes": 1826608,
-      "videoBytes": 1211301,
+      "gifBytes": 1979682,
+      "mp4Bytes": 1616016,
       "section": 3,
-      "label": "复制 GIF 指令",
-      "hint": "点「GIF 红包」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
-      "detail": "想做自己的角色，复制提示词后发给 Agent。直接下载 GIF 会保留网页里的示例角色。",
+      "label": "选 GIF，附图粘贴",
+      "hint": "选「GIF 红包」，点开 A01 的画面并复制提示词。切到 Agent，附上三视图并粘贴指令。",
+      "detail": "已有无字主画可以一起附上。直接下载网页示例会保留阿真的角色。",
       "key": "gif",
       "chapterNumber": 0
     },
     {
       "id": "agent-gif",
-      "title": "让小羊和花枝动起来",
-      "short": "GIF 对话",
-      "duration": 15.7,
+      "title": "发送动效指令，检查 GIF 首尾循环",
+      "short": "GIF 红包",
+      "duration": 11.45,
       "steps": [
         {
-          "title": "先附上角色三视图",
-          "text": "有确认过的无字主画时，把它也附上，避免重新设计角色和场景。",
+          "title": "核对图片和刚粘贴的指令",
+          "text": "长指令可以上下滚动查看。确认格式、款号和附件无误。",
           "start": 0,
-          "end": 3.2
+          "end": 4.75
         },
         {
-          "title": "复制GIF 整套指令",
-          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
-          "start": 3.2,
-          "end": 6
+          "title": "点输入框右下角的发送箭头",
+          "text": "后面在同一个对话里继续，方便 Agent 沿用之前的形象。",
+          "start": 4.75,
+          "end": 7.2
         },
         {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
-        },
-        {
-          "title": "核对附件和指令，再一起发送",
-          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
-          "start": 9.05,
-          "end": 11.8
-        },
-        {
-          "title": "看动图首尾是否流畅",
-          "text": "保存无字主画。整套 GIF 用来分享，微信平台需要另行导出动态素材。",
-          "start": 11.8,
-          "end": 15.7
+          "title": "看动作是否连贯",
+          "text": "确认小羊和人物没有变形。带框 GIF 用来分享。",
+          "start": 7.2,
+          "end": 11.45
         }
       ],
       "gif": "agent-gif.gif",
       "mp4": "agent-gif.mp4",
       "poster": "agent-gif.webp",
       "captions": "agent-gif.vtt",
-      "gifBytes": 1126994,
-      "mp4Bytes": 754679,
+      "gifBytes": 2498078,
+      "mp4Bytes": 1771888,
       "section": 3,
-      "label": "让角色动起来",
-      "hint": "把三视图和指令发给 Agent。已有无字主画时，把它一起附上。",
-      "detail": "先确认静态画面，再做小羊闻花的循环。检查首尾有没有跳帧、角色有没有变形。",
+      "label": "发送，检查循环",
+      "hint": "确认同一条消息里有参考图和动作要求，再发送。",
+      "detail": "先看静态画面，再看小羊闻花的循环。检查首尾有没有跳帧，角色有没有变形。",
       "key": "gif",
       "chapterNumber": 1
     },
@@ -461,8 +431,8 @@
       "mp4": "makegif.mp4",
       "poster": "makegif.webp",
       "captions": "makegif.vtt",
-      "gifBytes": 2505463,
-      "videoBytes": 1381268,
+      "gifBytes": 2550714,
+      "videoBytes": 1377200,
       "section": 3,
       "label": "静图做 GIF",
       "hint": "导入静图和挂件后，点「预览与导出 GIF」。手机先展开「微信效果预览」。",
@@ -523,8 +493,8 @@
       "mp4": "gifedit.mp4",
       "poster": "gifedit.webp",
       "captions": "gifedit.vtt",
-      "gifBytes": 2254412,
-      "videoBytes": 1610116,
+      "gifBytes": 1938795,
+      "videoBytes": 1467292,
       "section": 3,
       "label": "把 GIF 转成上传文件",
       "hint": "已有无字 GIF 主画，可以直接从工作区导入。",
@@ -534,9 +504,9 @@
     },
     {
       "id": "video",
-      "title": "单款复制视频红包提示词",
+      "title": "选视频红包，附图并粘贴提示词",
       "short": "视频红包",
-      "duration": 12.2,
+      "duration": 17.05,
       "steps": [
         {
           "title": "先切换到「视频红包」",
@@ -551,78 +521,72 @@
           "end": 5.7
         },
         {
-          "title": "点放大预览底部的「复制提示词」",
-          "text": "请 Agent 用确认的主画生成视频，说明要不要声音。",
+          "title": "点「复制提示词」",
+          "text": "看到「已复制」，回到刚才的 Agent 对话。",
           "start": 5.7,
-          "end": 9
+          "end": 8.95
         },
         {
-          "title": "看到「已复制」，切回同一个 Agent",
-          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
-          "start": 9,
+          "title": "在 Agent 里附上上一步保存的三视图",
+          "text": "确认输入框里已经出现三视图的缩略图，别只发文字。",
+          "start": 8.95,
           "end": 12.2
+        },
+        {
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 12.2,
+          "end": 17.05
         }
       ],
       "gif": "video.gif",
       "mp4": "video.mp4",
       "poster": "video.webp",
       "captions": "video.vtt",
-      "gifBytes": 1753783,
-      "videoBytes": 1159480,
+      "gifBytes": 1980336,
+      "mp4Bytes": 1518213,
       "section": 4,
-      "label": "取视频指令",
-      "hint": "点「视频红包」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
-      "detail": "把三视图和指令一起发给可生成视频的 Agent。发之前确认模型和可用额度。",
+      "label": "选视频，附图粘贴",
+      "hint": "选「视频红包」，点开 A01 的画面并复制提示词。回到 Agent，附上三视图并粘贴指令。",
+      "detail": "先确认 Agent 可以生成视频，也有足够额度。如需声音，把要求写在同一条消息里。",
       "key": "video",
       "chapterNumber": 0
     },
     {
       "id": "agent-video",
-      "title": "用视频指令做 3 秒的红包",
-      "short": "视频对话",
-      "duration": 15.8,
+      "title": "核对视频要求，发送并查看效果",
+      "short": "视频红包",
+      "duration": 11.45,
       "steps": [
         {
-          "title": "先附上角色三视图",
-          "text": "有无字主画可以一起附上。先确认视频模型可用，并了解额度。",
+          "title": "核对图片和刚粘贴的指令",
+          "text": "长指令可以上下滚动查看。确认格式、款号和附件无误。",
           "start": 0,
-          "end": 3.2
+          "end": 4.75
         },
         {
-          "title": "复制视频整套指令",
-          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
-          "start": 3.2,
-          "end": 6
+          "title": "点输入框右下角的发送箭头",
+          "text": "先确认 Agent 可以生成视频，再检查所需额度。",
+          "start": 4.75,
+          "end": 7.2
         },
         {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
-        },
-        {
-          "title": "核对附件和指令，再一起发送",
-          "text": "真实生成可能消耗额度。确认后再点 Agent 对话框里的发送箭头。",
-          "start": 9.05,
-          "end": 11.8
-        },
-        {
-          "title": "看清 3 秒里的动作",
-          "text": "点视频检查声音和衔接。保留无字视频主画，带界面的演示只用来看效果。",
-          "start": 11.8,
-          "end": 15.8
+          "title": "看视频里的动作和声音",
+          "text": "播放时注意「开」字圆钮的位置。上传时用无字主画。",
+          "start": 7.2,
+          "end": 11.45
         }
       ],
       "gif": "agent-video.gif",
       "mp4": "agent-video.mp4",
       "poster": "agent-video.webp",
       "captions": "agent-video.vtt",
-      "gifBytes": 1267229,
-      "mp4Bytes": 892690,
+      "gifBytes": 2598481,
+      "mp4Bytes": 1801234,
       "section": 4,
-      "label": "生成 3 秒视频",
-      "hint": "把三视图和视频指令发给能做视频的 Agent。",
-      "detail": "先定好无字主画，再做视频。只想要环境声就写清楚。演示使用已完成的 A01，练习不会调用模型。",
+      "label": "发送，检查视频",
+      "hint": "确认动作、时长和声音要求再发送。这里用 3 秒视频示范。",
+      "detail": "先定好无字主画，再制作视频。预览时黄色「开」字按钮保持固定。练习用已有示例，不消耗额度。",
       "key": "video",
       "chapterNumber": 1
     },
@@ -691,8 +655,8 @@
       "mp4": "videoedit.mp4",
       "poster": "videoedit.webp",
       "captions": "videoedit.vtt",
-      "gifBytes": 3637030,
-      "videoBytes": 2499134,
+      "gifBytes": 3243582,
+      "videoBytes": 2348722,
       "section": 4,
       "label": "剪片段，保留原声",
       "hint": "工作区导入视频，拖动「起点」和「时长」后点「预览片段」。",
@@ -702,47 +666,47 @@
     },
     {
       "id": "agent-edit",
-      "title": "只改取景，保留原来的画面",
-      "short": "修改示范",
-      "duration": 15.25,
+      "title": "把要改的主画和修改要求一起发出",
+      "short": "修改主画",
+      "duration": 17.8,
       "steps": [
         {
-          "title": "先附上需要修改的主画",
-          "text": "附上要修改的版本。想保持角色一致时，可以再附上三视图。",
+          "title": "在 Agent 里附上要修改的主画",
+          "text": "用原图或刚才的版本，让 Agent 知道要修改哪一张。",
           "start": 0,
-          "end": 3.2
+          "end": 3.25
         },
         {
-          "title": "复制修改要求",
-          "text": "把「保留什么、只改哪里、想要什么结果」写清楚。",
-          "start": 3.2,
-          "end": 6
+          "title": "点 Agent 输入框，粘贴整段指令",
+          "text": "Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。",
+          "start": 3.25,
+          "end": 8.1
         },
         {
-          "title": "点输入框，粘贴整段文字",
-          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
-          "start": 6,
-          "end": 9.05
+          "title": "说清保留什么、只改哪里",
+          "text": "这里要求恢复完整取景，保留角色、动作、颜色和挂件。",
+          "start": 8.1,
+          "end": 11.55
         },
         {
-          "title": "核对附件和指令，再一起发送",
-          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
-          "start": 9.05,
-          "end": 11.8
+          "title": "点输入框右下角的发送箭头",
+          "text": "后面在同一个对话里继续，方便 Agent 沿用之前的形象。",
+          "start": 11.55,
+          "end": 14
         },
         {
-          "title": "核对修改前后",
-          "text": "对比两侧窗框和底部花枝。想自己调整取景，可以回到工作区重新裁剪。",
-          "start": 11.8,
-          "end": 15.25
+          "title": "核对改动前后的取景",
+          "text": "看两侧窗格和花枝是否露出。想精确微调，可以在工作区重新裁剪。",
+          "start": 14,
+          "end": 17.8
         }
       ],
       "gif": "agent-edit.gif",
       "mp4": "agent-edit.mp4",
       "poster": "agent-edit.webp",
       "captions": "agent-edit.vtt",
-      "gifBytes": 1034768,
-      "mp4Bytes": 719756,
+      "gifBytes": 635904,
+      "mp4Bytes": 450922,
       "section": 5,
       "label": "跟 Agent 说怎么改",
       "hint": "发回要改的那张图，说明想保留什么、只改哪里。",
@@ -815,8 +779,8 @@
       "mp4": "crop.mp4",
       "poster": "crop.webp",
       "captions": "crop.vtt",
-      "gifBytes": 3511140,
-      "videoBytes": 2559911,
+      "gifBytes": 3572250,
+      "videoBytes": 2541887,
       "section": 5,
       "label": "重新裁剪主画",
       "hint": "点「做自己的红包」，在工作区点「点击导入主封面」。",
@@ -877,8 +841,8 @@
       "mp4": "charms.mp4",
       "poster": "charms.webp",
       "captions": "charms.vtt",
-      "gifBytes": 1793256,
-      "videoBytes": 1479764,
+      "gifBytes": 1760123,
+      "videoBytes": 1445054,
       "section": 5,
       "label": "分别装上两个挂件",
       "hint": "分别上传「气泡挂件」和「封面挂件」。手机上先展开「上传素材」。",
@@ -951,8 +915,8 @@
       "mp4": "export.mp4",
       "poster": "export.webp",
       "captions": "export.vtt",
-      "gifBytes": 2985527,
-      "videoBytes": 1913699,
+      "gifBytes": 2919495,
+      "videoBytes": 1797637,
       "section": 5,
       "label": "改祝福，整套导出",
       "hint": "改好祝福语，放大预览，点「开」和「收回红包」。再点「整套导出」。",
@@ -964,7 +928,7 @@
       "id": "examples",
       "title": "下载示例，复制多款红包的整套指令",
       "short": "下载与多选",
-      "duration": 28.1,
+      "duration": 33.55,
       "steps": [
         {
           "title": "想先看成品，选一款红包",
@@ -973,70 +937,82 @@
           "end": 2.8
         },
         {
+          "title": "先看这款红包的三种提示词",
+          "text": "点选静态图、GIF 或视频，可以单独复制或下载对应提示词。",
+          "start": 2.8,
+          "end": 5.6
+        },
+        {
+          "title": "点左下角的「继续选款」",
+          "text": "关闭这个面板，保留选中的 A01。想拿到示例素材，请看底部下载按钮。",
+          "start": 5.6,
+          "end": 8.25
+        },
+        {
           "title": "点底部「GIF」保存完整演示",
           "text": "得到带微信界面和「开」字的循环动图，用来分享效果。",
-          "start": 2.8,
-          "end": 5.75
+          "start": 8.25,
+          "end": 11.2
         },
         {
           "title": "点「静图」下载素材包",
           "text": "解压后是主封面和两张透明挂件。",
-          "start": 5.75,
-          "end": 8.15
+          "start": 11.2,
+          "end": 13.6
         },
         {
           "title": "点「视频」下载有声主画",
           "text": "这里下载的是主封面 MP4，配套挂件可以从静图包中取。",
-          "start": 8.15,
-          "end": 10.95
+          "start": 13.6,
+          "end": 16.4
         },
         {
           "title": "想编辑这一款，可以点「去制作」",
           "text": "想同时做几款，留在本页，继续选下一张。",
-          "start": 10.95,
-          "end": 13.85
+          "start": 16.4,
+          "end": 19.3
         },
         {
           "title": "再点 A02 右上角的「选择」",
           "text": "这次同时选中 A01 和 A02。",
-          "start": 13.85,
-          "end": 16.65
+          "start": 19.3,
+          "end": 22.1
         },
         {
-          "title": "点底部的「使用所选」",
+          "title": "点右下角的「使用所选」",
           "text": "按钮上的数字 2 表示已经选中两款红包。",
-          "start": 16.65,
-          "end": 19.65
+          "start": 22.1,
+          "end": 25.1
         },
         {
           "title": "检查勾选的红包类型",
           "text": "这里示范两款都做成 GIF。想同时生成静态图，也可以一起勾选。",
-          "start": 19.65,
-          "end": 22.6
+          "start": 25.1,
+          "end": 28.05
         },
         {
           "title": "点「复制整套指令」",
           "text": "一次复制两款红包的提示词。",
-          "start": 22.6,
-          "end": 25.1
+          "start": 28.05,
+          "end": 30.55
         },
         {
           "title": "切回同一个 Agent，附上三视图",
           "text": "粘贴整套指令，确认附件是自己的三视图，再一起发送。",
-          "start": 25.1,
-          "end": 28.1
+          "start": 30.55,
+          "end": 33.55
         }
       ],
       "gif": "examples.gif",
       "mp4": "examples.mp4",
       "poster": "examples.webp",
       "captions": "examples.vtt",
-      "gifBytes": 3799862,
-      "videoBytes": 3037863,
+      "gifBytes": 3825405,
+      "videoBytes": 3144121,
       "section": 5,
       "label": "下载示例与多选",
-      "hint": "点卡片右上角的「选择」，底部可下载静图、GIF 或视频。",
-      "detail": "下载示例会保留阿真的形象。要做自己的，选好一款或多款，点「使用所选」，选好格式再复制整套指令。",
+      "hint": "一款可直接点「选择」。想多选，点「继续选款」，勾好后点「使用所选」。",
+      "detail": "下载静图、GIF 或视频会保留示例角色。想换成自己的角色，请选好格式，复制整套指令，和三视图一起发给 Agent。",
       "key": "",
       "chapterNumber": 4
     }
