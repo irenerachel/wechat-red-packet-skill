@@ -1,0 +1,4 @@
+interface:
+  display_name: "红包小帮手"
+  short_description: "从自己的 IP 三视图出发，挑选 136 款模板，制作静态、GIF 或视频红包"
+  default_prompt: "请用红包小帮手（$wechat-red-packet）根据我的形象生成三视图，再打开选款页。我会点「使用所选」并复制整套指令给你。"
