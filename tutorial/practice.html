@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>对话练习 · 红包小帮手</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font:18px/1.58 "MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#30241f;background:#f7f0e6;--ruby:#9e2417;--edge:#e6d8c6;--body:#635049;--muted:#846e60;--tint:#f6ede1}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column}button,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;padding:0;border:0}button:hover{color:var(--ruby)}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bc88d9;outline-offset:3px}
+p,h1,h2,h3{margin:0}a{color:inherit}svg{flex:none}.bar{display:flex;gap:16px;align-items:center;min-height:75px;padding:12px 3.1%;font-size:17px;color:#866b53;border-bottom:1px solid #e8d8c9;background:#fffcf7}
+.brand{display:inline-flex;align-items:center;gap:11px;font:700 26px/1.1 "Songti SC","Source Han Serif SC",serif;color:var(--ruby);text-decoration:none;letter-spacing:1px;white-space:nowrap}
+.seal{display:grid;place-items:center;background:linear-gradient(135deg,#cc4625,#8b150c);width:34px;height:39px;border:1px solid #af3420;box-shadow:inset 0 0 0 2px #ffd78f;border-radius:8px;color:#ffe3ae;font-size:22px;transform:rotate(-6deg)}
+.bar strong{padding-left:19px;border-left:1px solid #decbb4;color:#653524}.bar .safe{font-size:16px;display:flex;gap:5px;align-items:center;margin-left:auto;color:#715e53}.bar a.return,#reset{font-size:16px;text-decoration:none;color:var(--ruby);white-space:nowrap}.safe:before{content:"";width:8px;height:8px;border-radius:50%;background:#588973;margin-right:3px}
+.wrap{flex:1;margin:auto;width:min(1380px,96%);display:grid;grid-template-columns:30% 1fr;gap:24px;padding:23px 0;align-items:stretch}
+aside,.chat{border-radius:23px;overflow:hidden;min-width:0;border:1px solid var(--edge);background:#fffdf9}
+aside{display:flex;flex-direction:column;background:#fffaf2}
+.asideTop{padding:21px 26px 24px;color:#fff3d9;background:radial-gradient(ellipse at 8% 10%,#cb4728,transparent 72%),linear-gradient(110deg,#ac2d1a,#801211);position:relative;isolation:isolate;overflow:hidden}
+.asideTop:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 400px 270px at 108% -28%,transparent 0px,transparent 9px,#f6aa681c 10px,transparent 11px)}
+aside small{color:#ffda9c;font-weight:600;letter-spacing:1px;font-size:15px}
+select{display:block;max-width:100%;border:0;outline:none;background-color:transparent;color:#fff4d9;font-size:29px;font-weight:750;line-height:1.38;padding:3px 22px 5px 0;margin:4px 0 6px -3px;white-space:nowrap}option{background:#fff8e8;color:#632018}
+.asideTop p{font-size:17px;color:#ffe6d0;line-height:1.58;min-height:53px}
+.step{padding:20px 23px 0}.sLabel{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:650;margin-bottom:12px}.sLabel i{font-style:normal;font-size:15px;line-height:26px;text-align:center;border-radius:50%;color:#a32919;background:#f7e4ce;width:26px}
+.file{width:100%;border:1px dashed #cfa880;background:#fff;border-radius:15px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;min-height:104px}.file:hover{border-color:var(--ruby)}.file .info{flex:1;min-width:0}.file b,.file small{display:block;word-break:break-word;line-height:1.42}.file b{font-size:17px;letter-spacing:0}.file small{margin-top:6px;color:#7a685b;font-size:14px;letter-spacing:0}.file .plus{color:var(--ruby);font-size:27px}.file.done{border-color:#568068;border-style:solid}.done .plus{color:#34714e}
+.thumb{height:82px;width:78px;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:#fbf4e6;flex-shrink:0}.thumb.wide{width:106px}.thumb img{width:100%;height:100%;object-fit:contain}.thumb.front img{width:auto;max-width:none;height:100%;position:absolute;left:25%;transform:translateX(-12%)}.zip{font-size:18px;font-weight:750;background:linear-gradient(152deg,#ffcc65,#e99731);color:#733211;border-radius:6px;padding:9px 10px 7px;box-shadow:inset 0 3px 0 #ffda87}
+#hintTxt{border:1px solid var(--edge);border-radius:13px;padding:14px 16px 9px;font-size:16px;line-height:1.62;max-height:111px;overflow:auto;white-space:pre-wrap;background:#fffdfa;scrollbar-width:thin;word-break:break-word}
+.solid{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:12px;color:#fff3df;background:var(--ruby);font-size:18px;font-weight:650}.solid:hover{background:#83180d;color:white}.solid:disabled{background:#e7ded1;color:#847464;cursor:default}
+#copy{width:100%;margin-top:12px}aside>p{font-size:15px;line-height:1.62;color:var(--muted);margin:auto 22px 0;padding:16px 0 20px}
+.chat{display:flex;flex-direction:column;box-shadow:0 8px 32px #61382106}
+.chatTop{display:flex;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid #f0e7dc}
+.botLogo{display:grid;place-items:center;border-radius:13px;background:#f5e5d1;color:#9b2c1c;width:42px;height:42px;flex:none}
+.chatTop h2{font-size:20px}.chatTop h2 span{font-size:15px;font-weight:500;color:var(--muted);margin-left:15px}.chatTop #reset{margin-left:auto}
+.panel{padding:20px 40px;flex:1;display:flex;align-items:center;justify-content:center;min-height:190px}.welcome{width:100%;max-width:665px;text-align:center;margin:auto}.welcome .preview{display:flex;gap:20px;justify-content:center;align-items:center;margin:0 auto 14px}
+.preview img{display:block;height:150px;max-width:54%;object-fit:contain;border-radius:10px}.preview .thumb{width:125px;height:150px;background:transparent}
+.preview .thumb img{max-width:none}.preview i{font-size:29px;color:#b97b50;font-style:normal}
+.welcome h1{font-family:"Songti SC","PingFang SC",serif;font-size:31px;line-height:1.34;color:#492f22;margin:13px auto 10px}.welcome p{font-size:18px;color:var(--muted);max-width:612px;margin:auto}
+#compose{margin:6px 29px 27px;border-radius:21px;border:1.5px solid #d9c3ab;box-shadow:0 5px 16px #6138210d;background:#fff;padding:18px 20px}.chat.over #compose{outline:4px solid #b454c8}.chip{display:flex;gap:12px;align-items:center;border-radius:11px;background:#fbf5e8;border:1px solid #f1e1ca;padding:8px 12px 8px 8px;max-width:100%;width:max-content;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.chip .thumb{height:51px;width:53px}.chip .thumb.wide{width:84px}.chip .zip{font-size:13px;padding:4px 6px}.chip button{font-size:20px;color:#70584b}
+textarea{width:100%;display:block;resize:none;border:0;outline:none!important;padding:8px 2px 6px;margin:5px 0;color:#261e1c;line-height:1.55;font-size:19px;min-height:95px;max-height:130px;scrollbar-width:thin}
+textarea::placeholder{color:#928880}#compose:focus-within{border-color:#a03b27}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:8px}.tools button{font-size:16px;padding:8px 13px;border-radius:12px}.tools button.soft{color:#843521;background:#faf1e6}.tools .soft:hover{background:#f7e4cf}.tools .solid{margin-left:auto;gap:6px}.hint{font-size:15px;color:#866f61;margin-left:auto}#reply{width:100%}
+.sent{background:#f7f1e9;border-radius:18px 18px 5px 18px;padding:14px 19px;margin-left:auto;max-width:86%;margin-bottom:17px}.sentHeader{display:flex;align-items:center;gap:8px;font-size:14px;color:#81573c;font-weight:600}.sentHeader .thumb{width:50px;height:39px}.sentHeader .thumb.wide{width:71px}.sentHeader .zip{font-size:12px;padding:4px 5px}#sentText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:16px;line-height:1.5}
+.replyLead{font-size:14px;font-weight:600;color:#9b331e;letter-spacing:1px}.replyTitle{font-size:24px;margin:4px 0;font-weight:700}.replyNote{font-size:17px;color:#7b6555;line-height:1.52}
+#example{margin:16px auto 0;background:#fbf6ef;min-height:238px;display:flex;align-items:center;justify-content:center;gap:28px;border:1px solid #f1e4d4;border-radius:16px;padding:12px}.guidepic{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}.guidepic>img,.guidepic>video{display:block;height:205px;max-width:100%;border-radius:7px;object-fit:contain}.guidepic>img.art{height:230px}.guidepic>img.overlay{background:#f7dfbe}.guidepic b{font-size:16px;font-weight:600;color:#643c28}.guidepic>video,.guidepic .motion{height:224px}.bulb{color:#bd8a5e;font-size:24px}.stats{font-size:18px;color:var(--muted);text-align:center;flex:1}.stats b{display:block;font-size:38px;color:#9e2417;letter-spacing:0}.nextButtons{display:flex;justify-content:flex-end;align-items:center;gap:24px;padding:0 34px 23px}#next{font-size:16px}.successNote{color:#326c48!important}.nextButtons a{font-size:16px;color:#992819}.subnote{color:#776451;font-size:15px}
+@media(max-height:810px) and (min-width:801px){.wrap{padding:13px 0}.bar{min-height:54px;padding-block:9px}.asideTop{padding:12px 17px}.asideTop p{min-height:0}.step{padding:12px 16px 0}.file{min-height:80px;padding:8px}.sLabel{margin-bottom:7px}.thumb{height:65px}.chatTop{padding:11px 20px}.preview img,.preview .thumb{height:105px}.panel{padding:14px 24px}.guidepic>img.art,.guidepic>img,.guidepic>video,.guidepic .motion{height:170px}#example{min-height:155px;margin-top:10px}#compose{margin-bottom:18px;padding:12px 17px}aside>p{padding:10px 0}.nextButtons{padding-bottom:15px}.sent{margin-bottom:10px;padding:9px 14px}}
+@media(max-width:1070px){.wrap{grid-template-columns:35% 1fr;gap:12px}.bar{gap:10px}.chatTop h2 span,.bar .return,.hint{display:none}.tools{gap:6px}.tools button{padding:8px 9px}.panel{padding:18px}#compose{margin:5px 13px 18px}#example{gap:13px}.step{padding-inline:16px}.file{padding:9px;gap:8px}.file b{font-size:15px}.file .thumb{max-width:79px}.chatTop h2{font-size:17px}.nextButtons{padding:0 15px 14px;gap:10px}.subnote{font-size:14px}}
+@media(max-width:800px){.bar{min-height:54px;padding:9px 13px;flex-wrap:wrap}.bar .brand{font-size:20px}.bar strong{font-size:14px;padding-left:12px}.bar .safe{font-size:12px}.seal{width:26px;height:31px;font-size:16px}.wrap{display:block;width:min(96%,630px);padding:9px 0}.chat{margin-top:12px}.chatTop{padding:9px 14px}.asideTop{padding:10px 16px}.asideTop small,.welcome .preview,.welcome h1{display:none}.asideTop p,aside>p,.welcome p,.replyNote{font-size:14px}select{font-size:20px;margin:0}.asideTop p{min-height:auto}aside>p{margin:0 14px;padding:10px 0}.step{padding:9px 13px 0}.sLabel{font-size:15px;margin-bottom:8px}#hintTxt{max-height:78px;padding:6px 10px;font-size:14px}.file{min-height:63px;padding:5px 8px}.thumb{height:58px}.file .info b{font-size:15px}.file .info small{font-size:12px}#copy{margin-top:7px;font-size:15px;padding:8px}.panel{min-height:45px;padding:11px 15px}.welcome p{font-size:14px}.chatTop h2{font-size:16px}.botLogo{width:30px;height:30px}.tools button,#reset,#next{font-size:14px}.nextButtons{flex-wrap:wrap;gap:8px}.tools{gap:8px}#compose{padding:8px 12px}.sent{max-width:100%}.guidepic b{font-size:12px}.guidepic>img.art,.guidepic .motion,.guidepic>video{height:185px}.guidepic>img{height:143px}#example{min-height:0;gap:7px}.replyTitle{font-size:20px}.stats,.subnote{font-size:13px}.stats b{font-size:24px}textarea{font-size:16px;padding:4px;min-height:76px}#sentText{font-size:14px}}
+.thumb.front{width:auto!important;aspect-ratio:.56;background:#fffaf5}.thumb.front img{left:50%;transform:translateX(-20.2%)}.bar .return{display:block}@media(max-width:800px){.bar .safe{order:4;width:100%;margin-left:0}.bar .return{font-size:13px;margin-left:auto}}@media(max-width:385px){.bar{gap:8px}.bar .brand{font-size:17px}.bar strong{font-size:13px;padding-left:8px}.bar .return{font-size:12px}.tools{gap:5px}.tools button{padding:8px;font-size:13px}#compose{margin:5px 8px 10px;padding:8px}.guidepic b{font-size:11px}.stats b{font-size:22px}.stats{font-size:12px}}
+</style></head><body>
+<header class="bar"><span class="brand"><i class="seal">福</i>红包小帮手</span><strong>对话练习</strong><span class="safe">仅本地演示，不上传、不扣额度</span><a class="return" href="#" id="return">回到教程</a></header>
+<main class="wrap">
+<aside>
+<div class="asideTop"><small>跟着示例试一次</small><label><select id="pick" aria-label="选择要练习的步骤"></select></label><p id="goal"></p></div>
+<div class="step"><p class="sLabel"><i>1</i>点一下，附上示例文件</p><button id="attach" class="file" draggable="true"></button></div>
+<div class="step"><p class="sLabel"><i>2</i>复制这一步的指令</p><div id="hintTxt" tabindex="0"></div><button type="button" id="copy" class="solid">复制本段指令</button></div>
+<p>实际制作时，请到支持生图的 Agent 里操作。推荐 Codex。附件和回复在这里仅作示范。</p>
+</aside>
+<section class="chat" id="chat">
+<div class="chatTop"><div class="botLogo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2q1 9 10 10-9 1-10 10Q11 13 2 12 11 11 12 2Z"/><path d="M5 2v6M2 5h6"/></svg></div><h2>Agent 对话示范<span>同一个对话里继续</span></h2><button id="reset">重新练习 ↺</button></div>
+<div class="panel">
+<div id="welcome" class="welcome"><div class="preview" id="art"></div><h1>先附文件，再粘贴指令</h1><p>点下方输入框，按 ⌘ V 或 Ctrl + V。手机长按选「粘贴」，也可以点「填入示例」。</p></div>
+<div id="reply" hidden><div class="sent"><div class="sentHeader" id="sentFile"></div><p id="sentText"></p></div>
+<div class="replyLead">示例回复　/　看这里要拿到什么</div>
+<h3 class="replyTitle" id="resTitle"></h3><p class="replyNote" id="response"></p><div id="example"></div></div>
+</div>
+<div id="compose">
+<div id="chip" class="chip" hidden></div>
+<textarea id="input" rows="3" spellcheck="false" aria-label="在这里粘贴示例指令" placeholder="在这里粘贴刚才复制的指令…"></textarea>
+<div class="tools"><button class="soft" id="add">＋ 附件</button><button class="soft" id="fill">填入示例</button><span class="hint" id="tip" aria-live="polite">先选择示例文件</span><button class="solid" id="send" disabled>发送示例 ↑</button></div>
+</div>
+<div class="nextButtons" id="after" hidden><span class="subnote">正式制作请回到你自己的 Agent。</span><button id="next" class="solid">下一步 →</button></div>
+</section></main>
+<script src="practice-data.js"></script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),courses=window.HB_DEMO,ids=Object.keys(courses);
+const img=(f,cls='',alt='演示素材')=>'<img draggable="false" alt="'+alt+'" class="'+cls+'" src="ip-'+f+'.webp">';
+const demoFile=k=>k==='install'?'<span class="thumb"><span class="zip">ZIP</span></span>':k==='views'?'<span class="thumb front">'+img('views','','角色正面示范')+'</span>':k==='edit'?'<span class="thumb">'+img('before')+'</span>':'<span class="thumb wide">'+img('views','','角色三视图')+'</span>';
+const art=k=>({install:'<span class="thumb"><span class="zip">ZIP</span></span><i>→</i>'+img('cover'),views:demoFile('views')+'<i>→</i>'+img('views'),still:img('views')+'<i>→</i>'+img('cover'),gif:img('cover')+'<i>→</i><img alt="动图示范" src="ip-gif.gif">',video:img('views')+'<i>→</i>'+img('cover'),edit:img('before')+'<i>→</i>'+img('after')})[k];
+const figure=(picture,label)=>'<div class="guidepic">'+picture+'<b>'+label+'</b></div>';
+const stats=[['136','款模板'],['408','条提示词'],['272','张透明挂件']].map(x=>'<div class="stats"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+const actual=k=>({install:stats,views:figure(img('views','art','手绘三视图'),'正面　·　正侧面　·　背面'),still:figure(img('cover'),'无字主封面')+figure(img('bubble','overlay'),'气泡挂件')+figure(img('seal','overlay'),'封面挂件'),gif:figure('<img src="ip-gif.gif" class="motion" alt="A01 示例完整循环 GIF">','整套预览 GIF')+figure(img('cover'),'无字主画参考'),video:figure('<video class="motion" playsinline muted loop autoplay preload="auto" controls src="ip-movie.mp4"></video>','3 秒视频演示')+figure(img('cover'),'无字主画参考'),edit:figure(img('before'),'修改前')+'<i class="bulb">→</i>'+figure(img('after'),'恢复完整取景')})[k];
+let id,meta,attached=false,timer;
+const refresh=()=>{let ok=by('input').value.trim().length>0;by('send').disabled=!attached||!ok;by('tip').textContent=!attached?'还没附文件':!ok?'请粘贴指令':'文件和文字已就绪';by('tip').classList.toggle('successNote',attached&&ok)};
+function attach(x=true){
+ attached=x;by('chip').hidden=!x;by('attach').classList.toggle('done',x);
+ by('attach').querySelector('.plus').textContent=x?'✓':'＋';
+ if(x){by('chip').innerHTML=demoFile(id)+'<span>'+meta.fields[2]+'</span><button id="del" aria-label="移除示例附件">×</button>';by('del').onclick=()=>attach(false)}
+ by('add').textContent=x?'✓ 已附上':'＋ 附件';refresh();
+}
+function openPractice(k){
+ clearTimeout(timer);id=ids.includes(k)?k:'install';meta=courses[id];by('pick').value=id;
+ const [name,kind,file,sub,desc]=meta.fields;
+ by('goal').textContent=desc;by('attach').innerHTML=demoFile(id)+'<div class="info"><b>'+file+'</b><small>'+sub+'</small></div><span class="plus">＋</span>';
+ by('art').innerHTML=art(id);by('hintTxt').textContent=meta.prompt;by('hintTxt').scrollTop=0;by('copy').textContent='复制本段指令';
+ by('example').replaceChildren();by('input').value='';by('reply').hidden=by('after').hidden=true;by('compose').hidden=by('welcome').hidden=false;
+ by('attach').disabled=false;by('next').textContent=ids.indexOf(id)<ids.length-1?'下一步 · '+courses[ids[ids.indexOf(id)+1]].fields[0]+' →':'完成练习，返回教程';
+ attach(false);window.scrollTo(0,0)
+}
+const returnLink=()=>{let here=new URL(location.href);let off=here.searchParams.get('from');return '../'+(off==='local'?'微信红包封面工坊.html':off==='offline'?'红包小帮手.html':'index.html')+'#tutorial-'+('agent-'+id)};
+ids.forEach((k,i)=>{const o=document.createElement('option');o.value=k;o.textContent='0'+(i+1)+'　'+courses[k].fields[0];by('pick').append(o)});
+by('pick').onchange=()=>openPractice(by('pick').value);
+by('attach').onclick=by('add').onclick=()=>attach();by('attach').ondragstart=e=>e.dataTransfer.setData('text/plain','hb-demo-file');
+by('chat').ondragover=e=>{e.preventDefault();by('chat').classList.add('over')};
+by('chat').ondragleave=()=>by('chat').classList.remove('over');
+by('chat').ondrop=e=>{e.preventDefault();by('chat').classList.remove('over');if(e.dataTransfer.getData('text/plain')==='hb-demo-file')attach()};
+by('input').oninput=refresh;
+by('fill').onclick=()=>{by('input').value=meta.prompt;by('input').scrollTop=0;refresh();by('input').focus({preventScroll:true})};
+by('copy').onclick=async()=>{
+ let success=false;try{await navigator.clipboard.writeText(meta.prompt);success=true}catch{}
+ if(!success){const r=document.createRange(),s=getSelection();r.selectNodeContents(by('hintTxt'));s.removeAllRanges();s.addRange(r);try{success=document.execCommand('copy')}catch{}if(success)s.removeAllRanges()}
+ by('copy').textContent=success?'✓ 已复制，请到对话框粘贴':'已选中，可手动复制';clearTimeout(timer);timer=setTimeout(()=>by('copy').textContent='复制本段指令',4300)
+};
+by('send').onclick=()=>{
+ if(!attached||!by('input').value.trim())return;
+ by('sentFile').innerHTML=demoFile(id)+'<b>'+meta.fields[2]+'</b>';by('sentText').textContent=by('input').value;
+ by('response').textContent=meta.fields[6];by('resTitle').textContent=meta.fields[5];by('example').innerHTML=actual(id);by('compose').hidden=by('welcome').hidden=true;by('reply').hidden=by('after').hidden=false;by('attach').disabled=true;
+ const v=by('example').querySelector('video');if(v)v.play().catch(()=>{});if(window.innerWidth<=800)by('chat').scrollIntoView({block:'start'})
+};
+by('reset').onclick=()=>openPractice(id);
+function closePractice(e){if(e)e.preventDefault();if(window.parent!==window){window.parent.postMessage('hb27-return','*');return}if(window.opener&&history.length<=1)window.close();else location.href=returnLink()}
+by('return').onclick=closePractice;by('next').onclick=()=>ids.indexOf(id)===ids.length-1?closePractice():openPractice(ids[ids.indexOf(id)+1]);
+openPractice(new URL(location.href).searchParams.get('lesson'));
+</script>
+</body></html>

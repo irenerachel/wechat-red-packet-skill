@@ -1,0 +1,1056 @@
+{
+  "chapters": [
+    [
+      "安装 Skill",
+      "第一次使用，先把安装包和指令一起发给 Agent。"
+    ],
+    [
+      "角色三视图",
+      "用一张清晰正面照或角色图，先把形象定下来。"
+    ],
+    [
+      "静态红包",
+      "先用 A01 学会选款，后面可以换成任意款式。"
+    ],
+    [
+      "GIF 红包",
+      "可以让 Agent 做动作，也可以用工作区让静图动起来。"
+    ],
+    [
+      "视频红包",
+      "先确认视频模型和额度，再做动作、时长与声音。"
+    ],
+    [
+      "修改与导出",
+      "从一句修改要求，到裁剪、挂件和整套导出。"
+    ]
+  ],
+  "items": [
+    {
+      "id": "install",
+      "title": "下载 Skill，复制安装指令",
+      "short": "安装 Skill",
+      "duration": 11.15,
+      "steps": [
+        {
+          "title": "点「获取安装包和指令」",
+          "text": "在首页「新手教程」找到第 01 步。已收起时，先点「展开」。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "先点「下载 Skill 安装包」",
+          "text": "下载后保留 wechat-red-packet.zip，稍后拖进 Agent 对话。",
+          "start": 2.8,
+          "end": 5.5
+        },
+        {
+          "title": "再点「复制安装指令」",
+          "text": "复制的是上方整段文字，不用自己打字。",
+          "start": 5.5,
+          "end": 7.9
+        },
+        {
+          "title": "看到「已复制」就可以切到 Agent",
+          "text": "把安装包和指令一起发给能生成图片的 Agent，推荐 Codex。",
+          "start": 7.9,
+          "end": 11.15
+        }
+      ],
+      "gif": "install.gif",
+      "mp4": "install.mp4",
+      "poster": "install.webp",
+      "captions": "install.vtt",
+      "gifBytes": 1106388,
+      "videoBytes": 879857,
+      "section": 0,
+      "label": "下载和复制",
+      "hint": "点开首页的「新手教程」，在第 01 步获取安装包和指令。",
+      "detail": "下载 ZIP 后，记得再复制安装指令。附件太大时，先解压，把文件夹位置发给能读取它的 Agent。",
+      "key": "install",
+      "chapterNumber": 0
+    },
+    {
+      "id": "agent-install",
+      "title": "把安装包和指令一起发给 Agent",
+      "short": "安装对话",
+      "duration": 15.25,
+      "steps": [
+        {
+          "title": "先附上安装包",
+          "text": "真实安装时，拖入 wechat-red-packet.zip。文件太大可解压，再告诉 Agent 文件夹位置。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制安装指令",
+          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "安装是否成功",
+          "text": "核对 136 款模板、408 条提示词和 272 张挂件，缺失时请 Agent 重新检查。",
+          "start": 11.8,
+          "end": 15.25
+        }
+      ],
+      "gif": "agent-install.gif",
+      "mp4": "agent-install.mp4",
+      "poster": "agent-install.webp",
+      "captions": "agent-install.vtt",
+      "gifBytes": 985996,
+      "mp4Bytes": 640041,
+      "section": 0,
+      "label": "在 Agent 里安装",
+      "hint": "打开能生图的 Agent，强烈推荐 Codex，也可以用 Antigravity。",
+      "detail": "新建对话，把 ZIP 拖到输入框，粘贴刚才的安装指令。看到附件和文字再点发送。若提示重启，按提示操作。",
+      "key": "install",
+      "chapterNumber": 1
+    },
+    {
+      "id": "views",
+      "title": "选择画风，复制三视图指令",
+      "short": "角色三视图",
+      "duration": 13.2,
+      "steps": [
+        {
+          "title": "打开首页的「手绘」",
+          "text": "在第 02 步选一种画风，这里先看手绘版。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "点「3D 搪胶」比较两种画风",
+          "text": "看左边的正面、侧面和背面，右边是对应的指令。",
+          "start": 2.8,
+          "end": 5.2
+        },
+        {
+          "title": "选定画风，这次用「默认手绘」",
+          "text": "想要玩偶质感，可以留在 3D 搪胶版。",
+          "start": 5.2,
+          "end": 7.6
+        },
+        {
+          "title": "点右下角「复制三视图指令」",
+          "text": "用自己的照片或角色参考图，无需保存示例角色。",
+          "start": 7.6,
+          "end": 10
+        },
+        {
+          "title": "切回同一个 Agent",
+          "text": "附上自己的参考图，再粘贴指令。三视图满意后记得保存。",
+          "start": 10,
+          "end": 13.2
+        }
+      ],
+      "gif": "views.gif",
+      "mp4": "views.mp4",
+      "poster": "views.webp",
+      "captions": "views.vtt",
+      "gifBytes": 1343278,
+      "videoBytes": 1146946,
+      "section": 1,
+      "label": "选画风，取指令",
+      "hint": "选手绘或 3D 搪胶，复制自己喜欢的那一版。",
+      "detail": "示例使用手绘版。在首页点「3D 搪胶」可以复制另一种画风。已有三视图可跳到喜欢的红包类型。",
+      "key": "views",
+      "chapterNumber": 0
+    },
+    {
+      "id": "agent-views",
+      "title": "发角色图，保存一张三视图",
+      "short": "发图做三视图",
+      "duration": 15.25,
+      "steps": [
+        {
+          "title": "先附上照片或 IP 图",
+          "text": "用清晰的正面照片或卡通角色图。练习里只用示例图，不会真正上传。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制三视图指令",
+          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "保存三视图",
+          "text": "确认正面、侧面和背面是同一个角色，保存后选款时还要再附上。",
+          "start": 11.8,
+          "end": 15.25
+        }
+      ],
+      "gif": "agent-views.gif",
+      "mp4": "agent-views.mp4",
+      "poster": "agent-views.webp",
+      "captions": "agent-views.vtt",
+      "gifBytes": 1057964,
+      "mp4Bytes": 702698,
+      "section": 1,
+      "label": "发图，保存三视图",
+      "hint": "附上自己的照片或角色图，把三视图指令粘贴到刚才的对话。",
+      "detail": "确认正面、正侧面和背面的造型、配色、比例一致，再把图存好。后面提交选款指令时还要附上它。",
+      "key": "views",
+      "chapterNumber": 1
+    },
+    {
+      "id": "still",
+      "title": "单款复制静态图提示词",
+      "short": "静态图",
+      "duration": 12.2,
+      "steps": [
+        {
+          "title": "先切换到「静态图」",
+          "text": "要做静态红包，先点首页模板上方的「静态图」。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "直接点 A01「开门见喜」的画面",
+          "text": "点中间的插画，打开放大预览。右上角的「选择」留给多选。",
+          "start": 2.8,
+          "end": 5.7
+        },
+        {
+          "title": "点放大预览底部的「复制提示词」",
+          "text": "请 Agent 交付无字主封面和两张透明挂件。",
+          "start": 5.7,
+          "end": 9
+        },
+        {
+          "title": "看到「已复制」，切回同一个 Agent",
+          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
+          "start": 9,
+          "end": 12.2
+        }
+      ],
+      "gif": "still.gif",
+      "mp4": "still.mp4",
+      "poster": "still.webp",
+      "captions": "still.vtt",
+      "gifBytes": 1798544,
+      "videoBytes": 1140748,
+      "section": 2,
+      "label": "选款，复制指令",
+      "hint": "点「静态图」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
+      "detail": "「全部」默认复制视频指令。做静态图时，请先切到「静态图」。",
+      "key": "still",
+      "chapterNumber": 0
+    },
+    {
+      "id": "agent-still",
+      "title": "附上三视图，收齐三份静态素材",
+      "short": "静态图对话",
+      "duration": 15.25,
+      "steps": [
+        {
+          "title": "先附上角色三视图",
+          "text": "回到同一个 Agent 对话。把上一步保存的三视图再附上。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制静态图整套指令",
+          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "保存三份文件",
+          "text": "分别保存主封面、气泡挂件、封面挂件。透明挂件保持 PNG 格式。",
+          "start": 11.8,
+          "end": 15.25
+        }
+      ],
+      "gif": "agent-still.gif",
+      "mp4": "agent-still.mp4",
+      "poster": "agent-still.webp",
+      "captions": "agent-still.vtt",
+      "gifBytes": 1075897,
+      "mp4Bytes": 745064,
+      "section": 2,
+      "label": "发三视图，拿素材",
+      "hint": "三视图和整套指令一起发回同一个 Agent。",
+      "detail": "保存主封面 JPG、气泡挂件 PNG、封面挂件 PNG。预览中带黄色「开」字的整张图用来看效果。",
+      "key": "still",
+      "chapterNumber": 1
+    },
+    {
+      "id": "gif",
+      "title": "单款复制GIF 红包提示词",
+      "short": "GIF 红包",
+      "duration": 12.2,
+      "steps": [
+        {
+          "title": "先切换到「GIF 红包」",
+          "text": "想要循环播放的效果，先切到 GIF 红包。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "直接点 A01「开门见喜」的画面",
+          "text": "点中间的插画，打开放大预览。右上角的「选择」留给多选。",
+          "start": 2.8,
+          "end": 5.7
+        },
+        {
+          "title": "点放大预览底部的「复制提示词」",
+          "text": "请 Agent 生成循环动图，并检查首尾是否连贯。",
+          "start": 5.7,
+          "end": 9
+        },
+        {
+          "title": "看到「已复制」，切回同一个 Agent",
+          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
+          "start": 9,
+          "end": 12.2
+        }
+      ],
+      "gif": "gif.gif",
+      "mp4": "gif.mp4",
+      "poster": "gif.webp",
+      "captions": "gif.vtt",
+      "gifBytes": 1816664,
+      "videoBytes": 1212295,
+      "section": 3,
+      "label": "复制 GIF 指令",
+      "hint": "点「GIF 红包」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
+      "detail": "想做自己的角色，复制提示词后发给 Agent。直接下载 GIF 会保留网页里的示例角色。",
+      "key": "gif",
+      "chapterNumber": 0
+    },
+    {
+      "id": "agent-gif",
+      "title": "让小羊和花枝动起来",
+      "short": "GIF 对话",
+      "duration": 15.7,
+      "steps": [
+        {
+          "title": "先附上角色三视图",
+          "text": "有确认过的无字主画时，把它也附上，避免重新设计角色和场景。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制GIF 整套指令",
+          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "看动图首尾是否流畅",
+          "text": "保存无字主画。整套 GIF 用来分享，微信平台需要另行导出动态素材。",
+          "start": 11.8,
+          "end": 15.7
+        }
+      ],
+      "gif": "agent-gif.gif",
+      "mp4": "agent-gif.mp4",
+      "poster": "agent-gif.webp",
+      "captions": "agent-gif.vtt",
+      "gifBytes": 1126994,
+      "mp4Bytes": 754679,
+      "section": 3,
+      "label": "让角色动起来",
+      "hint": "把三视图和指令发给 Agent。已有无字主画时，把它一起附上。",
+      "detail": "先确认静态画面，再做小羊闻花的循环。检查首尾有没有跳帧、角色有没有变形。",
+      "key": "gif",
+      "chapterNumber": 1
+    },
+    {
+      "id": "makegif",
+      "title": "让自己的静图动起来，导出 GIF 与微信动态素材",
+      "short": "静图转 GIF",
+      "duration": 25.95,
+      "steps": [
+        {
+          "title": "点右侧的「预览与导出 GIF」",
+          "text": "添加静态主封面和两张挂件后，在「微信效果预览」里打开它。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "确认在「GIF 预览」页签",
+          "text": "在这里预览和下载动图。要跟 Agent 说明动作，切到「提示词」。",
+          "start": 2.8,
+          "end": 5.4
+        },
+        {
+          "title": "先看整套效果，再点「无字主画」",
+          "text": "左侧展示 2 秒循环，可以在两种预览之间切换。",
+          "start": 5.4,
+          "end": 8.5
+        },
+        {
+          "title": "点「下载无字主画 GIF」",
+          "text": "下载纯画面，用于保存或继续编辑。",
+          "start": 8.5,
+          "end": 11.55
+        },
+        {
+          "title": "点回「整套效果」",
+          "text": "看红包、聊天气泡和装饰一起动起来的样子。",
+          "start": 11.55,
+          "end": 13.95
+        },
+        {
+          "title": "点「下载整套预览 GIF」",
+          "text": "这张带按钮的动图适合分享给朋友。",
+          "start": 13.95,
+          "end": 17
+        },
+        {
+          "title": "提交到微信，切到「微信素材包」",
+          "text": "这里可以单独下载主封面、封面挂件和气泡挂件。",
+          "start": 17,
+          "end": 19.4
+        },
+        {
+          "title": "需要提交时，点「制作微信动态素材包」",
+          "text": "等浏览器处理完成，再保存 ZIP。处理速度取决于设备。",
+          "start": 19.4,
+          "end": 22.35
+        },
+        {
+          "title": "只解压最外层的 ZIP",
+          "text": "主封面、封面挂件和气泡挂件分开提交。里面的序列帧 ZIP 保持压缩。",
+          "start": 22.35,
+          "end": 25.95
+        }
+      ],
+      "gif": "makegif.gif",
+      "mp4": "makegif.mp4",
+      "poster": "makegif.webp",
+      "captions": "makegif.vtt",
+      "gifBytes": 2499194,
+      "videoBytes": 1375097,
+      "section": 3,
+      "label": "静图做 GIF",
+      "hint": "导入静图和挂件后，点「预览与导出 GIF」。手机先展开「微信效果预览」。",
+      "detail": "在「GIF 预览」切换整套效果和无字主画。要提交时，切到「微信素材包」，点「制作微信动态素材包」。只解压最外层。",
+      "key": "",
+      "chapterNumber": 2
+    },
+    {
+      "id": "gifedit",
+      "title": "把 GIF 主画转成可提交的动态素材",
+      "short": "GIF 转换",
+      "duration": 19.8,
+      "steps": [
+        {
+          "title": "点右上角「做自己的红包」",
+          "text": "拿到 Agent 做好的GIF 主画后，回到网页首页。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "点画面中央的「点击导入主封面」",
+          "text": "选没有微信按钮的 GIF 主画，带框的整套预览只用来展示。",
+          "start": 2.8,
+          "end": 5.4
+        },
+        {
+          "title": "点「预览片段」检查动作",
+          "text": "看人物、挂件和红包边缘是否自然，再决定保留哪一段。",
+          "start": 5.4,
+          "end": 8.8
+        },
+        {
+          "title": "选要导出的格式",
+          "text": "这里用 MP4。需要序列帧时，在「格式」里选 PNG 序列 ZIP。",
+          "start": 8.8,
+          "end": 11.75
+        },
+        {
+          "title": "点「确认裁剪并使用」",
+          "text": "页面会把选好的片段放进右侧的红包预览。",
+          "start": 11.75,
+          "end": 14.15
+        },
+        {
+          "title": "点下方「下载 MP4」",
+          "text": "原来的 GIF 可以留着分享，转换后的文件用作动态主封面。",
+          "start": 14.15,
+          "end": 17
+        },
+        {
+          "title": "核对导出的动态主封面",
+          "text": "这次得到一段 2 秒的 MP4。提交时再配上对应挂件。",
+          "start": 17,
+          "end": 19.8
+        }
+      ],
+      "gif": "gifedit.gif",
+      "mp4": "gifedit.mp4",
+      "poster": "gifedit.webp",
+      "captions": "gifedit.vtt",
+      "gifBytes": 2260172,
+      "videoBytes": 1611827,
+      "section": 3,
+      "label": "把 GIF 转成上传文件",
+      "hint": "已有无字 GIF 主画，可以直接从工作区导入。",
+      "detail": "预览后选 MP4 或 PNG 序列，确认裁剪后保存。请保留内层的 PNG 序列 ZIP。",
+      "key": "",
+      "chapterNumber": 3
+    },
+    {
+      "id": "video",
+      "title": "单款复制视频红包提示词",
+      "short": "视频红包",
+      "duration": 12.2,
+      "steps": [
+        {
+          "title": "先切换到「视频红包」",
+          "text": "想做视频，先点「视频红包」。生成视频会消耗自己的模型额度。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "直接点 A01「开门见喜」的画面",
+          "text": "点中间的插画，打开放大预览。右上角的「选择」留给多选。",
+          "start": 2.8,
+          "end": 5.7
+        },
+        {
+          "title": "点放大预览底部的「复制提示词」",
+          "text": "请 Agent 用确认的主画生成视频，说明要不要声音。",
+          "start": 5.7,
+          "end": 9
+        },
+        {
+          "title": "看到「已复制」，切回同一个 Agent",
+          "text": "把提示词粘贴到输入框，附上刚才保存的三视图，再一起发送。",
+          "start": 9,
+          "end": 12.2
+        }
+      ],
+      "gif": "video.gif",
+      "mp4": "video.mp4",
+      "poster": "video.webp",
+      "captions": "video.vtt",
+      "gifBytes": 1753716,
+      "videoBytes": 1160942,
+      "section": 4,
+      "label": "取视频指令",
+      "hint": "点「视频红包」，再点 A01 的红包画面，在放大预览里点「复制提示词」。",
+      "detail": "把三视图和指令一起发给可生成视频的 Agent。发之前确认模型和可用额度。",
+      "key": "video",
+      "chapterNumber": 0
+    },
+    {
+      "id": "agent-video",
+      "title": "用视频指令做 3 秒的红包",
+      "short": "视频对话",
+      "duration": 15.8,
+      "steps": [
+        {
+          "title": "先附上角色三视图",
+          "text": "有无字主画可以一起附上。先确认视频模型可用，并了解额度。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制视频整套指令",
+          "text": "网页里复制的整段指令需要原样粘贴，无需再手打一次。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "真实生成可能消耗额度。确认后再点 Agent 对话框里的发送箭头。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "看清 3 秒里的动作",
+          "text": "点视频检查声音和衔接。保留无字视频主画，带界面的演示只用来看效果。",
+          "start": 11.8,
+          "end": 15.8
+        }
+      ],
+      "gif": "agent-video.gif",
+      "mp4": "agent-video.mp4",
+      "poster": "agent-video.webp",
+      "captions": "agent-video.vtt",
+      "gifBytes": 1267229,
+      "mp4Bytes": 892690,
+      "section": 4,
+      "label": "生成 3 秒视频",
+      "hint": "把三视图和视频指令发给能做视频的 Agent。",
+      "detail": "先定好无字主画，再做视频。只想要环境声就写清楚。演示使用已完成的 A01，练习不会调用模型。",
+      "key": "video",
+      "chapterNumber": 1
+    },
+    {
+      "id": "videoedit",
+      "title": "截取视频片段，保留声音并导出",
+      "short": "视频编辑",
+      "duration": 25.05,
+      "steps": [
+        {
+          "title": "点右上角「做自己的红包」",
+          "text": "拿到 Agent 做好的主封面视频后，回到网页首页。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "点画面中央的「点击导入主封面」",
+          "text": "选择有声 MP4 主画，不要选带「开」字的演示视频。",
+          "start": 2.8,
+          "end": 5.4
+        },
+        {
+          "title": "先拖「起点」滑杆",
+          "text": "选想从哪里开始。这里从第 9 帧开始，约 0.38 秒。",
+          "start": 5.4,
+          "end": 7.8
+        },
+        {
+          "title": "再调「时长」",
+          "text": "这里保留 2 秒，共 48 帧。按自己需要调整即可。",
+          "start": 7.8,
+          "end": 10.2
+        },
+        {
+          "title": "勾选「导出保留原声」",
+          "text": "不想带声音，就取消勾选。原片有声音时才会出现这个选项。",
+          "start": 10.2,
+          "end": 13.3
+        },
+        {
+          "title": "点「预览片段」看一遍",
+          "text": "先看动作和起止位置，确认没有截掉重要画面。",
+          "start": 13.3,
+          "end": 16.8
+        },
+        {
+          "title": "确认格式是 MP4，再确认裁剪",
+          "text": "确认后，工作区会按选定的片段更新。",
+          "start": 16.8,
+          "end": 19.2
+        },
+        {
+          "title": "点下方「下载 MP4」",
+          "text": "这里先保存视频主封面。配齐两张挂件后，可以用「整套导出」。",
+          "start": 19.2,
+          "end": 22.3
+        },
+        {
+          "title": "核对导出时长与声音",
+          "text": "这份 MP4 是 2 秒的有声主封面。请用播放器打开听一遍。",
+          "start": 22.3,
+          "end": 25.05
+        }
+      ],
+      "gif": "videoedit.gif",
+      "mp4": "videoedit.mp4",
+      "poster": "videoedit.webp",
+      "captions": "videoedit.vtt",
+      "gifBytes": 3631585,
+      "videoBytes": 2478291,
+      "section": 4,
+      "label": "剪片段，保留原声",
+      "hint": "工作区导入视频，拖动「起点」和「时长」后点「预览片段」。",
+      "detail": "有音轨时才可保留原声。按「确认裁剪并使用」后下载 MP4，再看一次实际时长和声音。",
+      "key": "",
+      "chapterNumber": 2
+    },
+    {
+      "id": "agent-edit",
+      "title": "只改取景，保留原来的画面",
+      "short": "修改示范",
+      "duration": 15.25,
+      "steps": [
+        {
+          "title": "先附上需要修改的主画",
+          "text": "附上要修改的版本。想保持角色一致时，可以再附上三视图。",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "title": "复制修改要求",
+          "text": "把「保留什么、只改哪里、想要什么结果」写清楚。",
+          "start": 3.2,
+          "end": 6
+        },
+        {
+          "title": "点输入框，粘贴整段文字",
+          "text": "Mac 按 ⌘ V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。",
+          "start": 6,
+          "end": 9.05
+        },
+        {
+          "title": "核对附件和指令，再一起发送",
+          "text": "这是本地示范。正式制作时，需在自己的 Agent 里点发送。",
+          "start": 9.05,
+          "end": 11.8
+        },
+        {
+          "title": "核对修改前后",
+          "text": "对比两侧窗框和底部花枝。想自己调整取景，可以回到工作区重新裁剪。",
+          "start": 11.8,
+          "end": 15.25
+        }
+      ],
+      "gif": "agent-edit.gif",
+      "mp4": "agent-edit.mp4",
+      "poster": "agent-edit.webp",
+      "captions": "agent-edit.vtt",
+      "gifBytes": 1034768,
+      "mp4Bytes": 719756,
+      "section": 5,
+      "label": "跟 Agent 说怎么改",
+      "hint": "发回要改的那张图，说明想保留什么、只改哪里。",
+      "detail": "示范把略放大的主画恢复到完整构图。换成自己的要求后，再核对主体、四肢和挂件的衔接。",
+      "key": "edit",
+      "chapterNumber": 0
+    },
+    {
+      "id": "crop",
+      "title": "导入主封面，调整裁剪与重新取景",
+      "short": "主封面裁剪",
+      "duration": 23.2,
+      "steps": [
+        {
+          "title": "点右上角「做自己的红包」",
+          "text": "拿到 Agent 做好的图片后，回到网页首页。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "点画面中央的「点击导入主封面」",
+          "text": "选 Agent 给的主封面。这里用 957 × 1278 的 JPG 示范。",
+          "start": 2.8,
+          "end": 5.4
+        },
+        {
+          "title": "拖动「缩放」滑杆",
+          "text": "这里从 100% 调至 108%，同时看左边的人物有没有出框。",
+          "start": 5.4,
+          "end": 8.2
+        },
+        {
+          "title": "按住左边的图片，拖动取景",
+          "text": "避开上方文字区和下方按钮，把人物放在中间。",
+          "start": 8.2,
+          "end": 10.8
+        },
+        {
+          "title": "点「确认裁剪并使用」",
+          "text": "右边的微信预览会用调整后的画面。",
+          "start": 10.8,
+          "end": 13.2
+        },
+        {
+          "title": "想改取景，点「重新裁剪」",
+          "text": "保留原图，可以随时回到裁剪窗口。",
+          "start": 13.2,
+          "end": 15.6
+        },
+        {
+          "title": "把缩放滑杆拉回 100%",
+          "text": "这张原图的比例已经合适，恢复全图正好。",
+          "start": 15.6,
+          "end": 18
+        },
+        {
+          "title": "再点「确认裁剪并使用」",
+          "text": "预览更新后，再去添加两张挂件。",
+          "start": 18,
+          "end": 20.4
+        },
+        {
+          "title": "看下方的尺寸与体积提示",
+          "text": "这次的主封面已合格。以后更换主图，也在这里检查。",
+          "start": 20.4,
+          "end": 23.2
+        }
+      ],
+      "gif": "crop.gif",
+      "mp4": "crop.mp4",
+      "poster": "crop.webp",
+      "captions": "crop.vtt",
+      "gifBytes": 3504419,
+      "videoBytes": 2555386,
+      "section": 5,
+      "label": "重新裁剪主画",
+      "hint": "点「做自己的红包」，在工作区点「点击导入主封面」。",
+      "detail": "调整缩放和位置，点「确认裁剪并使用」。不满意可以重新裁剪，导出时采用确认后的取景。",
+      "key": "",
+      "chapterNumber": 1
+    },
+    {
+      "id": "charms",
+      "title": "分别上传气泡挂件和封面挂件",
+      "short": "添加挂件",
+      "duration": 17.8,
+      "steps": [
+        {
+          "title": "点「气泡挂件」右边的「＋ 上传」",
+          "text": "手机先展开「上传素材」。气泡挂件用 480 × 384 的透明 PNG。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "看清上下边缘，再确认裁剪",
+          "text": "中间要留空，避免遮住聊天气泡里的文字。",
+          "start": 2.8,
+          "end": 5.2
+        },
+        {
+          "title": "接着上传「封面挂件」",
+          "text": "选择 1053 × 1746 的透明 PNG，用在大红包上。",
+          "start": 5.2,
+          "end": 7.6
+        },
+        {
+          "title": "检查位置后，点「确认裁剪并使用」",
+          "text": "保留透明背景，让图案与主封面的边缘衔接。",
+          "start": 7.6,
+          "end": 10.2
+        },
+        {
+          "title": "点右上方的「对话」",
+          "text": "看聊天里小红包的上下装饰，有没有碰到文字。",
+          "start": 10.2,
+          "end": 12.6
+        },
+        {
+          "title": "再切换到「拆红包」",
+          "text": "大红包使用另一张挂件。对照两个场景检查是否配套。",
+          "start": 12.6,
+          "end": 15
+        },
+        {
+          "title": "确认「显示挂件」已勾选",
+          "text": "手机点底部「微信效果预览」展开，检查图案是否盖住脸或「开」字。",
+          "start": 15,
+          "end": 17.8
+        }
+      ],
+      "gif": "charms.gif",
+      "mp4": "charms.mp4",
+      "poster": "charms.webp",
+      "captions": "charms.vtt",
+      "gifBytes": 1805401,
+      "videoBytes": 1480437,
+      "section": 5,
+      "label": "分别装上两个挂件",
+      "hint": "分别上传「气泡挂件」和「封面挂件」。手机上先展开「上传素材」。",
+      "detail": "检查小红包，再切到「拆红包」看大挂件。手机上展开「微信效果预览」后点放大图标，就能试开合。留意重复道具和空圈。",
+      "key": "",
+      "chapterNumber": 2
+    },
+    {
+      "id": "export",
+      "title": "检查红包开合，导出整套素材",
+      "short": "预览与导出",
+      "duration": 25.75,
+      "steps": [
+        {
+          "title": "试着改一句祝福语",
+          "text": "在右下角输入「新岁开门见喜」。祝福语、昵称只影响模拟预览。",
+          "start": 0,
+          "end": 3.15
+        },
+        {
+          "title": "点预览下方的放大图标",
+          "text": "电脑在右侧查看。手机先展开底部的「微信效果预览」。",
+          "start": 3.15,
+          "end": 5.55
+        },
+        {
+          "title": "点黄色「开」字，查看领取详情",
+          "text": "留意打开后露出的画面是否完整，按钮本身不用画进主图。",
+          "start": 5.55,
+          "end": 8.5
+        },
+        {
+          "title": "点下方「收回红包」",
+          "text": "先看领取详情，确认露出的画面完整，再收回红包。",
+          "start": 8.5,
+          "end": 11.55
+        },
+        {
+          "title": "点右上角的「×」关闭放大预览",
+          "text": "回到工作区，继续检查素材。",
+          "start": 11.55,
+          "end": 13.95
+        },
+        {
+          "title": "点右上角「整套导出」",
+          "text": "先看生成的清单，核对各项素材。",
+          "start": 13.95,
+          "end": 16.6
+        },
+        {
+          "title": "核对「确认导出清单」",
+          "text": "检查主封面和两张挂件是否合格。缺少文件时，点「返回编辑」。",
+          "start": 16.6,
+          "end": 19.65
+        },
+        {
+          "title": "点「确认导出」，保存 ZIP",
+          "text": "清单里标明「本次不导出」的选填项目，不会附在压缩包里。",
+          "start": 19.65,
+          "end": 22.45
+        },
+        {
+          "title": "解压下载的 ZIP，核对三份文件",
+          "text": "这套静态素材包含 1 张主封面、1 张气泡挂件和 1 张封面挂件。",
+          "start": 22.45,
+          "end": 25.75
+        }
+      ],
+      "gif": "export.gif",
+      "mp4": "export.mp4",
+      "poster": "export.webp",
+      "captions": "export.vtt",
+      "gifBytes": 3076051,
+      "videoBytes": 1903610,
+      "section": 5,
+      "label": "改祝福，整套导出",
+      "hint": "改好祝福语，放大预览，点「开」和「收回红包」。再点「整套导出」。",
+      "detail": "核对主封面和两种挂件，点「确认导出」，解开最外层 ZIP。想再改点「返回编辑」。黄色圆钮仅用于预览。",
+      "key": "",
+      "chapterNumber": 3
+    },
+    {
+      "id": "examples",
+      "title": "下载示例，复制多款红包的整套指令",
+      "short": "下载与多选",
+      "duration": 28.1,
+      "steps": [
+        {
+          "title": "想先看成品，选一款红包",
+          "text": "点 A01 右上角的「选择」。下面的下载按钮会保存示例角色的成品。",
+          "start": 0,
+          "end": 2.8
+        },
+        {
+          "title": "点底部「GIF」保存完整演示",
+          "text": "得到带微信界面和「开」字的循环动图，用来分享效果。",
+          "start": 2.8,
+          "end": 5.75
+        },
+        {
+          "title": "点「静图」下载素材包",
+          "text": "解压后是主封面和两张透明挂件。",
+          "start": 5.75,
+          "end": 8.15
+        },
+        {
+          "title": "点「视频」下载有声主画",
+          "text": "这里下载的是主封面 MP4，配套挂件可以从静图包中取。",
+          "start": 8.15,
+          "end": 10.95
+        },
+        {
+          "title": "想编辑这一款，可以点「去制作」",
+          "text": "想同时做几款，留在本页，继续选下一张。",
+          "start": 10.95,
+          "end": 13.85
+        },
+        {
+          "title": "再点 A02 右上角的「选择」",
+          "text": "这次同时选中 A01 和 A02。",
+          "start": 13.85,
+          "end": 16.65
+        },
+        {
+          "title": "点底部的「使用所选」",
+          "text": "按钮上的数字 2 表示已经选中两款红包。",
+          "start": 16.65,
+          "end": 19.65
+        },
+        {
+          "title": "检查勾选的红包类型",
+          "text": "这里示范两款都做成 GIF。想同时生成静态图，也可以一起勾选。",
+          "start": 19.65,
+          "end": 22.6
+        },
+        {
+          "title": "点「复制整套指令」",
+          "text": "一次复制两款红包的提示词。",
+          "start": 22.6,
+          "end": 25.1
+        },
+        {
+          "title": "切回同一个 Agent，附上三视图",
+          "text": "粘贴整套指令，确认附件是自己的三视图，再一起发送。",
+          "start": 25.1,
+          "end": 28.1
+        }
+      ],
+      "gif": "examples.gif",
+      "mp4": "examples.mp4",
+      "poster": "examples.webp",
+      "captions": "examples.vtt",
+      "gifBytes": 3798142,
+      "videoBytes": 3041906,
+      "section": 5,
+      "label": "下载示例与多选",
+      "hint": "点卡片右上角的「选择」，底部可下载静图、GIF 或视频。",
+      "detail": "下载示例会保留阿真的形象。要做自己的，选好一款或多款，点「使用所选」，选好格式再复制整套指令。",
+      "key": "",
+      "chapterNumber": 4
+    }
+  ]
+}
