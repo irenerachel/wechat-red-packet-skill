@@ -1520,7 +1520,149 @@ body.isEdition.withNear27:has(#near27[data-place=dock][data-folded=false]) #toas
  #exReview .exPass{padding:3px 6px}
 }
 
-#installText27{overflow-wrap:anywhere;white-space:pre-wrap}#lesson27 .row27 .gold27{color:white!important;background:#a82617!important}/* 2027 羊年 · 模板与工作区 */
+body #toast.toast{top:max(12px,env(safe-area-inset-top));bottom:auto;pointer-events:none;max-width:min(90vw,460px);padding:10px 16px;font-size:13px;text-align:center}
+#crop27 .c27-ctrl{justify-content:flex-start;gap:8px;padding:13px 18px}
+#crop27 .c27-pane{gap:8px;padding:14px 16px}
+#crop27 #cropLegend{font-size:12px;gap:10px;margin:0}
+#crop27 #cropSmall{background:#fff1d6;color:#8f3b0b;padding:8px 10px;margin:0;border-radius:9px;font-size:13px;line-height:1.5}
+#crop27 #cColour27:not([hidden]){display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+#crop27 #cColour27 label{margin-right:auto}
+#crop27 #cColour27.mutedColour{opacity:.52}
+#crop27 #cColour27 button{display:grid;place-items:center;width:32px;height:32px}
+#crop27 #cColour27 button:before{content:'';width:24px;height:24px;background:var(--sw);border-radius:50%;box-shadow:inset 0 0 0 1px #65311933}
+#crop27 #cColour27 button:enabled:hover:before{outline:2px solid #963022;outline-offset:2px}
+#crop27 #cropMini:not([hidden]){display:flex;align-items:center;justify-content:center;gap:14px;background:#f6ede2;padding:7px;border-radius:10px;color:#79513c;font-size:13px}
+#cropMini canvas{height:clamp(84px,14vh,166px);width:auto;max-width:55%;object-fit:contain}
+#crop27 #cTime27:not([hidden])~#cropMini canvas{height:75px}
+#crop27 #cMoves27 input:disabled{opacity:.55}
+#crop27 #cMoves27 label output{color:#7a4c35}
+#crop27 #cConfirm27{background:#a2261a!important;color:#fff!important;border-color:#a2261a!important}
+#crop27 .c27-info,#crop27 .c27-note{font-size:12px}
+body #studio .stage>.tooltop{display:grid;grid-template-columns:100%;gap:0;padding:7px 13px;align-content:start}
+body #studio .stage .cropHeading{display:flex;align-items:center;gap:8px;width:100%;height:36px;min-width:0}
+body #studio .stage #artTitle{white-space:nowrap}
+body #studio .stage #artMeta{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #studio .stage #uSub27:not([hidden])+#artMeta{display:none}
+body #studio .stage #uSub27:not([hidden]){flex:1;min-width:0;display:flex;align-items:center;gap:4px;margin:0;padding:0;background:none;border:0}
+body #studio .stage #uOrigin27{white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden;margin-right:auto}
+body #studio .stage #uSub27 button{flex:none;white-space:nowrap;padding:5px 7px;min-height:32px;border-radius:8px}
+body #studio .stage #uRecrop27{background:#f9dfd3;color:#8f2313;font-weight:650}
+body #studio .stage .tooltop .toolbar{height:36px;justify-content:flex-end;gap:10px}
+body #studio .stage{align-self:start}
+body #studio .stage #drop{--frame:clamp(420px,calc(100dvh - 284px),740px);height:var(--frame);min-height:0;flex:none;position:relative;padding:10px 12px 40px;justify-content:center}
+body #studio .stage #drop #board{max-width:min(100%,calc((var(--frame) - 54px)*.7488));margin:auto}
+body #studio .stage #drop #board:has(#art[width="720"],#art[width="480"]){max-width:100%}
+body #studio .stage #drop #board:has(#art[width="1053"]),body #studio .stage #drop #board:has(#caEdge:not([hidden])){max-width:min(100%,calc((var(--frame) - 80px)*.602))}
+body #studio .stage #drop #legend{position:absolute;bottom:11px;left:0;right:0;gap:10px;margin:0}
+body #studio .stage #drop #caBoundary{position:absolute;bottom:33px;left:0;right:0;margin:0}
+body #studio .stage .infobar{min-height:76px}
+@media(max-width:760px){
+ body #studio .stage #drop{--frame:clamp(318px,44dvh,446px)}
+ body #studio .stage .cropHeading,body #studio .stage .tooltop .toolbar{height:42px}
+ body #studio .stage #uSub27 button,#crop27 #cColour27 button,#crop27 #cBg27{min-width:40px;min-height:40px}
+ #crop27 .c27-ctrl{padding:8px 12px}
+ #crop27 .c27-pane{padding:8px 12px}
+ #crop27 #cColour27 label{gap:4px}
+ #crop27 #cropLegend,body #studio .stage #drop #legend{gap:8px}
+ #crop27 #cropMini canvas{height:88px}
+}
+body #studio .stage #drop:has(#art[width="720"]){padding-block:10px}
+@media(max-width:760px){
+ body #toast.toast{top:calc(69px + env(safe-area-inset-top));z-index:140}
+ #crop27 input[type="range"]{height:40px;margin:-4px 0 1px}
+ #crop27 .c27-note>span{font-size:0}
+ #crop27 .c27-note>span:after{content:"拖动移位，下方滑杆缩放";font-size:12px}
+ #crop27 :is(#cReset27,#cPlay27,#cLineRow27,#cSoundBox27,#cFormat27){min-height:40px;min-width:40px}
+ #crop27 #cLineRow27{display:inline-flex;align-items:center}
+ #crop27 #cLineRow27[hidden]{display:none}
+}
+
+
+html:has(dialog[open]){overflow:hidden!important;overscroll-behavior:none!important}
+body:has(dialog[open]){overscroll-behavior:none!important}
+dialog[open]{overscroll-behavior:contain}
+body.isEdition #edition{overflow-anchor:none}
+html:has(body.isEdition){scroll-behavior:auto}
+
+#draft39{display:flex;align-items:center;gap:8px;padding:0 4px 8px;min-height:40px;color:#735c4e;font-size:13px}
+#draft39[hidden],#draft39 button[hidden]{display:none!important}
+#draft39 span{flex:1;min-width:0;line-height:1.4}
+#draft39 button{font-size:13px;color:#962919;padding:5px 10px;min-height:34px;flex-shrink:0;border:1px solid #d9c8b6;border-radius:10px;background:#fffaf3}
+#draft39 button:hover{background:#fff0e5;border-color:#cc9c87}
+#draft39[data-fail] span{color:#a32714}
+@media(max-width:680px){#draft39{gap:5px;padding:0 0 6px}#draft39 button{padding:0 8px;min-height:40px}}
+
+
+#typeExplanation{text-align:center;font-size:12px;color:#795746;line-height:18px;margin:0 auto 3px}
+#edgrid[data-mode=pieces] .edpic,#edBig[data-frame=pieces]{background:repeating-conic-gradient(#f4ecdf 0 25%,#fffaf2 0 50%) 0 0/20px 20px!important}
+body.isEdition #edition #edgrid[data-mode=pieces] .edpic{aspect-ratio:1/1.12!important;height:auto!important;min-height:0!important}
+body.isEdition #edition #edgrid[data-mode=pieces] .edpic>canvas{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important}
+.wx-loop.nameplate::after,.wx-loop:has(.wx-film-frame.is-ready)::after,#wxStarter .sCard:has(img)::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--nameplate) center/100% 100% no-repeat;z-index:5}
+#wxStarter .sCard:has(img)::after{display:none}
+#choicePanel{position:fixed;margin:0;inset:0 auto auto 0;max-width:96vw;width:402px;max-height:92dvh;background:#fffaf2;padding:0;border-radius:16px;border:1px solid #e9c397;box-shadow:0 14px 50px #51190c33;color:#482d20}
+#choicePanel::backdrop{background:#2b120d26;backdrop-filter:none}
+.choiceBody{padding:14px;display:grid;gap:10px}
+.choiceActions,#promptKinds{display:flex;gap:7px}
+#choicePanel button{flex:1;font-size:14px;min-height:42px;border-radius:10px;background:#fff7ea;border:1px solid #e1c5a7;color:#8a281a}
+#choicePanel #promptKinds button[aria-pressed=true]{background:#ffe1cd;border-color:#de7854;color:#912012;font-weight:700}
+#choicePanel #copyOne,#edZoom #zoomPick[aria-pressed=true]{background:linear-gradient(112deg,#be3021,#991813)!important;color:white!important;font-weight:680}
+#choicePanel #promptNote{margin:0;color:#84533c;font-size:13px}
+#oneText{font:14px/1.7 system-ui;background:#f6edde;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin:0;height:clamp(110px,31dvh,305px);overflow:auto;overscroll-behavior:contain;user-select:text}
+#choicePanel .choiceActions:last-child button{font-size:13px;border:0;background:transparent}
+#choicePanel .choiceActions:last-child #groupOne{background:#f9e7cb}
+#edZoom #zoomPick{border:1px solid #d68765!important;color:#9b2516!important;font-weight:640}
+body #edZoom{width:min(96vw,520px);padding:0 12px 8px!important;overflow-x:hidden}
+body #edZoom #edBig[data-frame=both]{--height:min(70dvh,calc(97dvh - 219px),132vw);height:var(--height);align-items:flex-start!important;padding:0;overflow:hidden}
+body #edZoom #edBig[data-frame=both]>canvas:first-child{height:calc(var(--height)*1.32875)!important;max-height:none!important;width:auto!important;flex:none}
+body #edZoom :is(#edScenes,.zoomBase,#uxPlayer){margin:5px auto;padding:0;gap:6px}
+body #edZoom .edHint{margin:2px}
+body #edZoom #uxPlayer button{min-height:40px}
+body #edZoom #uxPlayer #singlePrompt{min-width:102px}
+body #edZoom #uxPlayer{flex-wrap:wrap}
+body #edZoom #uxPlayer #uxAssets{display:inline-flex!important;align-items:center}
+body #edZoom #uxPlayer #uxAssets:only-child{display:inline-flex!important}
+body #edZoom #edScenes button.on{background:#f9ddc9!important;color:#9b2316}
+body #edZoom .zoomTop .wx-zoomBtn{display:none!important;background:#fff4da!important;color:#8a291b!important}
+body dialog:is(#lesson27,#use27,#samples27,#rl27,#choicePanel,#edZoom,#tipsDialog,#ipStudy,#promptDialog,#guideDialog,#crop27,#caZoom,#exReview,#motionSheet,#motionManual,#wxSet,#toySheet,#videoInfo,#movieAlbum) :is(.ph27,.rl27-head,.choiceHead,.zoomTop,.split.top,.ipLine,.c27-head,.ca-title,.exHead,.wx-head,.toyH),body dialog:is(#videoInfo,#movieAlbum)>header{
+ background:linear-gradient(115deg,#9b1713,#bd4124)!important;color:#fff6df!important;border:0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px!important;position:sticky;top:0;z-index:9}
+body dialog:is(#edZoom,#choicePanel,#tipsDialog,#lesson27,#rl27,#crop27,#use27,#samples27,#exReview,#caZoom,#ipStudy,#motionSheet,#wxSet,#videoInfo,#movieAlbum,#promptDialog,#guideDialog,#toySheet) :is(.ph27,.rl27-head,.choiceHead,.zoomTop,.split.top,.ipLine,.c27-head,.ca-title,.exHead,.wx-head,.toyH,header) :is(h2,b,strong,small,p){color:#fff4db!important;margin:0}
+body dialog .choiceHead h2{font-size:17px;font-family:var(--serif)}
+body #edZoom .zoomTop{margin:0 -12px 5px!important}
+body dialog[open]:not(#uWait27) :is(button.close,button[data-dismiss][aria-label],#caExit,#exClose,#cClose27,.choiceHead button,.rl27-head button,button[aria-label^="关闭"]):not(.edAction){
+ flex:0 0 40px!important;min-width:40px!important;min-height:40px!important;height:40px!important;width:40px!important;position:static!important;margin:0 0 0 auto!important;display:inline-flex;justify-content:center;align-items:center;background:#fff3df22!important;border-radius:50%!important;color:#fff!important;border:1px solid #fff8d877!important;font-size:22px!important;padding:0!important}
+[data-rl27]:hover{box-shadow:0 0 0 2px #d8a76b!important;cursor:pointer}
+body:not(.isEdition) footer{padding-bottom:105px!important}
+@media(max-width:759px){
+ #choicePanel{inset:auto 0 0!important;border-radius:20px 20px 0 0;margin:auto;width:100vw;max-width:100vw;padding-bottom:env(safe-area-inset-bottom)}
+ #oneText{height:25dvh}
+ body #edZoom #uxPlayer button{padding-inline:7px!important}
+ body #edZoom #uxPlayer #singlePrompt{min-width:94px!important}
+ #typeExplanation{padding:0 5px}
+}
+
+@media(max-width:675px){body.isEdition #edition .edhead>#sampleBtn27{display:block!important;position:absolute;bottom:0;left:47%;transform:translateX(-50%);font-size:13px;color:#8a3929;border:0;background:transparent}
+body #edZoom #uxPlayer button{font-size:12px!important;padding-inline:4px!important;min-width:40px!important}
+body #edZoom #uxPlayer{gap:4px}body #edZoom #uxPlayer #singlePrompt{min-width:82px!important}}
+#edgrid[data-mode=pieces] .edpic canvas{background-color:transparent!important}
+#edgrid[data-mode=pieces] .edpic{background-image:conic-gradient(#f0e8dd 25%,#fffaf3 0 50%,#f0e8dd 0 75%,#fffaf3 0)!important;background-size:18px 18px!important}
+
+body #studio #board #trySample:not([hidden]){background:linear-gradient(120deg,#ba3222,#981c16)!important;color:#fff!important}
+body.isEdition #edition #edgrid[data-mode=pieces] .edcard .edpic,body #edBig[data-frame=pieces]{background:conic-gradient(#efe6db 25%,#fffaf4 0 50%,#efe6db 0 75%,#fffaf4 0) 0 0/18px 18px!important;border-radius:9px!important}
+body.isEdition #edition #edgrid[data-mode=pieces][data-group=AB] .edcard .edpic{max-width:min(100%,310px);margin-inline:auto!important}
+#edition .initialPhoto{position:relative;display:block}
+#edition #wxStarter .initialPhoto img{display:block}
+#edition .initialPhoto:after{content:"";position:absolute;inset:0 9px;background:var(--nameplate) center/100% 100% no-repeat;pointer-events:none}
+@media(max-width:675px){#edition .initialPhoto:after{inset:0 6px}}
+body #choicePanel #promptKinds button{min-width:0}
+body #edZoom #edBig[data-frame=both]{--height:min(70dvh,calc(97dvh - 222px),132vw,808px)}
+body #edZoom .zoomTop h2{font-size:15px}
+body #edZoom .zoomTop .wx-zoomBtn{display:none!important}
+body.isEdition #edition .edhead #sampleBtn27{font-size:13px!important}
+
+body #edZoom #edBig.wx-filming[data-frame=both]>canvas:first-child:not([aria-busy=true]){clip-path:none!important;opacity:0!important}
+
+
+:root{--nameplate:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDUzIDIzMjAiPjxyZWN0IHg9IjM5MiIgeT0iMzY2IiB3aWR0aD0iMzY3IiBoZWlnaHQ9Ijc5IiByeD0iMTgiIGZpbGw9IiM4NzE0MTYiIHN0cm9rZT0iI2VlYjQ2ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTc1IiB5PSI0MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDYiIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiIgZmlsbD0iI2ZmZTJhZSI+6Zi/55yfIOWPkeWHuueahOe6ouWMhTwvdGV4dD48L3N2Zz4=)}#installText27{overflow-wrap:anywhere;white-space:pre-wrap}#lesson27 .row27 .gold27{color:white!important;background:#a82617!important}/* 2027 羊年 · 模板与工作区 */
 :root{--uxCanvas:#f8f3ea;--uxPaper:#fffcf7;--uxRule:#e3d6c5;--uxRed:#95281c;--uxPink:#f9e5da;--uxGold:#996021;--uxSoft:#70584a;--uxRad:15px;--uxTop:70px;--uxBottom:84px}
 html{scroll-padding-top:var(--uxTop);scroll-padding-bottom:var(--uxBottom)}
 html body,html body.isEdition{background:var(--uxCanvas)!important;color:#342720;--canvas:var(--uxCanvas);--line:var(--uxRule);--paper:var(--uxPaper);--radius:var(--uxRad);--faint:var(--uxSoft)}
@@ -1895,23 +2037,10 @@ body.isEdition #edition #toyTabs button[aria-pressed="true"]{background:#f9e1d6!
 body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge{font-size:12px!important}
 body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge:before{display:none!important}
 @media(max-width:675px){#edition #wxStarter .sCard>div>span i{display:block!important;font-style:normal!important}}
-
-/* 朱红与鎏金 */
-body.isEdition #edition #guideStart{
- background:radial-gradient(ellipse at 10% -100%,#fc8760aa,transparent 57%),radial-gradient(ellipse at 65% 120%,#7d090b99,transparent 50%),linear-gradient(112deg,#a32018,#bb3520 32%,#9b1815 75%,#8d1312);
- color:#fff6e2;border-color:#9d2418;box-shadow:inset 0 0 0 1px #84151033,0 3px 9px #9a371313}
-#edition #guideStart:after,#edition #guideStart:before{display:block}
-#edition #guideStart:after{inset:4px;border-radius:9px}
-body.isEdition #edition #guideStart>section{border-color:#ffdbab61!important}
-body.isEdition #edition #guideStart :is(h2,h3,p),body.isEdition #edition #guideStart #collapseGuide{color:#fff7e6!important}
-body.isEdition #edition #guideStart :is(.title27 em,strong,.same27,#collapseGuide span){color:#ffe2a7!important}
-#collapseGuide i{background:#ffda87;box-shadow:0 0 0 2px #fac56540}
-body.isEdition #edition #guideStart button:not(#collapseGuide){background:#78101138;color:#fff7e3;border-color:#ffc98999}
-body.isEdition #edition #guideStart button#install27,body.isEdition #edition #guideStart button:not(#collapseGuide):hover{background:linear-gradient(110deg,#fff0c9,#ffd99d);color:#832116;border-color:#ffe1a8}
-body.isEdition #edition .edhead .edactions #edImport,body.isEdition #edition #uxDock #useNow27:enabled,body.isEdition #edition #uxNav #wxSwitch .wx-segment button[aria-pressed=true],body.isEdition #edition #edgrid .edcard.picked27 .edcardtop .edpick,#wxStarter .sCard button[aria-pressed=true]{
+body.isEdition #edition .edhead .edactions #edImport,body.isEdition #edition #uxDock #useNow27:enabled,body.isEdition #edition #edgrid .edcard.picked27 .edcardtop .edpick,#wxStarter .sCard button[aria-pressed=true]{
  background:linear-gradient(115deg,#bf3622,#9c1914)!important;border-color:#a22519!important;color:#fff8e7!important;box-shadow:0 2px 5px #871d151c!important}
 body.isEdition #edition .edhead .edactions #edImport:hover,body.isEdition #edition #uxDock #useNow27:enabled:hover{background:#8e1411!important}
-#edition #edImport svg,#edition #uxNav .wx-segment button[aria-pressed=true] svg{color:#ffe1a5!important}
+#edition #edImport svg{color:#ffe1a5!important}
 body.isEdition #edition #edgrid .edcard:not(.picked27) .edcardtop .edpick{color:#b12a19!important;border-color:#e6a392!important;background:#fff5ec!important}
 body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge.wx-is-video,#wxStarter .sCard small{background:#ffe5d9!important;color:#9b2516!important}
 body.isEdition[data-media=gif] #edition #edgrid .edcard .minor27 .wx-type-badge{background:#ffedc6!important;color:#805009!important}
@@ -1925,6 +2054,19 @@ body #edZoom #uxPlayer #singlePrompt{background:linear-gradient(110deg,#bc3020,#
 body #edZoom #uxPlayer{position:sticky;bottom:0;z-index:4;background:var(--uxPaper)}
 body #edZoom .zoomTop .wx-zoomBtn{color:#842619!important;background:#faead7!important}
 @media(max-width:360px){body #edZoom #uxPlayer #singlePrompt{min-width:94px}}
+
+body.isEdition #edition #guideStart{background:linear-gradient(106deg,#fae9d7,#fff9ed);margin-block:8px}
+body.isEdition #edition #guideStart :is(.lead27,section){gap:9px}
+body.isEdition #edition #guideStart button#install27{background:#ffedc9;border-color:#dbb172;color:#852c16}
+@media(min-width:1150px){
+ body.isEdition #edition #guideStart{padding:22px 5px!important;margin-block:16px}
+ body.isEdition #edition #guideStart :is(.lead27,section){gap:13px;padding-inline:clamp(20px,2vw,38px)}
+ body.isEdition #edition #guideStart p{line-height:1.65;font-size:14px!important}
+ body.isEdition #edition #uxNav{padding-block:15px}
+ body.isEdition #edition #edgrid{gap:24px}
+}
+@media(max-width:675px){body.isEdition #edition #guideStart section{padding-block:11px!important;gap:5px 6px}}
+@media(min-width:961px) and (max-width:1149px){body.isEdition #edition #edgrid .edcard .edpic{width:calc(100% - 26px)!important;margin-inline:auto!important}}
 
 </style><script>try{if(localStorage.getItem("hongbao.guide.collapsed")==="1")document.documentElement.classList.add("guideClosed")}catch{}</script><style id="hg27css">#edition .edhead button#help27{gap:6px;white-space:nowrap;min-width:0}
 #edition .edhead #help27 .t27Badge{width:auto;height:auto;min-height:0;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em;font:bold 10px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:1px 5px;border-radius:5px;border:none;background:linear-gradient(140deg,#b22e1c,#881b11);color:#fff2d0}
@@ -2109,7 +2251,7 @@ body:has(#hbTour27[open]){overflow:hidden}
 @media(max-width:690px){#edition .edhead button#help27 .t27full{display:none}}
 @media (max-height:620px) and (min-width:621px){#hbTour27 #t27Screen{max-height:calc(100dvh - 206px)}#hbTour27.t27big #t27Screen{max-height:none}#hbTour27 .t27cats button{min-height:31px;padding:5px 2px}}
 
-</style></head>
+</style><style>#hbTour27 #t27Close{display:flex!important;align-items:center;justify-content:center;color:#8c261b!important;background:#fff3dc!important}#edition .edhead #help27 .t27Badge{font-size:12px!important}#hbTour27 button,#hbOverlay27 button{min-height:40px;min-width:40px}#hbTour27 #t27Screen button[hidden]{display:none!important}@media(max-width:480px){#edition .edhead #help27 .t27Badge{display:none!important}}</style></head>
 <body class="isEdition wx-boot"><header><div class="wrap">
 <div class="logo">
   <svg viewBox="0 0 55 60" aria-hidden="true" fill="none" stroke="#a32416" stroke-width="2.3" stroke-linejoin="round">
@@ -2145,7 +2287,7 @@ body:has(#hbTour27[open]){overflow:hidden}
 <span class="wx-status" id="wxState" aria-live="polite">136 款，每款都有视频、GIF 和静态图</span></div>
 <div id="filmCommands" hidden><button type="button" id="allPause">全部暂停</button><button type="button" id="filmLength">从头播放</button><button type="button" id="showAllAgain">全部 136 款</button><button id="filmPack" type="button">导出 136 款 ↓</button></div>
 </section><button type="button" id="styleBtn" aria-expanded="false" aria-controls="styleFly"><span>全部风格</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 5 5 5-5"/></svg></button><div class="edtools"><div id="edTabs" class="edtabs" role="group" aria-label="预览场景">
-  <button data-k="both" class="on" aria-pressed="true">整套效果</button><button data-k="bubble" aria-pressed="false">聊天气泡</button><button data-k="details" aria-pressed="false">领取详情</button><button data-k="pieces" aria-pressed="false">单看挂件</button></div></div><div id="styleFly" hidden><div id="edSets" role="group" aria-label="更多看图方式"><button data-f="ALL" aria-pressed="true">全部风格</button><button data-f="NEW" aria-pressed="false">新增 72 款</button><button data-f="AB" aria-pressed="false">对比两种风格</button></div><div class="styleNote">按风格筛选 <span><b>★</b> 推荐风格</span></div><div id="families" role="group" aria-label="选择画面版本"><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="A" aria-pressed="false" style="--dot:#d86f26"><i>A</i><span>锦绣光影<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="B" aria-pressed="false" style="--dot:#b12521"><i>B</i><span>素红留白</span></button><button data-f="C" aria-pressed="false" style="--dot:#ce3021"><i>C</i><span>剪纸灯影</span></button><button data-f="D" aria-pressed="false" style="--dot:#dc836a"><i>D</i><span>羊毛绒绒</span></button><button data-f="E" aria-pressed="false" style="--dot:#17666c"><i>E</i><span>掐丝珐琅</span></button><button data-f="F" aria-pressed="false" style="--dot:#413c35"><i>F</i><span>朱砂水墨</span></button><button data-f="G" aria-pressed="false" style="--dot:#641d2d"><i>G</i><span>鎏金商务</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="H" aria-pressed="false" style="--dot:#234658"><i>H</i><span>奇境篇<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="I" aria-pressed="false" style="--dot:#ad455b"><i>I</i><span>趣玩篇</span></button><button data-f="J" aria-pressed="false" style="--dot:#4a6370"><i>J</i><span>烟雨江南</span></button><button data-f="K" aria-pressed="false" style="--dot:#10675c"><i>K</i><span>青绿山水</span></button><button data-f="L" aria-pressed="false" style="--dot:#9b3257"><i>L</i><span>没骨花笺</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="M" aria-pressed="false" style="--dot:#b33124"><i>M</i><span>飞彩贺岁<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="N" aria-pressed="false" style="--dot:#18797b"><i>N</i><span>透明水彩</span></button><button data-f="O" aria-pressed="false" style="--dot:#976036"><i>O</i><span>敦煌流彩</span></button><button data-f="P" aria-pressed="false" style="--dot:#8b5215"><i>P</i><span>御彩洒金</span></button><button data-f="Q" aria-pressed="false" style="--dot:#ae401e"><i>Q</i><span>开运机关</span></button><button data-f="R" aria-pressed="false" style="--dot:#513484"><i>R</i><span>像素灯会</span></button><button data-f="S" aria-pressed="false" style="--dot:#a32615"><i>S</i><span>金弧剧场</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="T" aria-pressed="false" style="--dot:#c13937"><i>T</i><span>搪胶奇遇<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button></div></div></nav><div id="uxDock"><div class="action27" aria-label="选择和使用红包"><div class="sel27"><button id="edChoice" type="button">全选 136</button><button id="edViewPicked" type="button" aria-pressed="false"><span id="edStatus" role="status">查看已选 0</span></button><button type="button" id="edNone" title="清空所有风格的选择">清空</button></div><div class="export27"><button type="button" id="allDown27" title="包含全部 136 款的静图、GIF 与视频提示词，不受筛选影响">下载全部提示词 ↓</button><button type="button" id="useNow27" disabled><b>先选一款</b> <span>0</span></button></div></div>
+  <button data-k="both" class="on" aria-pressed="true">整套效果</button><button data-k="bubble" aria-pressed="false">聊天气泡</button><button data-k="details" aria-pressed="false">领取详情</button><button data-k="pieces" aria-pressed="false">单看挂件</button></div></div><div id="styleFly" hidden><div id="edSets" role="group" aria-label="更多看图方式"><button data-f="ALL" aria-pressed="true">全部风格</button><button data-f="NEW" aria-pressed="false">新增 72 款</button><button data-f="AB" aria-pressed="false">对比两种风格</button></div><div class="styleNote">按风格筛选 <span><b>★</b> 推荐先看</span></div><div id="families" role="group" aria-label="选择画面版本"><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="A" aria-pressed="false" style="--dot:#d86f26"><i>A</i><span>锦绣光影<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="B" aria-pressed="false" style="--dot:#b12521"><i>B</i><span>素红留白</span></button><button data-f="C" aria-pressed="false" style="--dot:#ce3021"><i>C</i><span>剪纸灯影</span></button><button data-f="D" aria-pressed="false" style="--dot:#dc836a"><i>D</i><span>羊毛绒绒</span></button><button data-f="E" aria-pressed="false" style="--dot:#17666c"><i>E</i><span>掐丝珐琅</span></button><button data-f="F" aria-pressed="false" style="--dot:#413c35"><i>F</i><span>朱砂水墨</span></button><button data-f="G" aria-pressed="false" style="--dot:#641d2d"><i>G</i><span>鎏金商务</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="H" aria-pressed="false" style="--dot:#234658"><i>H</i><span>奇境篇<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="I" aria-pressed="false" style="--dot:#ad455b"><i>I</i><span>趣玩篇</span></button><button data-f="J" aria-pressed="false" style="--dot:#4a6370"><i>J</i><span>烟雨江南</span></button><button data-f="K" aria-pressed="false" style="--dot:#10675c"><i>K</i><span>青绿山水</span></button><button data-f="L" aria-pressed="false" style="--dot:#9b3257"><i>L</i><span>没骨花笺</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="M" aria-pressed="false" style="--dot:#b33124"><i>M</i><span>飞彩贺岁<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button><button data-f="N" aria-pressed="false" style="--dot:#18797b"><i>N</i><span>透明水彩</span></button><button data-f="O" aria-pressed="false" style="--dot:#976036"><i>O</i><span>敦煌流彩</span></button><button data-f="P" aria-pressed="false" style="--dot:#8b5215"><i>P</i><span>御彩洒金</span></button><button data-f="Q" aria-pressed="false" style="--dot:#ae401e"><i>Q</i><span>开运机关</span></button><button data-f="R" aria-pressed="false" style="--dot:#513484"><i>R</i><span>像素灯会</span></button><button data-f="S" aria-pressed="false" style="--dot:#a32615"><i>S</i><span>金弧剧场</span></button><button class="rec27" title="推荐风格" aria-description="推荐系列" data-f="T" aria-pressed="false" style="--dot:#c13937"><i>T</i><span>搪胶奇遇<svg class="rStar27" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.67 2.6a1.5 1.5 0 012.66 0l2.51 5.11 5.65.82a1.47 1.47 0 01.81 2.52l-4.07 3.97.96 5.63a1.47 1.47 0 01-2.14 1.55L12 19.55 6.95 22.2a1.47 1.47 0 01-2.14-1.55l.96-5.63-4.07-3.97a1.47 1.47 0 01.81-2.52l5.65-.82z" fill="#e7a030" stroke="#fff7da" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button></div></div></nav><div id="uxDock"><div class="action27" aria-label="选择和使用红包"><div class="sel27"><button id="edChoice" type="button">全选 136</button><button id="edViewPicked" type="button" aria-pressed="false"><span id="edStatus" role="status">查看已选 0</span></button><button type="button" id="edNone" title="清空所有风格的选择">清空</button></div><div class="export27"><button type="button" id="allDown27" title="包含全部 136 款的静图、GIF 与视频提示词，不受筛选影响">下载全部提示词 ↓</button><button type="button" id="useNow27" disabled><b>先选一款</b> <span>0</span></button></div></div>
 </div><section id="toyIntro" hidden><button id="peekToy" title="放大三视图"><img alt="搪胶玩偶正面、侧面、背面" decoding="async" src="static/402a46a30e78f47951186f14571d9039.webp"></button><div class="toyWords"><small>2027 &nbsp; / &nbsp; 3D 搪胶玩偶三视图</small><h2>搪胶奇遇</h2><p>放入你的角色参考图，生成同一款玩偶的正面、侧面和背面。</p><button id="toySkip">看新增的 8 款 <span>T13 至 T20 ↓</span></button></div><div class="toyButtons"><button id="openToy">查看三视图提示词<span> ↗</span></button><button id="toyFast" aria-label="一键复制搪胶三视图提示词">一键复制</button></div></section><div id="toyTabs" hidden><div class="toyTabGroup" role="group" aria-label="选择搪胶奇遇分辑"><button type="button" data-episode="all" aria-pressed="true">全部 <b>20</b></button><button type="button" data-episode="first" aria-pressed="false">第一辑 <b>12</b></button><button type="button" data-episode="second" aria-pressed="false">第二辑 <b>8</b><i>新</i></button></div><span id="toyStatus" aria-live="polite">T01 至 T20</span></div><div id="pairBar" hidden><label>左侧<select id="leftSet" aria-label="左侧风格"></select></label><button id="switchSides" aria-label="左右互换" title="左右互换">⇄</button><label>右侧<select id="rightSet" aria-label="右侧风格"></select></label></div><div id="tNote" hidden><b>小羊逛灯会</b>　逛灯市、吃糖画、放河灯，看完烟花，带一串糖葫芦回家。</div><div id="sNote" hidden><span class="gameCoin">开</span><span>轻点金色按钮，看看小羊和挂件的反应。再点一次就收回。</span><small>点按开合在网页中演示。动态素材可在下方单独下载。</small></div>
 <div hidden style="display:none!important"><nav class="epQuick" hidden style="display:none!important"></nav><button class="edcta" id="edPack" data-ic="download"><span aria-live="polite" id="edPackLabel">打包静图</span></button><label class="edpick" title="微信只需要主图和挂件。取景图供对照，不用上传。"><input id="includeCut" type="checkbox">附取景参考</label><button hidden id="copyAllMovies" type="button"></button><button hidden id="gifScriptList" type="button"></button><button type="button" id="gifCollection">示例 GIF</button><button type="button" id="weGroup">微信上传包</button></div><dialog id="lesson27" class="paper27" aria-labelledby="lessonTitle27">
  <div class="ph27"><div><small>红包小帮手　 /　 使用教程</small><h2 id="lessonTitle27">从一张照片到专属红包</h2></div><button class="t27goto" id="t27FromText" type="button"><i>▶</i> GIF 教程</button><button data-dismiss type="button" aria-label="关闭教程">×</button></div>
@@ -2159,7 +2301,7 @@ body:has(#hbTour27[open]){overflow:hidden}
    <div class="row27"><button type="button" data-ip27="ipDefaultOpen">手绘三视图 ↗</button><button type="button" data-ip27="ipToyOpen">3D 搪胶三视图 ↗</button></div>
   </section>
   <section><h3><em>03</em> 把红包指令交给 Skill</h3>
-   <p>先选「静态图」「GIF 红包」或「视频红包」。点开一款红包，点「复制提示词」，把提示词和<strong>上一步生成的三视图</strong>一起发给同一个 Agent。</p><p>批量制作时，在卡片上点「选择」，再点「使用所选」选择格式，复制整套指令或下载已选提示词。</p><p>直接下载静图、GIF 或视频会得到页面上的示例。要换成自己的形象，请把 Agent 生成的成品带回「做自己的红包」，导入、裁剪，检查挂件和聊天气泡后再导出。</p>
+   <p>点红包看大图，点「复制提示词」，把提示词和<strong>上一步生成的三视图</strong>一起发给同一个 Agent。</p><p>点「选择」就能查看静态图、GIF 和视频的提示词，切换后可直接复制或下载。多选时点「继续选款」，再用「使用所选」批量处理。</p><p>直接下载静图、GIF 或视频会得到页面上的示例。要换成自己的形象，请把 Agent 生成的成品带回「做自己的红包」，导入、裁剪，检查挂件和聊天气泡后再导出。</p>
    <div class="row27"><button class="gold27" id="pick27" type="button">去选红包 ↓</button><button type="button" id="goStudio27">做自己的红包 ↗</button><button type="button" id="seeFiles27">下载全部提示词 ↓</button><!--wxRelease27-lesson--><button type="button" data-rl27="lesson" aria-haspopup="dialog" aria-controls="rl27"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.5 9a8.5 8.5 0 1 1 .2 6M12 7.2V12l3.1 2.2"/></svg>更新记录</button><!--/wxRelease27-lesson--></div>
   </section>
  </div>
@@ -2192,7 +2334,7 @@ let prior=[];try{prior=JSON.parse(localStorage.getItem('wechat.art.2027.qi.v4.se
 window.firstPickUX=new Map();
 card.innerHTML=['A01','A02','A03','A04','A05'].slice(0,n).map(k=>{
  let x=first[k],picked=prior.includes(k);
- return '<section class="sCard"><div><span><i>'+k+'</i> '+x.name+'</span><button type="button" data-early="'+k+'" aria-pressed="'+picked+'">'+(picked?'✓ 已选':'＋ 选择')+'</button></div><img alt="'+x.name+'" src="'+x.poster+'"><small>'+(isGif?'GIF 红包':still?'静态图':'视频红包')+'</small></section>'
+ return '<section class="sCard"><div><span><i>'+k+'</i> '+x.name+'</span><button type="button" data-early="'+k+'" aria-pressed="'+picked+'">'+(picked?'✓ 已选':'＋ 选择')+'</button></div><span class="initialPhoto"><img alt="'+x.name+'" src="'+x.poster+'"></span><small>'+(isGif?'GIF 红包':still?'静态图':'视频红包')+'</small></section>'
 }).join('');
 card.onclick=e=>{const b=e.target.closest('[data-early]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 已选':'＋ 选择';window.firstPickUX.set(b.dataset.early,on)};
 const btnUX=document.getElementById('collapseGuide');btnUX.onclick=()=>{let closed=document.documentElement.classList.toggle('guideClosed');btnUX.setAttribute('aria-expanded',String(!closed));btnUX.querySelector('span').textContent=closed?'展开':'收起';try{localStorage.setItem('hongbao.guide.collapsed',closed?'1':'0')}catch{}};
@@ -2206,7 +2348,7 @@ document.body.addEventListener('click',e=>{
   if(t.dataset.f)window.wxFirstFamily=t.dataset.f
  },true);
 })();
-</script><div id="edgrid" data-mode="both"></div><button type="button" id="uxMore" hidden>加载更多</button>
+</script><div id="typeExplanation">每款都有三种形式，切换类型即可预览。</div><div id="edgrid" data-mode="both"></div><button type="button" id="uxMore" hidden>加载更多</button>
   <!--wxRelease27-footer--><footer class="rl27-footer"><button type="button" data-rl27="footer" aria-haspopup="dialog" aria-controls="rl27"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.5 9a8.5 8.5 0 1 1 .2 6M12 7.2V12l3.1 2.2"/></svg>更新记录<span>v1.1.0</span></button></footer><!--/wxRelease27-footer--><div class="edbottom"><span>点红包打开，再点收回。跨组勾选后点「已选」查看。未勾选时可直接导出当前组。静图包默认每款 3 张。GIF 用于预览与分享，动态上传请下载微信素材。主封面、封面挂件、气泡挂件分别上传。勾选后另附取景参考。昵称、祝福语和「开」按钮只用于预览。</span><a href="https://cover.weixin.qq.com/cgi-bin/mmcover-bin/readtemplate?t=page/index.html#/doc?page=design#%E5%88%B6%E4%BD%9C%E8%A7%84%E8%8C%83" target="_blank" rel="noopener noreferrer">微信官方制作规范 ↗</a></div>
 </main>
 <dialog id="edZoom"><div class="zoomTop"><h2 id="edTitle"></h2><button type="button" aria-label="关闭" class="close">×</button></div><div id="edScenes" class="edtabs"><button data-scene="bubble">聊天气泡</button><button data-scene="both">拆红包</button><button data-scene="details">领取详情</button><button data-scene="pieces">挂件</button></div><div id="edBig" class="zoomFrame" role="button" tabindex="0"></div><div class="zoomBase"><button id="edPrev" aria-label="上一个">←</button><button id="edBack" hidden>返回封面</button><button id="edView">切换场景</button><button id="edDirect" data-ic="download">下载这款</button><button id="edNext" aria-label="下一个">→</button></div><div id="uxPlayer"><button type="button" aria-live="polite" id="singlePrompt">复制提示词</button><button id="uxSound">听声音</button><button id="uxPause">暂停</button><button id="uxAssets">素材</button></div><p class="edHint">点红包打开，再点收回 · 金额仅供演示</p></dialog><dialog id="promptDialog"><div class="split top"><h2>复制本款提示词</h2><button class="close" aria-label="关闭">×</button></div><textarea id="promptText" style="display:block;max-width:78vw;width:650px;height:52vh;font:15px/1.7 inherit;border:0;resize:none;padding:16px" readonly></textarea></dialog><main class="wrap" id="studio">
@@ -2248,9 +2390,9 @@ document.body.addEventListener('click',e=>{
 <div class="radio" id="scenes" role="group" aria-label="预览场景"><button data-val="chat">对话</button><button data-val="open" class="active">拆红包</button><button data-val="detail">领取详情</button></div>
 <div id="uMovie27" hidden class="u27-action"><button type="button" id="uPlay27">暂停动效</button><button type="button" id="uRestart27">从头播放</button></div><div class="demo"><canvas id="preview" width="900" height="1380" role="button" tabindex="0" aria-label="放大查看微信效果"></canvas><div class="tag" id="modeTag" hidden></div></div>
 <div class="toolbar"><label class="tog"><input id="showPend" type="checkbox" checked>显示挂件</label><button id="swap" type="button">查看领取详情</button></div>
-<div class="pair"><input class="input" id="nickname" placeholder="昵称" value="小满" maxlength="16" aria-label="模拟昵称"><input class="input" id="wish" placeholder="输入祝福语" value="恭喜发财，大吉大利" maxlength="40" aria-label="模拟祝福语"></div><label class="edpick" style="margin-top:10px"><input type="checkbox" id="editIncludeCut">整套导出时附气泡取景参考</label><p class="helper">头像、昵称、祝福语和按钮只出现在预览里。实际效果以微信平台预览为准。</p></aside>
+<div class="pair"><input class="input" id="nickname" placeholder="昵称" value="阿真" maxlength="16" aria-label="模拟昵称"><input class="input" id="wish" placeholder="输入祝福语" value="恭喜发财，大吉大利" maxlength="40" aria-label="模拟祝福语"></div><label class="edpick" style="margin-top:10px"><input type="checkbox" id="editIncludeCut">整套导出时附气泡取景参考</label><p class="helper">头像、昵称、祝福语和按钮只出现在预览里。实际效果以微信平台预览为准。</p></aside>
 </div>
-<section class="panel film" id="gallery" hidden><div class="split"><div class="inline" style="display:flex;flex-wrap:wrap;gap:11px"><h2 style="flex:auto">羊年限定</h2><span class="muted" style="flex:auto">这里会保留本次调整。返回模板可下载原始成品。</span></div><button class="red thin" id="exportSet" data-ic="download">下载这一组示例</button></div><div class="filmstrip" id="strip"></div></section>
+<section class="panel film" id="gallery" hidden><div class="split"><div class="inline" style="display:flex;flex-wrap:wrap;gap:11px"><h2 style="flex:auto">羊年限定</h2><span class="muted" style="flex:auto">草稿仅保存在本机浏览器。返回模板可下载原始成品。</span></div><button class="red thin" id="exportSet" data-ic="download">下载这一组示例</button></div><div class="filmstrip" id="strip"></div></section>
 <footer class="foot"><span>导入的文件仅在本机处理。导出时自动隐藏参考线和微信界面。</span><span><a id="original" target="_blank" rel="noopener noreferrer" href="https://cover.weixin.qq.com/cgi-bin/mmcover-bin/readtemplate?t=page/index.html#/doc?page=design#%E5%88%B6%E4%BD%9C%E8%A7%84%E8%8C%83">微信官方制作规范 ↗</a> &nbsp; · &nbsp; <a target="_blank" rel="noopener noreferrer" href="https://weixinredpacket.wxqcloud.qq.com/design_template/20261130/%E7%BA%A2%E5%8C%85%E5%B0%81%E9%9D%A2%E8%AE%BE%E8%AE%A1%E6%A8%A1%E6%9D%BF-2026%E6%9C%80%E6%96%B0%E7%89%88.zip">官方 PSD 模板 ↗</a></span><!--wxRelease27-work--><button type="button" data-rl27="work" aria-haspopup="dialog" aria-controls="rl27"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.5 9a8.5 8.5 0 1 1 .2 6M12 7.2V12l3.1 2.2"/></svg>更新记录</button><!--/wxRelease27-work--></footer>
 </main>
 <dialog id="guideDialog"><div class="split top"><h2>安全区与素材尺寸</h2><button type="button" class="close" aria-label="关闭">×</button></div><img id="guideImage" alt="主封面、气泡底图与挂件安全区" loading="lazy" decoding="async" src="static/b28754585ff14556bb05c94416f7ccd9.png"><div class="bottom"><button id="saveDiagram" class="btn compact" data-ic="download">下载示意图</button><button id="guideAll" class="btn compact" data-ic="download">下载四张透明参考线</button><span class="muted">参考线可叠在设计稿上检查，不要提交给微信。</span></div></dialog>
@@ -2280,7 +2422,7 @@ document.body.addEventListener('click',e=>{
 <p class="movie-spec">解压后，按文件名分别上传主封面、封面挂件和气泡挂件。<br>主封面 960 × 1280　·　24 帧/秒　·　不超过 3 秒<br>微信端是否保留声音以平台为准。</p></section>
 <footer><span>含红包界面，供演示使用</span><a id="offlineDemo27" href="#" role="button">下载带框演示 ↓</a></footer>
 </dialog>
-<dialog id="toySheet"><div class="toyH"><b>搪胶玩偶 · 角色三视图</b><button class="close" aria-label="关闭">×</button></div><div class="toyScroll"><img id="toyFull" alt="同一个搪胶玩偶的正面、左侧与背面" loading="lazy" decoding="async" src="static/2df784ad6f2de0a46cea64c2fc755dfd.png"><h3>换成你的 IP</h3><p>上传一张自己的角色参考图，复制这段提示词生成三视图。再把三视图和喜欢的那款红包提示词一起交给能生成图片的 Agent。</p><pre id="toyP">把我上传的原创 IP 参考图转化为一款能拿在手里的 3D 搪胶收藏玩偶，保留参考图里的角色身份、标志性轮廓、比例、配色和原有细节。用动画长片式的圆润雕塑和富有神态的表情，面部有柔和的弧度，眼睛带树脂质感与清透的小高光，主体采用细腻半哑光软胶、浅浮雕与手工喷色，局部用亮面和金属高光区分材质。请输出一张 16:9 横向三视图，同一件玩偶从左到右分别是正面、严格朝左的 90 度侧面、正背面。三个视角同高度、同尺度、同一水平线，轮廓完整、间距均匀、肢体自然，视角切换时保持造型、细节和颜色一致。暖白无缝影棚，左前上方大柔光，右后暖色轮廓光，脚下轻柔接触阴影。画面不加文字、底座、包装、水印、节日道具或额外角色。</pre></div><div class="toyFoot"><a href="#" download="搪胶玩偶三视图.png" id="toyPng">保存三视图</a><button id="toyCopy">复制三视图指令</button></div></dialog><dialog id="crop27" aria-labelledby="cropHeading27">
+<dialog id="toySheet"><div class="toyH"><b>搪胶玩偶 · 角色三视图</b><button class="close" aria-label="关闭">×</button></div><div class="toyScroll"><img id="toyFull" alt="同一个搪胶玩偶的正面、左侧与背面" loading="lazy" decoding="async" src="static/2df784ad6f2de0a46cea64c2fc755dfd.png"><h3>换成你的 IP</h3><p>上传一张自己的角色参考图，复制这段提示词生成三视图。再把三视图和喜欢的那款红包提示词一起交给能生成图片的 Agent。</p><pre id="toyP">请根据我上传的本人照片，提炼脸型、五官比例、发型和神态，设计一款一眼能认出本人的 3D 搪胶收藏玩偶。将真实人体转化为头大身小、比例协调的卡通造型，保留照片里有辨识度的服饰和配色。若我提供的是已有卡通形象，请沿用其造型与比例。用动画长片式的圆润雕塑和富有神态的表情，面部有柔和的弧度，眼睛带树脂质感与清透的小高光，主体采用细腻半哑光软胶、浅浮雕与手工喷色，局部用亮面和金属高光区分材质。请输出一张 16:9 横向三视图，同一件玩偶从左到右分别是正面、严格朝左的 90 度侧面、正背面。三个视角同高度、同尺度、同一水平线，轮廓完整、间距均匀、肢体自然，视角切换时保持造型、细节和颜色一致。暖白无缝影棚，左前上方大柔光，右后暖色轮廓光，脚下轻柔接触阴影。画面不加文字、底座、包装、水印、节日道具或额外角色。</pre></div><div class="toyFoot"><a href="#" download="搪胶玩偶三视图.png" id="toyPng">保存三视图</a><button id="toyCopy">复制三视图指令</button></div></dialog><dialog id="crop27" aria-labelledby="cropHeading27">
  <form method="dialog" id="cropForm27">
  <div class="c27-head"><div><h2 id="cropHeading27">裁剪主封面</h2><p id="cropSource27"></p></div><button type="button" id="cClose27" aria-label="关闭裁剪">×</button></div>
  <div class="c27-body">
@@ -15418,7 +15560,7 @@ function detailCanvas(L,user,wish,full){
  if(v<1){g.save();g.translate(0,h-957);g.fillStyle='#f4f4f4';g.fillRect(0,1520,957,288);g.fillStyle='white';g.fillRect(0,1550,957,258);words(g,'领取记录',45,1615,38,'#99918d',400,'left');drawLine(g,35,1660,957,1660,'#e9e8e7',2);iconAvatar(g,50,1696,76);words(g,'朋友',154,1734,41,'#26211e',450,'left');words(g,'8.88 元',889,1734,41,'#26211e',450,'right');g.restore()}
  return c
 }
-function sceneCanvas(L,mode='open',nick='小满',wish='恭喜发财，大吉大利',pend=true,expand=false){
+function sceneCanvas(L,mode='open',nick='阿真',wish='恭喜发财，大吉大利',pend=true,expand=false){
  let c=cv(900,1380),g=ctx(c);g.fillStyle=mode==='chat'?'#ededed':mode==='detail'?'#fff':'#403432';g.fillRect(0,0,900,1380);
  if(mode==='open'){
   let a=openCanvas(L,nick,wish,pend);g.save();g.shadowColor='#0003';g.shadowBlur=23;g.shadowOffsetY=8;g.drawImage(a,79,19,742,1230.3);g.restore();
@@ -20360,7 +20502,7 @@ async function previewsFor(layers,nick,wish){
 }
 async function resultFiles(opts){
  let one=await makeItem(opts),layers=renderPack(one),exports=await encodePack(one,layers);
- if(opts.preview!==false){const decoded=layers.slice();for(let f of exports)decoded[+f.name.slice(0,2)-1]=await createImageBitmap(f.blob);exports.push(...await previewsFor(decoded,opts.nick||'小满',opts.wish||'恭喜发财，大吉大利'));for(let im of decoded)if(im.close)im.close()};
+ if(opts.preview!==false){const decoded=layers.slice();for(let f of exports)decoded[+f.name.slice(0,2)-1]=await createImageBitmap(f.blob);exports.push(...await previewsFor(decoded,opts.nick||'阿真',opts.wish||'恭喜发财，大吉大利'));for(let im of decoded)if(im.close)im.close()};
  return Promise.all(exports.map(async ({blob,...rest})=>({...rest,data:await toData(blob)})))
 }
 window.RedPacket=Object.freeze({ready:prefetch,process:resultFiles});
@@ -20371,14 +20513,14 @@ const icon=(name,cl='')=>'<svg class="ic '+cl+'" viewBox="0 0 24 24" aria-hidden
 document.querySelectorAll('[data-ic]').forEach(n=>n.insertAdjacentHTML('afterbegin',icon(n.dataset.ic)));
 let cur=null,selected=0,scene='open',detailOpen=false,L=[],busy=false,stamp=0,toastTimer,drawRaf,checkTimer,shownSample=0;
 const saved=new Map(),styles={match:'与主画联动',plum:'梅花小羊',citrus:'橘子小羊',parachute:'红伞小羊',knot:'如意结小羊',kite:'风筝小羊',boat:'金舟小羊',flower:'烫金梅花',none:'不使用'};
-const nav=$('nav'),art=$('art'),preview=$('preview'),opts=$('style'),wish=()=>$('wish').value.trim()||'恭喜发财，大吉大利',nick=()=>$('nickname').value.trim()||'小满';
-function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4100)}
+const nav=$('nav'),art=$('art'),preview=$('preview'),opts=$('style'),wish=()=>$('wish').value.trim()||'恭喜发财，大吉大利',nick=()=>$('nickname').value.trim()||'阿真';
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
 function alertError(e){console.error(e);toast(e.message||String(e))}
 function radio(el,v){for(let b of $(el).querySelectorAll('button')){let a=b.dataset.val===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))}}
 pxi.forEach(([name,w,h,cap,ext],i)=>{
  const btn=document.createElement('button');btn.innerHTML=icon(['photo','chat','small','pend'][i])+'<span><b>'+name+'</b><span>'+w+' × '+h+' · '+ext.toUpperCase()+'</span></span>'+icon('arr','arrow');btn.onclick=()=>choose(i);nav.append(btn)
 });
-function autoScene(v){stopMotion(preview);scene=v;preview.parentNode.style.background=scene==='open'?'#403432':scene==='chat'?'#ededed':'#ffffff';radio('scenes',scene);$('swap').textContent=scene==='detail'?(detailOpen?'收起详情':'展开详情'):scene==='open'?'点开红包':'打开红包';drawPreview()}
+function autoScene(v){stopMotion(preview);scene=v;preview.parentNode.style.background=scene==='open'?'#403432':scene==='chat'?'#ededed':'#ffffff';radio('scenes',scene);$('swap').textContent=scene==='detail'?(detailOpen?'收起详情':'展开详情'):scene==='open'?'点开红包':'点开红包';drawPreview()}
 function drawPreview(){
  stopMotion(preview);if(!L.length)return;preview.dataset.state=previewState();preview.setAttribute('aria-label','放大查看'+({chat:'微信对话',open:'拆红包',detail:'领取详情'})[scene]);let pane=sceneCanvas(window.wxStudio?.layers(L)||L,scene,nick(),wish(),$('showPend').checked,detailOpen);ctx(preview).drawImage(pane,0,0);$('modeTag').hidden=scene!=='detail';$('modeTag').textContent=detailOpen?'已展开':'已收起'
 }
@@ -20474,7 +20616,7 @@ function fixedPendant(){return cur&&selected>=2&&['none','match'].includes(cur.v
 function renderNow(){
  if(!cur)return;cancelAnimationFrame(drawRaf);clearTimeout(checkTimer);
  const tick=++stamp,i=selected;
- L=renderPack(cur);L.story=cur.v[0].story;if(LIVE[L.story]&&cur.seed.story===L.story){L.sky=cur.im;L.skyV=cur.v[0]}drawBoard();drawPreview();window.wxStudio?.refresh();
+ L=renderPack(cur);L.story=cur.v[0].story;if(LIVE[L.story]&&cur.seed.story===L.story){L.sky=cur.im;L.skyV=cur.v[0]}drawBoard();drawPreview();window.wxStudio?.refresh();window.wxDraft39?.record()
  let label=$('validation'),size=$('size');
  if(i>=2&&cur.v[i].style==='none'){label.className='muted';label.textContent='本款不使用此挂件';size.textContent='整套导出时将跳过此项';$('exportOne').disabled=true;return}
  $('exportOne').disabled=false;if(window.wxStudio?.motionCheck(i))return;label.className='muted';label.textContent='正在检查导出规格';size.textContent='拖动移位，按住 Ctrl / ⌘ 滚轮缩放';
@@ -20486,7 +20628,7 @@ function renderNow(){
  }catch(e){if(stamp!==tick)return;label.className='red';label.textContent='需要调整';size.textContent=e.message;$('exportOne').disabled=true}},135)
 }
 function planDraw(){cancelAnimationFrame(drawRaf);drawRaf=requestAnimationFrame(renderNow)}
-function change(props){if(!cur||busy)return;Object.assign(cur.v[selected],props);updateControls();planDraw()}
+function change(props){if(!cur||busy)return;Object.assign(cur.v[selected],props);updateControls();planDraw();window.wxDraft39?.record()}
 function bind(id,event,fn){$(id).addEventListener(event,fn)}
 for(const [el,key] of [['x','x'],['y','y'],['scale','z'],['bubbleY','cy']])bind(el,'input',e=>change({[key]:Number(e.target.value)}));
 bind('bg','input',e=>change({bg:e.target.value}));bind('style','change',wxStatic27.changeStyle);
@@ -20517,7 +20659,7 @@ function initItem(o){if(!o.initial)o.initial=o.v.map(v=>({...v}));return o}
 function markSelected(){for(let bt of $('strip').children){let on=bt.dataset.id===cur?.id;bt.classList.toggle('active',on);bt.setAttribute('aria-pressed',String(on))}}
 async function pickSample(item){
  const ticket=++shownSample;
- try{let o=saved.get(item.id);if(!o){o=initItem(await makeItem(item));saved.set(item.id,o)}if(ticket!==shownSample)return;cur=o;$('wish').value=o.customWish??o.seed.wish??'恭喜发财，大吉大利';markSelected();choose(selected);const focusBtn=$('strip').querySelector('button.active');if(focusBtn)requestAnimationFrame(wxFitTray)}catch(e){alertError(e)}
+ try{await window.wxDraft39.load(false);let o=saved.get(item.id);if(!o){o=initItem(await makeItem(item));await window.wxDraft39.sample(o);saved.set(item.id,o)}if(ticket!==shownSample)return;cur=o;$('wish').value=o.customWish??o.seed.wish??'恭喜发财，大吉大利';markSelected();choose(selected);const focusBtn=$('strip').querySelector('button.active');if(focusBtn)requestAnimationFrame(wxFitTray)}catch(e){alertError(e)}
 }
 function wxFitTray(){
  const strip=document.getElementById('strip');if(!strip||!strip.clientWidth)return;
@@ -20556,15 +20698,15 @@ window.WXRealFilm={"A01":{"name":"开门见喜","level":"微动态","seconds":3,
 window.WXFilmPlans={"A01":{"name":"开门见喜","level":"微动态","action":"递出一枝梅花让小羊闻香","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和赭红窗棂的哑光纹理、枝头描金和透进来的斜阳。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，右侧主角蹲稳，指尖把红梅递近一点。左边小羊轻轻仰鼻嗅花，鼻尖刚碰花蕊便眯起眼，枝梢被顶得轻颤。\n1.8 至 3 秒，主角忍笑停手，小羊把鼻子缩回一点，枝条弹回。沿窗光飘过的一瓣红梅落在脚边，两扇窗不动。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"A02":{"name":"福从天降","level":"大动态","action":"吊篮轻荡，主角送出一封红包","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和绯红织锦云海、金线伞绳和朱红伞篷的绸缎高光。\n\n前 1.6 秒，主角一手扶吊篮，一手贴着篮沿向左送出掌边现有的红包。小羊两前蹄搭住篮沿，抬眼探头。红包只在画面左侧中下部翻面飘落，吊篮在两根绷直的吊绳下轻轻偏向右边。\n1.6 至 3 秒，主角收腕，小羊缩回身，吊篮缓缓摆回中线。画面顶端的朱红伞盖、金边、两只吊环和绳索上端逐帧固定，伞盖始终保持首帧的大小、弧度与裁切位置，绳索下端随篮沿微动，中央留白始终干净。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"A03":{"name":"平安喜乐","level":"微动态","action":"手指捻紧红线小羊轻轻回拉","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和绛红牡丹织锦的暗纹、捻金丝的细亮边与软绒质感。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左边主角用原来捏线的两手轻捻红线，小羊咬着同一根线向后仰一点。松弛的红线绷成一道浅弧，脚边线轴跟着转小半圈。\n1.8 至 3 秒，主角放松指尖，小羊往前凑，把线松还一点。弧线轻摆后垂稳，线轴停住，两端始终分别连着手指与羊嘴。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"A04":{"name":"春风得意","level":"微动态","action":"抬手放风筝，让风托起纸尾","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和朱砂山色、细金柳枝、透光绢带和长线的清晰轮廓。\n\n前 1.5 秒，左下的主角稳稳站在原来的山脊上，双脚始终贴地。一只手托着线轴，另一只手捏住线轻轻放松，再向上提腕。长线在右侧划出一道细弧，目光顺着线抬高。\n1.5 至 3 秒，同一只手把放出的线慢慢收回，手腕、线轴和长线一起回到起始姿态，最后一帧自然接回首帧。右上方出画的线头、绢带系点和画外牵引方向固定，绢带只在右侧轻颤，中央留白安静。主画里只有这一位主角，不出现风筝本体或小羊。\n\n保留主角的脸和原有比例，手指与双脚自然，线轴、手和长线始终相连。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"A05":{"name":"前程似锦","level":"微动态","action":"指尖星光沿着锦带向上流动","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和金箔纸舟的折角、红色水面和弯曲锦带上的碎金反射。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角坐稳，伸出的手指轻点面前那颗星。星光顺原有锦带向右上方流去，小羊先抬下巴再竖起耳朵，纸船随着重心略向右倾。\n1.8 至 3 秒，小羊靠回主角身旁，指尖退回一点，船恢复水平。两道水纹绕开船头，金光在锦带转弯处渐隐，船不驶离原位。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"A06":{"name":"福气满袋","level":"微动态","action":"福袋里贴贴脸小羊笑着蹭回来","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和红色暗花锦缎、橘皮的油亮小点和乳白花瓣的透光感。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左边主角扶着袋口，侧脸贴近小羊。小羊闭着眼往回蹭一下，两只前蹄压得软缎浅浅下陷，右边橘叶受碰微晃。\n1.8 至 3 秒，两位靠在一起慢慢放松，袋口回弹，金绳末端晃一下便停。让身旁白花轻颤，不把水果和花吹进脸前。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B01":{"name":"抱个满怀","level":"微动态","action":"捏一捏软心小羊贴脸回应","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和素红留白、暖白毛毡爱心的细绒和手指压出的暗部。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角闭眼笑着把两手之间的爱心轻轻挤扁，再稍稍松开。小羊前蹄仍靠在软垫上，趁爱心回弹时用脸颊蹭一下主角。\n1.8 至 3 秒，手掌松回原先间距，爱心缓慢恢复蓬松轮廓。小羊耳尖跟着呼吸轻落，两个笑脸继续贴在一起。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B02":{"name":"开出惊喜","level":"大动态","action":"双手放响礼花小羊轻跳落地","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和绛红纯色背景、亮面纸筒和卷曲金纸的利落高光。\n\n前 1.3 秒，主角双手握住原来的礼花筒，朝着画面左侧轻轻向上一送。筒口舒展开的彩带只在画面左侧四分之一处打一个卷，细小金纸落在侧边。小羊从跳跃姿态落地，四蹄站稳。1.3 至 3 秒，主角收回手肘，礼花筒停在胸前，小羊抬眼追着纸屑看。画面上方中间留出整块深红底。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B04":{"name":"藏在头顶","level":"微动态","action":"头顶小羊衔花俯身逗笑主角","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和素红柔光、山茶花绢片和羊毛边缘的暖色轮廓。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角双手托腮，眼睛往上看。趴在头顶的小羊用前蹄轻轻压稳，低头把嘴边那朵山茶递近一点，花瓣扫过主角额前。\n1.8 至 3 秒，主角笑着眨一次眼，小羊抬回下巴，花仍稳稳衔在嘴边。右侧原有的两片落瓣慢慢飘低，不让羊滑下或换到肩头。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B05":{"name":"躲猫猫","level":"大动态","action":"拨开红帘与小羊碰个照面","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和暗红天鹅绒帘褶、编金垂绳和舞台侧面来的暖光。\n\n前 1.5 秒，主角两手一高一低握住左帘，身体轻轻向前探。小羊从右侧向前迈半步，鼻尖与主角轻触。1.5 至 3 秒，两位闭眼微笑，主角退回帘后，小羊望向帘边。画面从上沿到中央始终铺满原来的深红丝绒，上方布纹和右侧金绳顶端稳稳固定，只有帘边和流苏下端随动作轻晃。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B06":{"name":"吹个心愿","level":"微动态","action":"吹出透明泡泡让小羊轻触","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白、素红纸面和薄泡膜上粉紫、湖蓝相间的彩虹反光。\n\n前 1.5 秒，主角一手托着吹泡圈，另一手扶住膝盖，轻轻吹气，让圈口的泡膜鼓成一颗圆润的泡泡。小羊抬起一只前蹄轻触下缘，另外三蹄稳稳着地。1.5 至 3 秒，泡泡脱离圈口先向左再向上，沿画面左侧四分之一处轻飘，大小和圆形轮廓保持稳定。小羊放下前蹄，主角抬眼目送，中央上方仍是深红色留白。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B07":{"name":"甜蜜对碰","level":"微动态","action":"拉长蜜糖丝又轻轻弹回来","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和琥珀糖块、半透糖纸和红色桌布的温暖反射。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左边主角捏住原有糖纸往左收一点，右边小羊用嘴衔着另一端，闭眼轻轻往后仰。两端糖丝同时绷长，中间蜜糖晃一下。\n1.8 至 3 秒，主角顺着弹力把手送回，小羊跟着点一下头，蜜糖荡回两者中间。前蹄和另一只手仍撑着桌沿，糖丝不折断也不缠到脸上。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"B08":{"name":"朱印落福","level":"大动态","action":"合力按下金印再抬起看花纹","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和朱红绒面压痕、狮钮的浮雕层次和金属暖光。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角双手扶稳狮钮，小羊用原先搭在印侧的前蹄帮忙。两位一起往下压，让倾斜的印面贴平，桌面轻震，向外散一点金砂。\n1.8 至 3 秒，主角把金印翘回原角度，小羊歪头向下看。印下只留下原图那一枚花朵纹样，露出花形后稳住，不出现汉字或第二道印痕。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C01":{"name":"龙珠引春","level":"大动态","action":"一人一羊，合力舞起青花纸龙","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和套色剪纸的镂空边、青花龙鳞与纸层间的细影。\n\n前 1.5 秒，左侧小羊双前蹄稳稳夹住龙头下的一根支杆，右侧主角保持半蹲，双手握住龙身下的另一根支杆。两位相互配合，只把青花纸龙向上托起一小段，让龙角始终停在画面中线附近，纸鳞金边随之流光。1.5 至 3 秒，纸龙缓缓落回原位，末帧自然接回首帧。两根支杆各自相连，从头到尾不松手。背景保持单一深红纸纹。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C02":{"name":"剪出一串福","level":"微动态","action":"剪刀一开一合，纸屑随手势落下","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和暖白纤维纸、朱红剪纸的细窄连接处和窗边斜阳。\n\n前 1.6 秒，主角用原有剪刀在左侧纸边轻轻合剪，另一只手压稳红纸。一点细纸屑沿桌面落下，小羊把头低到纸样边，双前蹄在桌上自然搭住。1.6 至 3 秒，主角抬起剪刀，小羊伸出一只前蹄轻轻按平纸角。四只相连的小羊剪纸始终平铺在桌上，数量、花纹和连接处保持完整。上方红底留白不变。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C03":{"name":"帘上小戏","level":"大动态","action":"拨动影杆让剪影马扬蹄亮相","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和赭红皮影、琥珀色幕光和镂空纸台的分层暗影。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左侧主角两手各持原有操纵杆，细微交错抬腕。幕上的骑马剪影随杆抬起前蹄再落下，右侧小羊跟着仰头，好奇地凑近幕边。\n1.8 至 3 秒，主角把杆放稳，马影按纸偶关节回到侧身姿态。小羊坐回原位，台前铜锣映过一次暖光。骑手和马保持二维剪影，绝不走出纱幕。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C04":{"name":"榴花有喜","level":"大动态","action":"捧起红石榴籽抛向小羊","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和通透石榴籽的宝石红、金边花瓣和果壳的剪纸断面。\n\n前 1.3 秒，主角坐在右边的石榴瓣里，双掌向左上方轻轻一送。红籽和小花从掌心沿低低的斜弧飞向左侧，果籽的高光清晰。左边果瓣中的小羊抬起两只前蹄去接。1.3 至 3 秒，小羊接住一颗落籽，主角合掌微笑，剩余金粉自然飘落。画面从顶端到中央铺满首帧的深红色剪纸底，飞起的花籽只经过左边缘。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C05":{"name":"走马看春","level":"大动态","action":"内层剪影奔马随灯轮转过，人物和羊留在原处。","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和朱砂纸影、薄灯纸的黄光和灯沿铜金反射。\n\n前 1.8 秒，主角双手扶栏低头看，小羊挨着栏边向前探。下方走马灯的内层带着成队的红色奔马剪影向右转过一格，前一匹从立柱后消失，后一匹接上。\n1.8 至 3 秒，小羊顺着马影转头，主角回望小羊。灯内转盘逐渐减速，流苏滞后轻摆，外框、栏杆和两位所在的平台保持不转。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C06":{"name":"纸上人间","level":"大动态","action":"轻按书页让楼阁和纸燕升起","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和立体书的米金折痕、层叠青山和黛蓝纸燕的描金边。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角指尖轻轻压开书页，小羊用前蹄按住右面页角。沿书心的折线舒开一点，纸楼向上挺起，左边屋檐旁原有的纸燕振翅掠过一段屋脊。\n1.8 至 3 秒，主角和小羊的目光一起跟随纸燕。纸燕收翅停在屋檐边，纸楼落稳，书页保持展开，山水只沿折线运动。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"C07":{"name":"花馍点红","level":"微动态","action":"蘸着胭脂给花馍点一瓣红","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和暖白花馍的细孔、层叠牡丹和窗格下的红金剪纸光影。\n\n前 1.6 秒，左边主角一手扶住桌沿，一手握细笔，在花馍山左侧的一朵小花上点一次红。小羊把原来的小碟稳稳捧到花馍旁，向前看。1.6 至 3 秒，主角抬起笔与小羊相视微笑，小羊轻轻收回小碟。原有牡丹花馍、丝带和宴席纹样各安其位，画面上方整片绛红宣纸底一直延伸至四边，仅右侧保留原有柔和窗影。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"D01":{"name":"毛线快跑","level":"大动态","action":"相向追赶接住滚来的毛线球","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和针毡绒球、红色短绒地毯和粗捻线股的清晰毛边。\n\n前 1.4 秒，红色毛线球在地毯上向右滚动一点，小羊从左边轻轻跃落，四蹄稳稳踩在地毯上。右侧主角跟上一步，屈膝伸手。1.4 至 3 秒，主角轻扶毛线球，小羊低头嗅一嗅再抬头。左边缘露出的线端固定在首帧的接点，连续的一根毛线在地毯上顺着球轻轻弯曲，始终与球相连。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"D02":{"name":"再睡五分钟","level":"微动态","action":"贴着小羊轻轻提起被角","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n天刚亮，卧室是精致羊毛毡定格布景。人物穿着无帽连体睡衣，头部安稳贴着枕面，保留原图角色轮廓与枕边的遮挡关系。原图人物与小羊始终脸贴脸闭眼安睡，拼布小被子随同一次绵长呼吸极轻地鼓起又落回，小羊贴枕头的耳尖睡梦中抖一下。从左侧原有的窗影透进一小块暖黄晨光，保留酒红墙面的原有纹理与轮廓。光线顺着手缝针脚向下游移，照到两人相贴的脸颊与被角，绒毛逆光发亮，随后柔和退回。右边枕旁只有原图那一只小闹钟，它一直留在原位，金色提环上方是纯净的酒红背景，不出现声纹、虚线或光点。羊角、露在被面上的小前蹄和主角扶被角的手指保持完整，盖着的身体全程盖好。微距针毡定格电影的触感，整幅图只有浅浅的呼吸、轻摆的耳尖和缓变的光。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。固定四边和顶部文字留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。只留被角起落时柔软的织物摩擦声，轻得像在枕边，闹钟不响。不加配乐、人声或持续节拍。"},"D03":{"name":"面包好了","level":"微动态","action":"隔着玻璃看两只羊角包冒气","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和暖红烘焙橱窗、针毡布偶和酥皮上薄糖粉的细颗粒。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角仍把双掌贴在玻璃上，眼睛随着左边羊角包上第一缕热气往上看。小羊前蹄搭在窗沿，隔着玻璃朝右边冒气的羊角包凑近一点，笑着眯眼。\n1.8 至 3 秒，第二缕热气弯向一侧，主角手指在玻璃上轻轻收拢，小羊抬起下巴。两只面包留在托盘中，玻璃内外关系清楚。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"D04":{"name":"鼻尖下雪","level":"微动态","action":"扶稳雪人让小羊碰一碰鼻尖","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和柔软针毡积雪、淡金暮光和胡萝卜鼻子的细绒轮廓。\n\n前 1.8 秒，左边主角扶稳雪人的脸颊，右边小羊往前伸一点，鼻尖碰到胡萝卜尖。一朵雪花从画面右上角贴右侧边缘飘下，在画面下半部轻轻拐向雪人和小羊之间，随呼气化成细小雪粉。\n1.8 至 3 秒，小羊眯眼退回一点，主角含笑轻轻拍平雪人脸侧的浮雪。鼻子仍牢牢固定，余雪缓慢落下，前后景保持原位。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"D05":{"name":"月牙摇篮","level":"微动态","action":"挨着小羊轻荡针织月牙摇篮","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和针织月牙的金黄绒面、紫蓝绒布夜空和星形布偶。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角一手握绳，一手轻揽身边的小羊。小羊把身体轻轻靠过来，月牙沿两侧吊绳摆出一小段弧，主角垂下的双脚跟着晃，小羊前蹄搭稳月牙，右侧星星慢半拍摆动。\n1.8 至 3 秒，月牙反向回摆一次，幅度逐渐变小。小羊抬头望星星，主角放松肩膀，吊绳仍直，月牙与两位保持接触。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"D07":{"name":"一针一心","level":"微动态","action":"稳住一颗布心缝好最后几针","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和深红桌布、针毡布心、米白粗线和铜制机件的旧金光泽。\n\n前 1.6 秒，主角双手分别按住机针两边的心形布料，脚尖轻踩踏板。手轮转动，针脚落在布边，小羊两前蹄扶稳远端，后蹄稳稳踩在凳子上。1.6 至 3 秒，针和手轮停稳，主角抬眼与小羊对视。右上方出画的绣线沿首帧的弧线接到线轴，线头位置、长度和整条路径始终稳定，只让针脚附近的短线轻颤。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"E02":{"name":"观星有约","level":"微动态","action":"转动黄铜调焦轮找到小星星","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和钴蓝掐丝珐琅、细金机械刻线和镜片的蓝紫镀膜。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角一眼贴着目镜，小幅转动指下黄铜轮，小羊抬起原有前蹄抵住支架接应。镜筒绕支点稍稍向右上抬起，一颗星沿视线移到镜片亮边。\n1.8 至 3 秒，小羊抬头望星，主角停手微笑，镜片高光由紫转蓝再稳定。三脚架保持原位，镜筒长度、轮齿和金线不变形。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"E06":{"name":"星河倾落","level":"大动态","action":"令已有的星砂在掌心跳动，点亮羊蹄间的星星。","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和孔雀蓝掐丝釉、立体金边和细星砂在掌心的琥珀反光。\n\n前 1.8 秒，右上方宝瓶的星砂流稍稍变密，沿原弧线落进主角并拢的双手。主角往小羊一侧轻倾手心，一丝金光沿原弧线扫过，点亮羊蹄间已经有的那颗星，星星始终只有一颗。\n1.8 至 3 秒，小羊托住原有的星星，抬头望主角，星光在蹄间化成细碎暖点。主角双掌端平，星砂流恢复初时粗细，宝瓶和云座固定。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"E07":{"name":"云中坐","level":"微动态","action":"相依坐在云端，轻轻随风摇摆","prompt":"以我上传的主画为首帧，生成 3 秒、3:4 竖版视频，960×1280 像素，24 帧/秒。机位固定，保留紫晶掐丝云朵、金边珐琅、乳白烟丝与原有深色留白。主角和小羊的最高处始终留在画高 39% 以下。\n\n0 至 1.3 秒，主角一手轻撑云边，另一手贴着小羊额头慢慢抚过绒毛。小羊闭眼朝掌心蹭，左下角香炉稳稳立在原位，炉烟沿着金线舒展，云座托着两位上浮约画高的 5%。1.3 至 3 秒，云座缓缓回落，双脚自然垂稳，小羊枕在主角身旁，蹄子自然收在身体下。白烟变细散去，云边的釉光跟着轻轻流动。\n\n人物和小羊保持原有容貌、比例和遮挡关系，双手与脚位置连贯，小羊两前蹄两后蹄，不补画被遮住的部分。不增加角色、肢体、文字、金色圆钮、开字、头像、挂件、界面、水印或额外光效。只留轻柔的风声和细小衣料摩擦声，无人声、配乐或节拍。"},"E08":{"name":"芳庭秋千","level":"大动态","action":"小羊轻推秋千主角回头笑","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和石榴红珐琅秋千、嵌金藤叶、细链与珠饰的通透高光。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左下小羊用搭在座椅侧面的前蹄往前推一下，主角双手握链，身体顺着秋千向右上荡出短弧，轻轻伸腿并回头对小羊笑。\n1.8 至 3 秒，座椅沿相同弧线轻轻回摆，小羊放下前蹄，秋千在原位附近慢下来。两条链始终等长张紧，右上枝头的小鸟只偏一下头。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"F01":{"name":"围炉烤栗","level":"微动态","action":"筷子向左稍收，炭火与热气轻轻浮动。","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和朱砂水墨里的雪粒、暖橙炭火和栗壳的细亮裂口。\n\n前 1.8 秒，主角用原有一双筷子夹稳那颗栗子，沿夹持方向先向左轻撤一小段，与羊鼻留出距离，再轻转一下，让裂口冒出的细白气向上飘。小羊在矮凳上只抬鼻、眯眼闻香，身体不前探。\n1.8 至 3 秒，主角把栗子收回炉沿上方，小羊眯起眼，前蹄仍搭在垫子上。炭火暗亮一次，蒸汽散开，筷子和热栗子都不碰羊脸。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"F02":{"name":"踏雪寻踪","level":"大动态","action":"踏着浅雪找到梅枝下的小松鼠","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和朱砂晕染的远山、宣纸留白和雪地浅赭色足迹。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，左前方灌木中的松鼠竖起尾巴，主角沿已有足迹向左前方迈一小步，原先伸出的手指沿脚印指向松鼠。小羊抢先踩进一处浅雪，蹄边弹开几粒雪粉。\n1.8 至 3 秒，小羊停下抬头，主角收住脚步，两位保持侧身看向同一处。松鼠缩回枝叶间，落雪填进新脚印一点，山峦保持不动。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"F04":{"name":"春饺出锅","level":"微动态","action":"用一点面粉轻点小羊鼻尖","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和竹蒸笼、水墨窗影、面粉的细白颗粒和半透蒸汽。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角手指从当前姿势轻轻碰一下小羊鼻尖，留下一小点面粉。小羊闭眼抬脸，鼻尖皱一下，脸旁极少的粉末轻轻散开。\n1.8 至 3 秒，主角笑着收回指尖，小羊再轻轻凑近。笼屉里两道白汽从饺子之间缓缓升起，避开两张脸，饺子留在笼中。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"F06":{"name":"鼓楼醒春","level":"微动态","action":"一只前蹄托住撞木，与主角一同敲钟","prompt":"以我上传的无字主画为首帧生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。全程三脚架固定镜头，保持水彩朱砂的纸纹、钟楼、铜钟、横梁、红绳、远山与上方的空白。铜钟和画幅的边界始终固定。画面是近乎静止的一幅年画。\n\n0 至 1.5 秒，人物保持双脚原位，双手仍在木槌右侧，双肘轻轻伸展，让木槌左端移向铜钟很短的一小段，触钟一次。小羊姿态完全定住，始终是两只后蹄加一只前蹄稳稳着地，另外一只前蹄始终托住撞木下方同一点，前肢不能换位，闭眼微笑。小羊只动耳尖，绝对不走动、不抬第二只蹄，羊身整体轮廓和三只着地的蹄子逐帧与首帧对齐。\n1.5 至 3 秒，人物手肘回到原位，木槌沿原路径轻轻退回。羊的支撑前蹄一直接触木槌，三只着地的蹄子整段保持不动。金色反光短暂掠过铜钟原有的边缘，人物发梢轻晃后停稳。最后自然回到首帧。\n\n人物双手各自连接原来的袖口，小羊总共只有四肢。保持原有遮挡，人物和小羊的神情与比例不变。无镜头移动、横移、俯仰或剪辑。画面中央上方不增加道具、光效或文字，底部中央保留原画。禁止添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。只保留轻微的一声铜钟回响，不加配乐、人声或节拍。"},"F07":{"name":"清风秋千","level":"微动态","action":"靠在摇椅上听风铃轻响","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和淡墨木檐、粉桃花瓣、藤编摇椅和竹管的浅金亮边。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，一阵小风吹偏左上风铃的短穗，竹管轻轻相碰。主角双手还环着膝盖，只把脸侧向小羊，小羊闭眼靠进肩窝，摇椅沿弧形椅脚往后滚一点。\n1.8 至 3 秒，椅脚贴着地面缓慢回滚，主角和小羊一同放松。右侧桃花落下一瓣，铃穗轻摆后停在檐下，不给椅子增添吊绳。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"G01":{"name":"更上一阶","level":"大动态","action":"拉住小羊前蹄再登一级金阶","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和酒红色棉纸、香槟金雕版排线和螺旋阶梯的拉丝反光。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，上方小羊站稳，伸向主角的前蹄保持接触。主角借力把重心移到上一级台阶，后脚跟上，金色亮边沿脚下台阶折向右上。\n1.8 至 3 秒，小羊往回收一点前蹄，主角稳住重心抬头微笑。相接的手和蹄停在两者之间，阶梯下方几扇细小的窗依次亮起，城市轮廓固定。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"G04":{"name":"金钥启程","level":"微动态","action":"金光沿着钥匙，轻轻点亮锁芯","prompt":"用我上传的主画作第一帧，做一段 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定镜头，锁住首帧画幅，延续栗红皮革压花和细腻金属浮雕。人物、小羊、门和钥匙的外轮廓都固定在原位。这是一件精致的浮雕装置，只有三处细微变化。\n\n0 至 1.5 秒，主角眨一下眼，保持双手握住钥匙的原有姿势。钥匙浑圆的金属杆上，一小束窄而柔和的琥珀色反光由左向右缓缓掠过。\n1.5 至 3 秒，钥匙孔内缘亮起一圈细细的金色反光，再慢慢恢复初始亮度，小羊耳尖极轻地晃一下。门缝宽度与亮度始终保持首帧原样，门不开，锁不转，没有额外的光束。\n\n小羊是固定在底座上的金色小雕像。羊头、羊身和全部四条腿都和首帧完全重合，两只后蹄和一只前蹄始终着地，只有一只抬起的前蹄抵在钥匙下方。抬起的这条前腿中间的弯折是同一条腿的关节，轮廓保持静止。保留原有遮挡与人物肢体比例。上方大面积深红底纹和底缘从头到尾保持不动，无推拉移镜，无整体提亮或白光、无新物体或多余肢体。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。只保留极轻的锁芯咔哒声，不加配乐、人声或节拍。"},"G05":{"name":"惜时如金","level":"微动态","action":"小羊轻触沙漏，金砂缓缓流下","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留暗红棉纸、鎏金雕版的细线和水晶沙漏的透明折光。顶部始终保留完整的暗红纸纹，明暗稳定，细颈与玻璃底座固定。\n\n0 至 1.8 秒，小羊在原位略微抬起前身，用鼻尖碰一下沙漏左侧的玻璃。主角双手托腮，跟着金砂轻轻垂眼，眨一次眼。金砂在细颈内持续垂落，底部砂堆增加一小层。1.8 至 3 秒，小羊收回鼻尖，抬眼看主角。主角轻轻睁眼回应，两位安静停稳，砂流延续。沙漏两端保持原位。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留细砂轻落与绒毛轻微摩擦，不加配乐、人声或节拍。"},"G07":{"name":"共筑新城","level":"微动态","action":"转动圆规点亮纸上微缩塔楼","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。机位和构图固定，保持酒红棉纸、卷边图纸与香槟金雕刻线条的细腻层次。画幅上方 38% 中央始终保持暗红纸色，留白区不出现高亮。\n\n0 至 1.6 秒，主角一手压住图纸，另一手捏着圆规顶端，以一脚为圆心，让另一脚沿纸面划出金弧。小羊把两只前蹄轻搭在纸边，探头注视弧线。1.6 至 3 秒，弧线绕到微缩塔楼，底层窗格依次点亮，暖光向上移动。伴随小羊抬头，塔冠轻轻升起一点，在画高约 42% 处凝成一颗小星，主角微笑停笔。保留自然遮挡，纸张位置不动，塔楼垂直且窗格整齐。\n\n不改变主角和小羊的脸型、位置与比例，不增加手指、四肢或道具，小羊两前蹄、两后蹄。无运镜、切换、文字、开字、金色圆钮、头像、挂件、微信界面或水印。仅留圆规划过纸面的轻声与纸边微响，不加配乐、人声或节拍。"},"G08":{"name":"举杯同庆","level":"微动态","action":"两只小杯轻碰迸出金色气泡","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和水晶杯口的极细金边、酒红帷幔和两侧烛火的暖色反射。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角轻抬手中的杯子，小羊用原先举杯的前蹄迎过来，两只杯沿轻轻碰一次，各自向外弹开一点。杯中几颗金色小气泡浮到液面。\n1.8 至 3 秒，主角与小羊对视笑起来，再把杯子各自端稳，杯内液面轻晃但不溢出。杯中微波平息，烛火轻轻晃一下，桌上花果保持原位。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"H01":{"name":"锦鲤巡游","level":"大动态","action":"乘着锦鲤穿过一串水泡","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和深海琉璃色、水面折光、橙红鱼鳞和薄纱般的长尾鳍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，锦鲤摆尾一次，朝右前方滑出小半个头的距离。主角用画面中可见的手扶稳鱼背，小羊压低前蹄随鱼身起伏，鱼嘴旁一串透明水泡沿画面右缘升起。\n1.8 至 3 秒，鱼鳍向两侧舒展减速，主角重新坐直，小羊抬鼻看最后一颗气泡。尾鳍慢慢舒开，海床水纹保持轻微流动，鱼和两位始终同向。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"H02":{"name":"满格出发","level":"大动态","action":"半空击掌后双双落回灯台","prompt":"以上传的《满格出发》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和复古像素方块、紫蓝夜空和橙金灯会轮廓光，动作逐格清晰。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，从原图两位在空中相遇的瞬间开始，主角掌心和小羊前蹄短促相碰，接点弹出几格短促的橙金像素火花，亮心只在掌蹄相触处闪一下，向上的几道星芒从金黄过渡到柔和的琥珀色，在短短几格内收住。两位各自轻轻弹开，顺重力落向下方原有平台。\n1.8 至 3 秒，脚尖与羊蹄先后着地，屈膝缓冲再站稳，笑着对望。右侧原有的金色像素块贴边依次微闪，背景建筑不滚屏，不增加分数或图标。结尾让动作自然收住，保留对望的笑容。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"H03":{"name":"雪地飞驰","level":"大动态","action":"扶紧雪橇一起冲过松雪坡","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留冰蓝极夜的通透空气、青绿极光、红漆雪橇和细腻飞雪。\n\n0 至 1.8 秒，主角双手抓着雪橇前沿，身体随坡面微微前倾，小羊两只前蹄搭在扶杆上，后腿始终在车厢内。雪橇掠过一处缓坡，两侧卷起两道轻柔粉雪。小羊只弹起半个耳朵的高度，羊耳顶点距画幅顶部至少 41%，再轻轻落回座位。\n1.8 至 3 秒，两位肩膀靠紧，眯眼笑，雪橇滑回平缓雪面，飞雪散到左右两侧。极光只在远处暗夜里缓缓变化，右上方有清亮雪晶的余光。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的雪橇刮过松雪的沙沙声，落回时轻轻一响，不加配乐、人声或节拍。"},"H04":{"name":"抓个好运","level":"大动态","action":"铜环轻响，小羊随吊带贴上脸颊","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留莓紫色机舱、柔软毛绒、铜质扣环和粉色背带的细腻光泽。\n\n0 至 1.8 秒，保持右上方原有悬吊连接点不动，只有一根完整粉色吊带，从铜钩下缘连续连到羊背。已有弹簧沿相同轴线微微舒展，铜钩、背带和弹簧各自保持原形。主角双手托稳小羊，手腕微屈，小羊轻蹬一对后蹄，顺着掌心靠近主角。\n1.8 至 3 秒，小羊闭眼轻触主角脸颊，主角微微眯眼回应。两者稍稍回弹后停稳，吊带始终有轻微张力。右边缘保持干净，不添第二道钩环、绳索或弹簧。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的极轻的铜环碰响和毛绒摩擦声，不加配乐、人声或节拍。"},"H05":{"name":"云朵冲浪","level":"大动态","action":"抱紧小羊乘云跃过粉色浪尖","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留玫红云海、蓬松羊毛、半透明卷云与边缘柔和的淡金逆光。\n\n0 至 1.8 秒，主角沿原姿势抱紧小羊，脸颊轻轻贴近。小羊舒展双前蹄，顺着云浪向前跃过一个低低的浪尖，后蹄从云絮后自然露出。动作从前后纵深和云团翻卷体现，升高不超过画高 5%，两者的轮廓与顶边始终保持至少 41% 画高的距离。\n1.8 至 3 秒，先以两只前蹄轻触云面，再放下后蹄，云面略微下陷再回弹。主角放松双臂，小羊抬眼微笑，金色薄云沿两侧散开。左上只留原有云缘，远景和霞光都很安静。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的柔和的风声和松软落地声，不加配乐、人声或节拍。"},"H06":{"name":"水晶漫游","level":"微动态","action":"碰亮一片雪花照亮玻璃小镇","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留玻璃雪景球的双层反射、深蓝微缩夜景、暖色窗灯和白雪颗粒。\n\n0 至 1.8 秒，球体和底座完全固定。主角向前迈一小步，抬手轻触右前方一片小雪晶，食指旁亮起一点温暖微光。雪晶贴着球内侧在画高 45% 至 57% 的范围缓缓划过短弧。小羊抬起两只前蹄，仰头跟住雪晶。\n1.8 至 3 秒，小羊轻轻放下双前蹄，主角收手回望。屋窗由近到远微微亮起，雪片停在小镇上方。玻璃顶弧保留深蓝，不出现横穿上半部的闪光或大光斑。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的一声短促的玻璃轻响和细小的雪地脚步，不加配乐、人声或节拍。"},"H07":{"name":"巨叶滑梯","level":"大动态","action":"一前一后滑过挂露的绿叶","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和微距叶脉、清亮水膜、透绿的叶缘和露珠里的折射。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角沿芋叶斜面向左下滑一小段，用原本撑着叶面的手轻轻减速。后方小羊坐着滑近，前蹄扬起，几颗小露珠沿叶脉先一步滚到叶尖。\n1.8 至 3 秒，主角在叶尖前坐稳，小羊在身后留出一点距离停下。叶片受力轻弯后回弹，末端的大露珠晃动一次，仍挂在叶尖，不让两位滑出画外。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"I01":{"name":"草莓有喜","level":"微动态","action":"指尖把一小朵奶油点到羊鼻尖","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留草莓切面、奶油玫瑰与糖珠反光。右缘的裱花珠链沿原有弧度一直连到蛋糕，首尾固定，只有细微的光泽变化。\n\n0 至 1.8 秒，主角用食指上的一点奶油轻点小羊鼻尖，小羊仰起头闭眼笑，鼻尖奶油轻轻颤动。小羊两只前蹄始终搭在裱花前，后半身被蛋糕遮住。1.8 至 3 秒，主角笑着收回指尖，小羊向掌心靠近少许，再在原处停稳。两者始终露出清晰完整的脸，草莓与奶油花保持原位。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留指尖碰到奶油的细小软响，不加配乐、人声或节拍。"},"I03":{"name":"节拍开跳","level":"大动态","action":"指尖搓动唱片小羊挥蹄打拍","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和浓黑漫画线条、彩色网点、霓虹音箱和唱片的紫红反射。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，主角一手仍扶耳机，另一手压着黑胶盘，短促地前推、回拉各一次。小羊配合动作把原先举起的前蹄挥下再抬起，另一蹄在调音台上轻敲一拍。\n1.8 至 3 秒，主角放松手掌让唱片匀速转动，小羊顺着手势点两下头后收稳。音箱振膜和现有闪电图案轻颤，只听到指腹擦过唱片的短促摩擦声，最后只留盘面一道缓慢转过的反光。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"I04":{"name":"花火乐园","level":"微动态","action":"小羊挥出一弧花火，主角拍手","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留深紫游乐园夜景、红漆吊舱、烟花的金色细屑。夜空上方的正中保持安静与低亮度，烟花留在右侧。\n\n0 至 1.8 秒，小羊一只前蹄扶住舱沿，另一只握住原有的小烟花，在右方轻轻划一小段弧。主角望向烟花，双手在胸前分开再合拢，拍一次掌。火星在右侧短暂留下细亮的弧光。1.8 至 3 秒，小羊把烟花稳在远离两张脸的右侧，主角笑着收拢双手。金粉散去，舱沿余光减弱，乐园仍在远处发亮。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留短促的掌声和手持烟花的细碎噼啪声，不加配乐、人声或节拍。"},"I05":{"name":"兜风去","level":"大动态","action":"绿灯亮起，两位伙伴乘车出发","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留微缩玩具摄影、朱红车漆与镀铬车灯的温暖反光。整片上方保持浓绿夜色，左侧信号灯与支架固定在原处，绿光持续亮起。\n\n0 至 1.8 秒，主角双手握住方向盘，小幅修正方向。轮胎转动，车头向右前方轻轻抬起，路面亮纹向后掠过。左侧的小羊兴奋地举起双前蹄，后半身仍坐在副驾驶位。1.8 至 3 秒，主角回正方向，车头平顺落回原位。小羊缓缓放下前蹄，轻搭在车沿上。车身平稳前行，两个头顶始终留在画幅上方 39% 的区域以下。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留轮胎摩擦路面和车旁轻风，不加配乐、人声或节拍。"},"I06":{"name":"爆米花雪","level":"大动态","action":"爆米花弹起，两个伙伴笑着扶眼镜","prompt":"以上传的《爆米花雪》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和暗红影院座椅、红白纸桶、爆米花的蓬松颗粒和双色镜片反光。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，桶里原有的几朵爆米花接连轻弹，近处是明亮的奶油黄，飞向两侧时渐入影厅的暖褐色暗光，最高的一朵从画面右侧划过，远离上方中央。主角一手扶稳眼镜，另一手抓着桶边，身体惊喜地往后缩一点。小羊前蹄搭在桶沿，抬头看一朵爆米花掠过镜片。\n1.8 至 3 秒，几朵爆米花沿小弧线落回桶中，两位相互靠近笑起来。镜片上掠过一次柔光，座椅和纸桶保持原位，眼镜不掉落。结尾两位靠在一起，自然停住。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"I08":{"name":"太空果冻","level":"大动态","action":"落在果冻上弹起再软软坐稳","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留覆盆子果冻的透光折射、悬浮水果和紫色星空的微光。上方中央持续留出约四成夜空。\n\n0 至 1.8 秒，从两位腾空的姿势顺势下落，主角双脚和小羊四蹄轻轻压住果冻。柔软的表面凹下一点，溅起两圈交叠的波纹。果冻再把两位弹起一次，头顶不越过画高 39% 的水平线。1.8 至 3 秒，两位在果冻上重新落稳，主角屈膝坐下，小羊在身旁伏稳。果冻的波纹逐渐变小，远处水果与星星轻轻浮动。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留软弹的果冻声和细小水珠落下声，不加配乐、人声或节拍。"},"J02":{"name":"燕子捎春","level":"大动态","action":"燕子衔来柳枝，小羊探头轻嗅","prompt":"用我上传的主画作首帧，创作 3 秒江南水墨竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。固定机位和窗框，以淡墨宣纸、烟雨粉墙和嫩绿柳叶保留原画的清润质感。上方留白安静，主角和小羊始终同时露出完整正脸。\n\n0 至 1.5 秒，燕子始终衔住同一枝细柳，扇翅俯近窗前。主角一只手搭在窗沿，另一只手略微抬高，用摊开的掌心轻触柳叶。小羊前蹄扶窗，原地抬头眨眼，鼻尖朝向新叶，停在主角脸侧。1.5 至 3 秒，燕子轻提双翅，衔着柳梢缓缓离开掌心。主角的手顺势落回原处，小羊轻轻收身，窗沿和远处河道不动，最后一帧自然接回开场。\n\n保持原画的面貌和比例，人物两手完整，小羊两前蹄两后蹄，窗下未露出的身体自然遮挡。避免角色互相挡脸，不增加肢体、鸟、柳枝或道具。无切镜、推拉、头像、文字、开字、金色圆钮、挂件、微信界面或水印。只保留细雨和轻轻的振翅声，无音乐、人声或节拍。"},"J03":{"name":"桥头等你","level":"微动态","action":"提灯微晃，小羊偏头追灯影","prompt":"以上传的《桥头等你》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留江南写意水墨的笔触和宣纸渗色。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角握住原有提梁，轻提灯笼，使灯底离开石栏一指宽，另一手仍搭桥栏。0.4 至 1.8 秒，手腕向小羊一侧送出一点，灯笼小幅摆回。小羊双前蹄伏在栏上不动，脑袋顺着灯影偏一下，暖色滑过鼻尖。1.8 至 3 秒自然回稳，灯笼轻轻落回原处，提梁轻晃后停住，水中倒影被细雨揉成短纹。宣纸上的朱红纸灯透出杏黄暖光，墨蓝水面用极细的横向亮笔表现倒影。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"J04":{"name":"归舟载月","level":"大动态","action":"舟边放莲灯，小羊轻拨花瓣","prompt":"以上传的《归舟载月》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留江南写意水墨的笔触和宣纸渗色。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角双手沿船舷把原有莲灯稍稍压近水面，水线托起花底。0.4 至 1.8 秒，小羊用已经伸出的那只前蹄轻触外瓣就收回，主角松开两手。莲灯离开指尖，向画面右下方漂出半个灯宽，荡开一圈涟漪。1.8 至 3 秒自然回稳，主角把手收至船舷边，小羊低头目送，莲灯稳稳浮在水上，波纹散淡。以淡胭脂晕开纸莲边缘，用半透明琥珀光和断笔的银白波纹保留江南水色。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"J06":{"name":"雪落廊檐","level":"微动态","action":"抱羊靠近红梅，鼻尖碰落雪","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留江南雪景的宣纸晕染、苍灰瓦檐与朱红梅瓣。梅枝从右侧伸向小羊鼻尖，主枝和梅花都停在右侧及文字留白下方，左上和正中保持清净雪空。\n\n0 至 1.8 秒，主角坐着双手托住小羊胸腹，轻轻举高。小羊两只前蹄自然垂下，后蹄依重力放松，用鼻尖轻碰一朵红梅边的雪。梅梢轻弹，松落的雪屑闪过一点淡蓝冰晶的光。1.8 至 3 秒，主角轻轻把小羊接回怀里，小羊靠向手臂，眼睛慢慢合上。红梅被风轻拂，雪屑落在石阶上，两位稳稳坐好。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留冬日轻风、衣料摩擦与枝头落雪的细声，不加配乐、人声或节拍。"},"J08":{"name":"枇杷黄了","level":"微动态","action":"剥开枇杷，小羊轻拱枝头果","prompt":"以上传的《枇杷黄了》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留江南写意水墨的笔触和宣纸渗色。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角稳住掌中枇杷，另一手捏住原来翘起的那一小条果皮，轻轻向下剥。0.4 至 1.8 秒，果皮顺着果肉卷起。左边小羊仰头轻拱枝上最低的一颗果子，果枝抬起再落下，主角转眼看它。1.8 至 3 秒自然回稳，枝上的水珠落入河里，细纹缓缓散开，小羊收回鼻尖，主角托稳剥开的果子，枝头果实留在原枝。淡花青湿墨衬托果皮上的蜡黄微光，水滴留白，水纹轻薄。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"K02":{"name":"溪山听瀑","level":"微动态","action":"掌心接瀑雾，小羊抖落水珠","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留宋画青绿山水的矿色积染、工笔金线和瀑布薄雾。上方整片青绿水天保持完整，水滴只在掌心附近出现。\n\n0 至 1.8 秒，主角一手撑在坐石上，另一手在小羊身旁向上翻掌。瀑布带来的几滴水雾轻轻落在掌心，水花在指尖散开，小羊凑近轻眨眼，顺势蹭一蹭。右侧远瀑始终在原来的岩壁间流淌。1.8 至 3 秒，主角放松手腕，手掌自然落在小羊身旁，另一只手仍支住身体。小羊收回头，安静靠在主角膝边，两位互相望一眼。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留远处瀑声与掌心水滴的轻响，不加配乐、人声或节拍。"},"K03":{"name":"云梯摘星","level":"微动态","action":"掌中星贴鼻尖，羊耳轻颤","prompt":"以上传的《云梯摘星》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留青绿山水的石色积染、工笔轮廓与细金线。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角站稳原先的云阶，托星的手向上一阶的小羊挪近少许，另一臂保持平衡。0.4 至 1.8 秒，小羊四蹄稳在原阶，低头用鼻尖轻碰掌中的金星。主角微微歪头，星光在两双眼睛里亮一下，小羊耳尖轻颤。1.8 至 3 秒自然回稳，主角将金星收回少许，小羊抬起下巴，金光渐柔，阶边云气慢慢流过。青金云气与点金山石保持纸本质感，星光有清晰的金芯和柔和的浅黄外晕。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"K05":{"name":"碧潭探锦","level":"大动态","action":"锦鲤摆尾入潭，水珠追指尖","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留宋画青绿山谷、孔雀青潭水与橙红锦鲤鳞片的微光。上方四成保持清净，水花、鱼尾和指尖都在留白下方。\n\n0 至 1.8 秒，金鲤顺着原有姿势跃出水面，主角一只手撑住岸边，另一手抬起食指迎近鱼吻。鱼在指尖前弯身，小幅翻转，头朝下重入潭水。小羊双前蹄压住岸边，顺着鱼的轨迹低头看。1.8 至 3 秒，水珠从主角指边落下，金鲤在水面下向左游去。小羊收稳探出的身体，两位一起看着水圈缓慢散开，始终只出现同一尾鱼。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留鱼尾拍水、细碎水花与远山的浅风，不加配乐、人声或节拍。"},"K07":{"name":"云上索桥","level":"大动态","action":"踩下晃动桥板，小羊紧跟半步","prompt":"以上传的《云上索桥》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留青绿山水的石色积染、工笔轮廓与细金线。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角握紧右侧索绳，把已抬起的脚落在前一块桥板上，向后伸着的手仍朝着小羊。0.4 至 1.8 秒，桥板受力下沉一点。小羊把抬着的前蹄落下，后蹄顺势跟上半步，主角回头看它，手边索绳随重量轻颤。1.8 至 3 秒自然回稳，两者在原段桥上站稳，桥板回弹一次便停，远山静止，桥下云雾轻过。小青绿山水上以赭金勾索，谷底用薄白水雾，秋叶只留少量朱砂。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"K08":{"name":"松间抚琴","level":"微动态","action":"指尖轻拨琴弦，小羊竖耳听","prompt":"以上传的《松间抚琴》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留青绿山水的石色积染、工笔轮廓与细金线。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角在琴前保持坐姿，一手按弦，另一手指腹轻勾近处一根弦。0.4 至 1.8 秒，手指一松，弦线短促振动，沿弦闪过一段细细的金色反光，只留指腹擦弦的细响，不演奏乐句。伏在琴旁的小羊先竖起耳朵，再抬头看向指尖。1.8 至 3 秒自然回稳，指腹轻触琴弦止振，小羊把下巴慢慢落下，松针略动，山岚缓缓散开。石绿苍松和赭色琴木保持清晰，弦上的亮色细而短。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"L01":{"name":"海棠簪喜","level":"微动态","action":"轻簪海棠，小羊闭眼蹭花","prompt":"以上传的《海棠簪喜》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留没骨花笺的清润晕染和纸面肌理。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角用画面里捏花的指尖，顺着小羊额边的绒毛将海棠轻轻向里送。0.4 至 1.8 秒，小羊仍闭眼，微微侧头蹭一下花瓣。主角松开指尖，留花在原处，手退开一指，含笑看看簪好的花。1.8 至 3 秒自然回稳，花瓣和羊耳先后停稳，花丛里的一片落瓣顺着叶尖滑下，另一只手始终藏在花后。保留没骨海棠从浅粉到胭脂的自然渗色，花瓣中间一笔鹅黄留白，花蕊细如针尖。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"L02":{"name":"蝶落牡丹","level":"大动态","action":"小羊皱鼻，蝴蝶飞落牡丹","prompt":"以上传的《蝶落牡丹》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留没骨花笺的清润晕染和纸面肌理。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，停在小羊鼻尖的黄蝶慢慢合翅，小羊轻皱一下鼻子，主角微微向前探头。0.4 至 1.8 秒，黄蝶振翅离开鼻尖，从两张脸之间划出小弧线，落在前景大牡丹的上沿。主角和小羊一起低头追看，小羊双前蹄仍搭在花瓣上。1.8 至 3 秒自然回稳，蝶翅轻开轻合，花瓣随落点微颤，主角眨眼，小羊鼻尖放松，花后不露出新手脚。以鹅黄、杏白和淡粉透明叠色，蝶翼薄如绢纱，粉尘细小柔亮，保持没骨画的晕染。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"L04":{"name":"桂香入盏","level":"微动态","action":"抬盏接桂花，小羊凑近闻","prompt":"以上传的《桂香入盏》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留没骨花笺的清润晕染和纸面肌理。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角双手托住原有茶盏，向右上方的桂枝下略抬一点，小羊仰头看花。0.4 至 1.8 秒，一朵小桂花从枝尖旋落，落在盏中已有的花间，茶面荡开细纹。主角垂眸，小羊跟着低头，轻嗅杯沿。1.8 至 3 秒自然回稳，双手将茶盏放回胸前高度，花朵浮稳，小羊满足地眯起眼，枝梢慢慢停住。桂黄由淡金过渡到橙黄，茶盏水面是透亮浅金，蒸汽像洇在熟宣上的一层白粉。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"L05":{"name":"柿柿相拥","level":"微动态","action":"隔柿贴脸，小羊轻轻蹭回去","prompt":"以上传的《柿柿相拥》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留没骨花笺的清润晕染和纸面肌理。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角把可见的手贴紧大柿子左侧，向右偏头，脸颊轻靠小羊。0.4 至 1.8 秒，小羊搭在果面上的一只前蹄轻轻压稳，闭眼笑着回蹭一下。主角笑弯眼睛，两张脸保持各自轮廓，柿蒂上的叶片被带动。1.8 至 3 秒自然回稳，两者仍靠在一起，呼吸放慢，手和蹄留在果面，柿子稳稳留在前景。用朱砂和橘黄薄染果实，反光边沿柔和，叶片保留灰绿笔纹。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"L06":{"name":"玉兰听春","level":"大动态","action":"蓝鸟落在玉兰枝上，轻触小羊鼻尖","prompt":"以上传的《玉兰听春》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留清透的没骨花笺、淡胭脂花瓣与青蓝细羽。\n\n0 至 1.8 秒，右侧玉兰枝上的小鸟轻扇双翼，在原枝上朝小羊跳近一小步，双爪握稳细枝。主角轻轻偏头，小羊竖起耳朵，抬起鼻尖和鸟喙碰一碰。鸟翼最高处始终留在画面下半部，长尾只向右舒展。\n1.8 至 3 秒，小鸟收翅，抬起头啾一声，枝梢轻轻回弹。小羊回头与主角相视，两个笑容在收势时停留一瞬。沿用画面原有玉兰与一只小鸟，花木留在原处。\n\n保留原有角色和小羊的面貌、比例与画风，遵循首帧的前后遮挡。主角只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的上方中央只留安静的深色背景，动作避开底部正中。边缘连接点留在原位，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的一声清亮的鸟鸣和轻细的振翅声，不加配乐、人声或节拍。"},"L08":{"name":"藤下听蜂","level":"大动态","action":"指尖送蜂，小羊追看蜂落藤花","prompt":"以上传的《藤下听蜂》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留没骨花笺的清润晕染和纸面肌理。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角保留一手托腮的姿态，另一手的食指轻轻上抬，停在指尖的小蜜蜂开始振翅。0.4 至 1.8 秒，小蜜蜂飞离指尖，越过小羊鼻尖上方，绕一个短弯停在左边最近的紫藤花串。小羊前蹄不挪，抬头跟看，主角的视线随它左移。1.8 至 3 秒自然回稳，食指慢慢放低，蜜蜂伏在花心，藤花轻摆，小羊眨眼后放松耳朵。紫藤以浅紫和灰青层叠晕染，蜂翼留半透明的乳白薄光，花粉点出微暖藤黄。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"M01":{"name":"妙笔生花","level":"大动态","action":"挥毫扫出红弧，小羊跃过梅梢","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留宣纸飞白、朱砂与石青泼彩、长锋笔毫和枝梅的干湿墨色。\n\n0 至 1.8 秒，主角双手始终分别握住同一支毛笔的两处，双脚支稳，转腰带动笔尖沿原有红弧从左向右扫过。笔毫受力压扁，贴近纸面掠过梅梢，离地时只举到肩头，笔杆保持斜向而不竖起。小羊沿梅枝旁的空隙轻跃，四蹄先收再舒展。\n1.8 至 3 秒，小羊落在红弧旁，低头轻嗅一朵梅花。主角手腕收势，笔锋回拢，几粒朱砂在画面两侧落下。上方留出原有绛红纸纹，梅枝只在边角轻颤。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的笔毫擦过纸面的轻响和四蹄落地的短声，不加配乐、人声或节拍。"},"M02":{"name":"鼓动新春","level":"大动态","action":"双槌交替击鼓，小羊跟着跳","prompt":"以上传的《鼓动新春》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留泼彩画的长锋、飞白与干湿浓淡。鼓面上方是由朱砂自然洇开的胭脂红纸面，上方中央用一层薄薄的深绛红留出安静的空间，纤维、颗粒和笔触依然清晰。最亮的藤黄与金粉留在鼓面和画面两侧。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角把原先触及鼓面的槌子弹起，另一只高举的鼓槌同时落向鼓心。0.4 至 1.8 秒，两手各持原来一槌，交替落下，一重一轻，鼓皮只随触点短促作响，两次击打之间留一点停顿。晶亮的细金点贴着鼓沿低低震起，小羊顺势原地蹦跳一次，两只后蹄先后落下。1.8 至 3 秒自然回稳，主角双槌停在鼓面上方，小羊收拢前蹄，槌头红绸和鼓边挂环各轻晃一下便停。暖红与藤黄墨滴保留粗细变化，鼓面的金点有细腻的颗粒感。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"M03":{"name":"一扇生风","level":"微动态","action":"扇面迎风轻起，握稳羊蹄","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留石青、朱砂与墨竹的泼彩纸面，折扇扇骨的墨线清晰有力。\n\n0 至 1.8 秒，主角一手稳稳撑着扇面，另一手轻握小羊靠近自己的一只前蹄。红折扇顺一阵风轻轻翘起右边，扇骨围绕原扇轴转过很小的角度，人物和小羊随之靠近。小羊另一前蹄收在胸前，两只后蹄先后踩稳。扇面最高边缘始终低于画高 40% 的水平线。\n1.8 至 3 秒，主角屈肘轻轻牵住小羊，小羊眯眼点头。扇面回落，竹叶顺风颤动两下，原有青色上空保持完整。接触的手心和前蹄彼此独立可辨。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的柔软的扇纸声与竹叶轻响，不加配乐、人声或节拍。"},"M04":{"name":"福禄入怀","level":"微动态","action":"扶稳金葫芦，小羊压住红绸","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留宣纸朱砂晕染、葫芦鎏金细纹与红绸的柔亮反光。\n\n0 至 1.8 秒，主角一手扶住葫芦腰部、一手贴住金色圆肚，双脚支稳，在原地轻轻把葫芦扶正。葫芦底始终挨着地面，瓶口只左右偏移小半个口径。小羊两后蹄着地，两前蹄压住原有绳结，红色长穗略微荡开。\n1.8 至 3 秒，绳结回正，主角与小羊相望一笑，几片小金箔从葫芦口沿右侧飘落。保持葫芦大小完整，金口及其高光留在画面下方，不抛起葫芦。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的绸穗拂动和金箔轻落的细响，不加配乐、人声或节拍。"},"M05":{"name":"鱼灯照夜","level":"大动态","action":"鱼灯甩尾，小羊跃起够流苏","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留青蓝夜空、朱红乡街、金色鱼灯与飞白泼彩的小笔触。\n\n0 至 1.8 秒，主角双手握紧同一根竹竿，承接首帧跑姿收短一步。鱼灯沿画面左侧顺势朝小羊转过来，尾鳍轻摆，灯下的流苏绕着原挂点画一个小弧。小羊腾空向前，伸出近侧前蹄轻碰流苏，两后蹄自然跟随。灯身大小不变，竹竿顶端在左侧边缘停住，灯身不越过画面上方中央。\n1.8 至 3 秒，两位先后落地站稳，相视停顿，流苏离开羊蹄，鱼尾随惯性摆回，灯里只剩柔和暖光。保留右侧街景和双脚下的纸面，镜头不追随鱼灯。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的脚步、纸灯轻晃和流苏擦过羊蹄的柔响，不加配乐、人声或节拍。"},"M06":{"name":"金雨迎新","level":"大动态","action":"合力撑开红袋，接住金雨","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留绛红宣纸、金箔薄片与红布折痕，以及远处屋檐和两侧飞扬的泼彩笔势。\n\n0 至 1.8 秒，主角双手分别抓住布袋左侧前后两层，小羊以后蹄撑地、两只前蹄拉稳右侧。两者一起提起袋沿，袋口自然张开。小粒金箔沿画面右侧斜斜飘到袋口，像短短的一阵金雨，最亮的光只在袋内。\n1.8 至 3 秒，布袋受力下沉，两位跟着屈身，把袋子稳稳放下，再一起看向袋口。少量金箔在布边轻颤后停住。保留上方大片干净绛红，不从袋里向上喷出金带、火柱或大块亮片。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的布袋展开的摩擦声和细小金箔沙沙落下的声音，不加配乐、人声或节拍。"},"M07":{"name":"抛起彩毽","level":"大动态","action":"彩毽飞离鞋尖，小羊抬蹄接","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，不推拉、不移镜、不切镜。保留胭脂红与石青泼彩、宣纸留白、毽底的细亮金属和分明的长羽。\n\n0 至 1.8 秒，主角延续首帧抬脚的动作，将唯一一只彩毽轻轻送向右侧，收回踢出的腿，双臂打开掌握平衡。毽底向上旋转半圈再朝下，羽毛沿右侧画弧，最高点在画幅最右侧的空处。小羊仰头追视，蹬起后蹄，在胸口上方并拢两只前蹄。\n1.8 至 3 秒，小羊用两只前蹄托稳毽底，短羽轻颤。主角落稳后含笑看向它。毽子留在右侧羊蹄上，不落向底边正中，接触点不粘连，不出现第二只实体彩毽。\n\n保持主角和小羊的面貌、比例、画风与原有遮挡。人物只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的中央区域保持安静的深色底纹，动作避开底部正中。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的踢毽的轻击声、羽毛擦过空气的声音和落蹄声，不加配乐、人声或节拍。"},"M08":{"name":"醒春风车","level":"大动态","action":"一起鼓腮吹转手里的小风车","prompt":"以上传的《醒春风车》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留泼彩画的长锋、飞白与干湿浓淡。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角和小羊保持原来的相向姿态，轻鼓脸颊朝掌中的小风车吹气，手指握稳木柄。0.4 至 1.8 秒，中心小风车沿固定轴心连转两圈，四色叶片清晰分开。两者一起放松脸颊睁眼，左侧大风车被余风带动转过小半圈。1.8 至 3 秒自然回稳，小风车惯性减速，最后一叶轻轻回摆，羊蹄仍搭在草坡上，主角收住笑意，远处风车逐个慢下来。保留水墨纸面和原来的彩色风车叶片，旋转时有弧形的水粉笔痕，金色铜钉清晰固定。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"N01":{"name":"云上来信","level":"大动态","action":"纸飞机顺着云隙，轻轻飞远","prompt":"以上传的《云上来信》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留薄透水彩的纸纹与粉金云海，上方的莓红色天空保持首帧的浓度和明暗。\n\n0 至 1.8 秒，主角一手扶牢吊篮，另一手顺着离手的纸飞机向右挥一次。纸飞机绕过右侧篮绳，贴着右边缘小幅侧倾，木篮随风轻晃。小羊后蹄踩稳，抬起一对前蹄，目光跟随纸翼。\n1.8 至 3 秒，纸飞机从右侧滑出，主角收回挥动的手扶住小羊。小羊把前蹄搭回篮沿，转过脸与主角相望。吊篮轻摆回稳，只有下方的杏色云边随风舒卷，天空不改变曝光。\n\n保留原有角色和小羊的面貌、比例与画风，遵循首帧的前后遮挡。主角只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的上方中央只留安静的深色背景，动作避开底部正中。边缘连接点留在原位，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的一声纸翼掠过的轻响和细微的风声，不加配乐、人声或节拍。"},"N02":{"name":"蓝鲸假期","level":"大动态","action":"鲸背托起两位伙伴，水花一圈圈散开","prompt":"以上传的《蓝鲸假期》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留透明水彩的蓝鲸、群青色晴空、浅蓝水汽和浪尖的白色飞笔。\n\n0 至 1.8 秒，蓝鲸稳稳浮上浪头，右侧原有水柱散成一小扇透亮的飞沫。主角一手按稳鲸背，另一手顺势托住几滴水，小羊用两只后蹄和一只前蹄站稳，抬起另一只前蹄接水。水花最高点不越过画高 40% 的水平线，沿画面右侧散开。\n1.8 至 3 秒，水滴先后落在掌心和羊蹄旁，主角缩腕一笑，小羊放下前蹄。鲸背随小浪回落，近处的细泡渐渐散去。只在水边和两翼保留高光，上方中央是稳定的深蓝水彩。\n\n保留原有角色和小羊的面貌、比例与画风，遵循首帧的前后遮挡。主角只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的上方中央只留安静的深色背景，动作避开底部正中。边缘连接点留在原位，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的小股喷水声、水滴落下的轻响和细浪拍水声，不加配乐、人声或节拍。"},"N03":{"name":"柠檬小径","level":"微动态","action":"轻踩脚蹬，车篮小羊迎风笑","prompt":"以上传的《柠檬小径》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留透明水彩绘本的纸纹、留白与轻透叠色。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角双手稳握车把，近侧脚掌把脚蹬顺势压低一小段，前后轮同步向左轻滚。0.4 至 1.8 秒，自行车只向左滑过不到四分之一个轮径，轮胎压过石缝，车篮随车架轻颠一次。小羊两只前蹄搭住篮沿，耳尖弹起，主角低头朝它笑。1.8 至 3 秒自然回稳，主角收住踩踏，在画面原区域保持平衡，车轮越转越慢，篮边的花轻轻晃回，路边的叶影掠过车辐。清透青绿与柠檬黄薄叠，叶子有浅色中脉，车轮的光线细得像水彩纸上的留白。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"N04":{"name":"晚风邮局","level":"大动态","action":"扶稳小羊，双蹄把信送入邮筒","prompt":"以上传的《晚风邮局》无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留蓝紫晚霞、暖黄街灯、红漆邮筒与水彩白羽的轻透层次。\n\n0 至 1.8 秒，主角维持原有蹲姿，扶住小羊身侧。小羊后蹄踩稳石路，双前蹄夹住同一只信封，向前微倾，把信封从邮筒的投信口送进去。右侧白鸽贴着邮筒上方扑翅，飞行范围限在画面最右侧三分之一。\n1.8 至 3 秒，小羊松开前蹄，信封自然滑入，投信口空出来。小羊把双前蹄收回胸前，主角跟着点一下头。白鸽轻落在筒顶，合上翅膀，两位一起抬眼看它。\n\n保留原有角色和小羊的面貌、比例与画风，遵循首帧的前后遮挡。主角只有两手两脚，小羊只有两只前蹄和两只后蹄，遮住的部分无需补画。画高 19% 至 37% 的上方中央只留安静的深色背景，动作避开底部正中。边缘连接点留在原位，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的纸张擦过投信口的窸窣声和白鸽收翅的轻响，不加配乐、人声或节拍。"},"N05":{"name":"蘑菇夜灯","level":"微动态","action":"捧灯靠近，小羊闭眼贴额头","prompt":"以上传的《蘑菇夜灯》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留透明水彩绘本的纸纹、留白与轻透叠色。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角和小羊在蘑菇伞下保持并坐，把共同扶住的玻璃灯稍稍捧高，暖光映上脸颊。0.4 至 1.8 秒，一只原有的萤火虫在灯旁画出短弧，小羊闭眼向主角一侧靠拢，主角低头与它轻轻贴额，灯始终被手和前蹄托住。1.8 至 3 秒自然回稳，灯回到两者之间的原高度，小羊仍然依偎，萤光一明一暗，溪面细金色倒影随水流轻颤。深松绿水彩中保留透明的菌伞纹理，萤火虫带一对细小白翅，金色亮芯外有一圈柔晕。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"N06":{"name":"初雪列车","level":"微动态","action":"车窗接初雪，小羊伸蹄相迎","prompt":"以上传的《初雪列车》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留透明水彩绘本的纸纹、留白与轻透叠色。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角一手搭住窗台，另一只手掌心向上承住原有的小雪花，小羊稍稍抬高已伸出的前蹄。0.4 至 1.8 秒，主角把手腕轻轻转向窗内，给小羊看掌中雪花。小羊仰着脸探近，前蹄停在主角臂旁，雪晶慢慢融成亮点。1.8 至 3 秒自然回稳，主角和小羊相视一笑，手腕松下来，细雪沿窗外斜落，车窗和远桥保持原有透视与位置。冷蓝雪夜用白粉留出清透六角冰棱，蒸汽薄如湿纸水痕，车窗透出微暖灯色。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O01":{"name":"飞天散花","level":"大动态","action":"扬手散花，小羊仰鼻接花瓣","prompt":"以上传的《飞天散花》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角提篮的手保持高举，另一只手顺着首帧散出的花瓣向右轻扬，手指自然舒展。0.4 至 1.8 秒，花瓣向右旋开，飞在身旁的小羊保持两前蹄向前、两后蹄向后，仰头把鼻尖上的红瓣轻吹起来。主角低头看它，手腕顺势收回。1.8 至 3 秒自然回稳，红瓣从鼻尖旁飘落，小羊在云上轻缓浮稳，花篮摆幅减小，两侧飘带沿原来的弯势慢慢舒平。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O02":{"name":"九色鹿鸣","level":"微动态","action":"掌心喂鹿，小羊轻碰鹿鼻","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留青蓝矿彩山壁、金线流沙与九色鹿斑纹。\n\n0 至 1.8 秒，主角掌心轻托绿叶，小羊伸一只前蹄送向白鹿，鹿低头衔住叶尖，鼻尖与小羊轻轻相碰。1.8 至 3 秒，白鹿衔叶朝右侧小幅退开，鹿角和鼻尖留在画面右侧，主角把小羊温柔拢回怀里，一同闭眼再睁开，画面中央上方保留深蓝净空。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留极轻的叶片摩擦与远处风声，不加配乐、人声或节拍。"},"O03":{"name":"丝路驼铃","level":"大动态","action":"驼蹄落沙，怀中小羊跟着颠","prompt":"以上传的《丝路驼铃》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，骆驼沿原来迈步的姿态把前蹄踩进细沙，主角一手收稳缰绳，另一手护着鞍前的小羊。0.4 至 1.8 秒，骆驼后腿跟进一小步，鞍座有一次明显的起伏。主角顺着力道轻轻前倾，小羊两只前蹄压稳鞍边，朝摆动的驼铃低头看。1.8 至 3 秒自然回稳，骆驼在原片沙坡上放缓立定，主角坐直，羊耳弹回，大小驼铃错开半拍摆停，细沙落回地面。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O04":{"name":"莲台拾光","level":"微动态","action":"小羊碰宝珠，青光漫过莲瓣","prompt":"以上传的《莲台拾光》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角坐在莲瓣上，双手捧着原有的蓝绿色宝珠，稍稍转向左侧小羊。0.4 至 1.8 秒，小羊用抬起的前蹄轻碰珠面，主角掌心顺势转过一个小角度。珠内青光沿弧面滑过，映在手指与临近莲瓣的金线边上。1.8 至 3 秒自然回稳，小羊收蹄，主角将宝珠放低一点，两者相视，局部青光渐弱，莲花纹样保持完整。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O05":{"name":"月牙泉畔","level":"微动态","action":"沿泉指飞鸟，小羊抬眼追看","prompt":"以上传的《月牙泉畔》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角一手撑稳沙丘，另一手保持指向远处，食指顺着月牙泉边的飞鸟微微下移。0.4 至 1.8 秒，原有两只飞鸟一前一后掠过弯曲的泉岸。小羊保持趴伏，仰头顺着指尖朝右看，主角转眼跟着鸟飞的方向。1.8 至 3 秒自然回稳，指尖停在泉湾上方，飞鸟沿远岸滑翔，近处芦穗轻轻伏下又抬起，水面只留一道窄波光。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O06":{"name":"藻井映星","level":"微动态","action":"铜镜映亮一层莲纹","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n保持手绘矿物壁画与颗粒肌理。人物安坐，轻轻偏转原图手里的一面古铜镜，只有手腕发生很小的真实变化。一束暖金反光从镜心精确落在右上方藻井莲心，莲心先亮，随后贴着原有莲瓣纹理，由内向外一圈圈点亮金箔，又一层层熄回原来的颜料色。坐在身边的小羊抬眼一次，脸上接住反光。反射连接铜镜和莲心，像光在走，浮尘轻轻闪现再消散，人物坐姿保持稳定，藻井、石栏绝不转动变形，最后回到首帧。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。固定四边和顶部文字留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。铜镜转到反光处时只响一声细小的金属轻鸣，短短的余音自然衰减。不加配乐、人声或持续节拍。"},"O07":{"name":"胡旋踏锦","level":"大动态","action":"转身扬绸，小羊踏着舞步跳","prompt":"以上传的《胡旋踏锦》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角脚尖点稳，顺着原有交叉舞步以支撑脚为轴侧转四分之一圈，双腕带起原来的绸带。0.4 至 1.8 秒，主角向小羊转回正面，展开双臂收住舞步，两侧绸带画出错开的弧线。小羊顺着原来的跃姿伸开前蹄，轻轻落在主角身侧。1.8 至 3 秒自然回稳，主角稳住重心，小羊抬头望向手腕，绸带末端绕开两张脸，余摆沿原有曲线慢慢落稳。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"O08":{"name":"壁上新彩","level":"微动态","action":"点染青鸟，小羊仰鼻迎金粉","prompt":"以上传的《壁上新彩》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留敦煌壁画的岩彩颗粒、铁线描和局部泥金。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角端平手中颜料碟，另一手的笔尖沿壁上青鸟胸前羽毛向外轻描一笔。0.4 至 1.8 秒，青蓝色沿原有羽纹洇开，壁画鸟翼上的金边依次亮起，几点金粉从笔尖下落。小羊四蹄站在颜料旁，仰鼻追看一粒金粉，眨一下眼。1.8 至 3 秒自然回稳，主角提笔停在壁前欣赏，小羊的鼻尖轻轻一皱，细金粉落在石面。鸟始终属于壁画，原有花枝留在喙边。褪色和斑驳痕迹固定在原处，亮色只沿原有纹样流动。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"P01":{"name":"金山入怀","level":"微动态","action":"合捧金山，峰尖掠过一线光","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留石榴红手工洒金纸和金山箔片的细密反光，上方红纸满铺，远处只留原有小山纹。\n\n0 至 1.8 秒，主角双手和小羊前蹄一起托着掌心大小的金山，缓缓抬高至胸口，山脊闪过细小亮光，双方抬眼相视。1.8 至 3 秒，一起将金山平稳托回原位，低头看收住的流光，远处红纸纹理保持平静。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留箔片轻响和衣料摩擦，不加配乐、人声或节拍。"},"P02":{"name":"聚宝生辉","level":"大动态","action":"对碰金元宝，铜钱落进宝盆","prompt":"以上传的《聚宝生辉》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留御彩洒金的纸纹、箔片细边与局部反射。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角和小羊各自捧稳原有的一枚金元宝，隔着中间的聚宝盆同时向前倾。0.4 至 1.8 秒，两枚元宝的尖端轻轻碰一下再分开。悬在盆上的三枚铜钱顺势翻转，先后落进盆里，主角惊喜低头，小羊闭眼笑着收蹄。1.8 至 3 秒自然回稳，双方仍各自捧着一枚元宝，最后一枚铜钱在盆内晃两下躺平，盆沿的金色反光随之停稳。御彩底色保留细纸纹，金箔由赭金、香槟金过渡到极细的象牙亮边。亮度随物件的弧面变化，不做整幅闪烁。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"P03":{"name":"玉叶添金","level":"微动态","action":"轻托银杏叶，小羊迎住金屑","prompt":"以上传的《玉叶添金》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留御彩洒金的纸纹、箔片细边与局部反射。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角掌心向上托住金色银杏叶的左边，小羊并拢前蹄，把右边轻轻抬起。0.4 至 1.8 秒，金叶略向主角倾斜，叶脉从叶柄到扇缘透出一线暖光。小羊仰鼻接住一粒原本就在飘落的金屑，主角向它眨眼。1.8 至 3 秒自然回稳，小羊轻晃鼻尖，细金屑飘回叶面，双方将叶片托平，树梢上几片银杏叶慢慢停止颤动。御彩底色保留细纸纹，金箔由赭金、香槟金过渡到极细的象牙亮边。亮度随物件的弧面变化，不做整幅闪烁。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"P04":{"name":"如意连绵","level":"微动态","action":"共托玉如意，红穗轻摆","prompt":"以上传的《如意连绵》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留御彩洒金的纸纹、箔片细边与局部反射。动作轻而可辨，重点看两者之间细小的回应。0 至 0.4 秒，主角握住玉如意柄尾与柄身，轻轻抬腕，小羊两只前蹄从下方托起云头。0.4 至 1.8 秒，两者默契地将完整的玉如意抬高一点，主角微转手腕，玉面透出柔光。小羊低头看看云头的花纹，左端红穗向外摆开。1.8 至 3 秒自然回稳，主角和小羊一起将如意稳稳放回膝前高度，红穗轻轻落在金箔地面，双方抬眼相视。紫绛底色上玉柄有通透的乳白反光，金珠高光收得小而亮，胭脂丝线边缘留一笔金边。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"P05":{"name":"金穗满仓","level":"大动态","action":"举起沉甸甸的稻穗，小羊帮忙托","prompt":"以上传的《金穗满仓》主封面为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒），保留御彩洒金的纸纹、箔片细边与局部反射。开场即动，完成一次清楚、有起落的互动。0 至 0.4 秒，主角双手握紧红色束口，把整束稻穗向上扶正，穗头在自重下弯向小羊。0.4 至 1.8 秒，小羊两只前蹄从下方合力托起垂下的穗头，穗芒轻轻擦过鼻尖。小羊缩一下鼻子，主角顺势将稻束挪近，两者一起稳住。1.8 至 3 秒自然回稳，穗头由近到远轻轻颤动，一粒金谷落到地上，主角和小羊隔着稻穗相视而笑，束口保持紧实。御彩底色保留细纸纹，金箔由赭金、香槟金过渡到极细的象牙亮边。亮度随物件的弧面变化，不做整幅闪烁。全程锁定机位和原画幅，不推拉、不摇移、不切镜。保持原画风、主角与小羊的脸型、比例、画面位置和遮挡关系，上方留白保持干净。手脚与羊蹄连接自然，遮挡处不补画，不增加肢体或复制道具。不添加金色圆钮、“开”字、头像、文字、挂件、水印或微信界面。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。"},"P06":{"name":"锦上生辉","level":"大动态","action":"轻触金凤的喙，羽尖拂过指尖","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留宝蓝漆地、金凤羽翼上的洒金纹和细密刻线，留出上半幅中央深蓝色天空。\n\n0 至 1.8 秒，金凤俯身轻触主角的指尖，主角眨眼看它稍稍抬头，凤冠沿右侧微扬，小羊在一旁仰头轻轻转耳。1.8 至 3 秒，金凤含蓄点头回到指尖，尾羽掠过一层金光，主角和小羊安静注视，凤翼始终低于画面上方的深蓝留白。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留轻轻扑动的羽毛与风声，不加配乐、人声或节拍。"},"P07":{"name":"金桂留香","level":"大动态","action":"小羊牵低桂枝，抬盒接落花","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留沉红漆面、金桂叶片和红漆小盒的细腻亮泽，树冠留在右侧，上方中央留空。\n\n0 至 1.8 秒，小羊放开低垂的桂枝，枝梢轻轻回弹，主角一手稳托敞开的漆盒，一手向上接住沿短枝飘落的细小桂花。1.8 至 3 秒，主角把掌心的桂花轻放回漆盒，小羊再度探向枝端，金色花屑缓缓落定。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留细枝颤动与花瓣落在盒面的细响，不加配乐、人声或节拍。"},"P08":{"name":"螺钿献瑞","level":"大动态","action":"抬手引双鲤，小羊追看珠光","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留酒红漆屏、金线折扇纹与双鲤鳞片的螺钿珠光，双鲤活动在屏风上沿附近。\n\n0 至 1.8 秒，主角一手扶地，另一手指尖微抬，引两尾珠光锦鲤沿屏风游起，大鱼在右侧回转，小鱼在下方跟随，小羊抬头追看。1.8 至 3 秒，大鱼轻扇尾鳍靠近小鱼，主角收回手轻放膝头，小羊眨眼，屏风上方正中留下一片暗红漆面。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留轻柔水声和细微珠片摩擦声，不加配乐、人声或节拍。"},"Q01":{"name":"一钓就中","level":"大动态","action":"轻挑鱼竿，小羊伸网接水花","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。海湾夜钓的微缩玩偶场景，清蓝水面有细碎的青绿折光，湿木台和竹编网沿保留各自的纹理。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。开场让左侧主角双手稳住竿柄，手腕先压后提，弯竿的尖端慢半拍回弹。原有钓线始终连着那枚小钓环，环底掠过水面，带起一小串水珠。右侧小羊两只前蹄握稳网柄，把斜对水面的抄网往水珠下方迎出半个网口，耳尖随之扬起。抄网接到水珠后轻轻压低，竿梢回稳，环下两圈水纹向外散开。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n钓线只有一根，网口保持在两座木台之间，水里不冒出鱼或奖品。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"Q02":{"name":"一浇就开","level":"微动态","action":"水滴落到花瓣边缘，金色花心和外框静止。","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。阳光穿过树叶，薄荷绿水壶表面有柔和的搪瓷反光，草地与玩偶保持细腻的立体质感。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。左边主角一手提着壶柄，另一手托住壶底，腕部只压低一点点。顺着原有滴水轨迹，两滴相连的水珠先后脱离壶嘴，落到最上方的浅色花瓣边缘。右边小羊目光跟着水珠向下，双前蹄仍握着小铲子，脑袋轻轻偏向落点。最后一滴水在花瓣边缘闪一下，主角扶正水壶，小羊抬眼与主角对望。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。\n\n水滴保持断续，花瓣只承接反光，不改变底部花朵的轮廓、数量或颜色。底部半圆框和框内的金色葵心与细密花盘图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"Q03":{"name":"雪坡冲刺","level":"大动态","action":"双板压雪，小羊侧身甩出雪花","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留极光下雪坡的粉紫冷光、立体玩偶的柔亮表面和松软细雪的颗粒感。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。左侧主角双膝先屈再舒展，双臂顺着原姿势压低调整平衡。右侧小羊紧接着压低重心，把力量送到蓝色单板的外沿。两侧板尾各向画面外侧带起一扇碎雪，先近后远，雪粒掠过板面，留出中间的空隙。小羊抬头，主角侧脸回应，肩膀和重心随即回稳，飞雪沿原坡面落下。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n主角脚下始终两块红色雪板，小羊四蹄贴着同一块蓝色单板，板头不要交叉或滑进下方装饰。雪山、旗杆与地平线不平移。底部半圆框和框内的银蓝雪晶图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"Q04":{"name":"唱片开场","level":"大动态","action":"指尖放下唱臂，小羊轻轻摇摆","prompt":"以我上传的主画为首帧，生成 3 秒竖版视频，3:4 画幅，960×1280 像素，24 帧/秒。锁定机位与原构图，保留复古唱片店暖光和黑胶纹路，上方保留深酒红色天花板，侧边灯光柔和。\n\n0 至 1.8 秒，主角一手轻扶耳机，另一手稳稳放下唱臂，小羊抬起前蹄轻轻摇摆，唱盘外圈闪过一弧柔和的金红反光。1.8 至 3 秒，主角抬手回正，小羊四蹄重新站稳，唱片、唱臂和底边的圆形唱片纹保持对齐，光线平稳收住。\n\n保持主角与小羊的脸型、比例和遮挡关系，人物两手连接自然。小羊两只前蹄、两只后蹄，遮住的部位不补画。镜头不推拉，不切换，不增加肢体、角色、文字、金色圆钮、开字、头像、挂件、微信界面或水印。仅保留唱针入槽时极轻的机械声与低弱的黑胶底噪，不加配乐、人声或节拍。"},"Q08":{"name":"拨动秒针","level":"微动态","action":"钥匙轻拧，铜摆摆过一小弧","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。古董钟表工作间保持深红木纹、玻璃折射和黄铜细齿上的细亮边，人物与小羊保持精致玩偶质感。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。左边主角一手握着发条钥匙，另一手托着小齿轮。钥匙在指间轻拧一个小角度，齿轮留在原来的掌心。原有铜摆以顶端为轴荡向一侧再摆回。坐在右边的小羊先用眼睛追随摆锤，再把双前蹄捧着的另一枚齿轮稍稍举高，让暖光在齿边闪过。主角和小羊一起低头看向两枚齿轮，摆锤的弧度逐渐缩小。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n两枚手持齿轮各在原处，钥匙不隔空插进钟柜，桌面的零件与柜体不移动。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R01":{"name":"灯门初见","level":"大动态","action":"提灯迈一步，小羊跟着跳过来","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。维持元宵灯市的十六位像素画，轮廓用利落方格逐帧变化，橙黄灯火映在蓝紫石板上。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。左边主角把抬起的脚往前落一小步，手里的短杆顺势稍抬。杆下那盏小羊灯先向后摆，再从最低点荡到前方，灯穗跟着甩出短弧。右侧真小羊朝灯迈近半步，前蹄轻轻离地再落回石板，落地时耳朵弹一下。两者稳住脚步，灯穗慢半拍停下，脚边倒影沿石缝缩回。到第 2.4 秒完成主要动作并收住。余下时间只保留细小的像素明暗变化，逐渐回稳，不重放刚才的动作。结尾让运动自然收住，衔接首帧。\n\n分清纸灯与活泼的小羊，纸灯始终挂在短杆下，城门与街道透视固定。只用阶梯状像素变化，避免模糊拖影。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R02":{"name":"糖画小摊","level":"微动态","action":"转一转糖画，小羊凑近闻糖香","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。夜市糖画摊采用原图清晰的十六位像素笔触，糖色透亮，光点有方形边缘。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角一只手撑着柜台，另一手捏住原有竹签，轻转手腕，让羊形糖画朝小羊偏转一点。亮橙色高光沿糖画的弯角一格一格移向鼻尖。小羊两只前蹄留在柜台上，仰头凑近，鼻尖轻动一下，眼睛眨一次。主角把糖画转回正面，小羊略微缩回，铜锅里冒起的两个小糖泡先后消失。在第 2.4 秒前轻轻收势。余下时间只保留细小的像素明暗变化，逐渐回稳，不重放刚才的动作。结尾让运动自然收住，衔接首帧。\n\n糖画要薄而透，保持完整羊形轮廓，不长出实体四肢。铜勺、铜锅和台上的石板原地不动。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R04":{"name":"星河放灯","level":"微动态","action":"轻推莲灯，小羊点出一圈水纹","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留蓝紫像素河面、粉金莲灯和远桥灯影，用整齐的像素块表现水面反射。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角蹲在原有石阶上，用靠近花瓣的手指轻推莲灯底沿，另一只手顺势让开。小羊趴稳石阶，原本探向水面的那只前蹄轻点一下水，细小水纹刚好碰到莲灯。灯盏向右侧河心漂开不到半个花身，绕灯心微转一点。手指和小蹄收回岸边，灯轻晃一下就稳住，水面亮纹逐格向外消散。在第 2.4 秒前轻轻收势。余下时间只保留细小的像素明暗变化，逐渐回稳，不重放刚才的动作。结尾让运动自然收住，衔接首帧。\n\n只让近处这一盏莲灯漂动，火苗留在灯芯上，远处桥拱、长街和灯影位置保持原样。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R06":{"name":"满城花火","level":"大动态","action":"左右两朵烟花依次绽开，映亮相拥的两位。","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保持十六位像素夜景，焰火由金橙、粉紫小方块组成，远处楼灯稳定。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。左侧主角顺着现有抱姿把怀中小羊往上轻轻托一下，两者一起看向天空。左边原有烟花先亮出一圈细星，右边紧接着盛开，花芯向外迸出弧形火线。小羊开心地抬起下巴，两只前蹄在怀里一起轻弹，主角转眼看它。主角稳稳接住小羊的重量，右侧栏杆上的灯笼接到一阵短促的暖光，火星从外缘逐格落下。到第 2.4 秒完成主要动作并收住。余下时间只保留细小的像素明暗变化，逐渐回稳，不重放刚才的动作。\n\n小羊始终在主角臂弯里，两只后蹄垂在原位。烟花只在原有两侧绽放，避开头部和天空正中央。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R07":{"name":"追一盏星","level":"大动态","action":"一盏天灯，顺着晚风向右飞去","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留水乡灯会的十六位像素风，夜空沉静，纸灯透出橙粉暖色，河面反光由短小横向像素组成。\n\n前 0.4 秒，石阶上的主角仰头看向已经离手的孔明灯，双手顺势轻托，指尖只触到暖光。纸灯顺着右上方夜空飘远，起点在原图的位置，升高的同时逐渐缩小至首帧宽度的六成，灯心向右移动约十分之一画宽，最后停在右侧五分之一的夜空。纸灯左缘始终在画面右侧三分之一内，中央夜空从头到尾通透安静。小羊四蹄踏稳，眼睛追着灯，稍抬下巴，耳尖轻颤。约第 1.6 秒主角收回双手，最后半秒灯身安稳悬停，河面的像素灯影随小波纹安静下来。\n\n灯芯始终在纸灯下口，掌心只接到光，不生成火苗或第二盏灯，不让纸灯进入上方中央留白。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"R08":{"name":"夜市收摊","level":"微动态","action":"小羊尝糖，主角笑着收回竹签","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保持原图像素方块大小、红亮糖衣与河埠头的青紫夜色，远处一排灯笼的明暗只作轻微变化。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角蹲着，握糖葫芦的手停稳，另一手把原有纸卷靠在身侧。小羊闭眼轻轻含住嘴边原有的那颗红果，耳尖抖两下。竹签上始终另有三颗完整的红果。主角眼睛弯起，持签的手腕向自己这边收回一小格，糖衣上从下到上依次闪过几笔白亮像素。小羊抬头看向主角，竹签回到原先的角度，身后摊灯安静下来。在第 2.4 秒前轻轻收势。余下时间只保留细小的像素明暗变化，逐渐回稳，不重放刚才的动作。结尾让运动自然收住，衔接首帧。\n\n嘴边的红果随小羊一起动，避免竹签触到嘴或眼睛，糖果不脱落、不凭空消失。原图若有底部半圆装饰和中间图案，整段固定原样，不移动、不变形，原图没有就留空。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S01":{"name":"东方饭店","level":"微动态","action":"轻按铃铛，小羊凑近柜台","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。沿用装饰艺术风格的饭店礼宾台，深红丝绒、墨绿扇纹和黄铜边线有克制的反射，细节清楚。\n\n主角把靠近弧框的食指稍稍抬起，约第 1 秒轻点框沿上方的红漆台面，指腹下漾开一圈细小的金色反光。手腕自然带动完整的手掌和手指轻轻抬离，最后在台面靠左一点的位置放松落下。指尖与手掌始终相连，抬手时台面只留下渐淡的倒影，手指始终处于黄铜边沿上方。小羊的一只前蹄托着钥匙，钥匙沿原来的圆环轻摆，另一只前蹄稳稳搭着台面。主角和小羊对望微笑，最后半秒钥匙自然垂下，亮纹轻轻消散。\n\n柜台与弧框不变形，保留原有的一串钥匙，不增加实体铃或声音符号。底部半圆框和框内的黄铜礼宾铃图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S02":{"name":"春日专列","level":"大动态","action":"春风掠过车窗，小羊迎风探头","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。维持复古旅行海报的印刷颗粒、孔雀绿车顶、朱红烤漆车身与黄铜窗框的层层反光。\n\n车身上的反光一掠而过，主角双手扶稳左窗台，迎风探头，右窗里的小羊用两只前蹄搭稳窗沿，耳朵先往后伏再轻轻竖起。约第 1 秒，一片近景桃花瓣从右上角沿画面最右边四分之一的夜空飞下，越过车顶高度后才向左划弧，掠过车窗。其他零星花瓣随风由近及远，全部贴着两侧飞，车顶正上方中央三分之二始终是深色清静夜空。主角与小羊顺着花瓣转动眼睛，再相视一笑。第 2.4 秒前收势，最后只留贴着车身的零星微光。\n\n镜头与正面的车头相对固定，左右车窗、窗台与人物接触点不偏移，不画第二列车。底部半圆框和框内的同心玻璃纹车灯图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S03":{"name":"醒狮争彩","level":"大动态","action":"小狮头一低一抬，小羊跟着拜年","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留红金灯市里两顶醒狮帽的短绒质地、盘金刺绣、彩珠与灯笼的柔光。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。主角双手扶紧原来的红狮头两侧，肩膀带动狮头向下点一次，再轻快抬起。右侧小羊稍晚半拍，前蹄搭稳台沿，也跟着低头作揖，头顶白狮帽的短绒轻轻颤动。两顶狮头抬起时稍稍向彼此倾斜，主角和小羊相视一笑。两者站回原来的高度，两边灯笼的暖光顺着绒毛退去，狮头上的珠饰停稳。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n狮头随佩戴者一起动，不独立开口，不把狮帽变成动物。红台中央保持干净，不在台面另加实体绣球或第三顶狮头。底部半圆框和框内的红金绣球图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S04":{"name":"扬帆掌舵","level":"大动态","action":"浪花拍来，一同扶稳船舷","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。沿用高饱和航海海报画法，海蓝夜色里有金橙航迹，海浪以利落的蓝绿大色块与白色浪尖表现。\n\n主角双手握紧船舷，身体稍微前倾。小羊两只前蹄搭在右侧栏杆上，迎浪时和主角一起低下头。约第 1 秒，两股浪尖从船身左右弹起，水珠越过船舷后分流，沿两侧回落，中央圆形罗盘和外圈始终紧贴船身下沿，牢固地停在首帧位置。船舷只轻微侧倾，浪的起伏由飞溅的水花和两者重心的升降表现。约第 1.6 秒两者抬起头看向前方，远处帆影闪过一点星光，水珠逐滴落回海面。第 2.5 秒后只剩海浪轻摆和星光细微的反射。\n\n船首与船舷位置锁定，起伏靠人物重心和水面变化表现。远帆只在右侧，浪花不越过脸，不增加新舵轮。底部半圆框和框内的航海罗盘图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S05":{"name":"扭出福气","level":"微动态","action":"掌心轻拍玻璃，小羊拨动彩蛋","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保持朱红烤漆扭蛋机与透明球罩的弧面折射，胶壳表面带细窄的糖果色高光。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角把已经张开的那只手往罩内稍稍收回，再以掌心轻贴原处。小羊在同一只玻璃罩里低头，把靠近青蓝扭蛋的一只前蹄压低一点，轻推蛋壳。那颗青蓝扭蛋只在相邻彩蛋之间转动一小段，壳上的合缝和高光一起转。小羊抬头，主角手掌放松，彩蛋靠着邻近的蛋壳轻轻回稳。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n手和蹄都留在罩内，玻璃不凹陷，别让彩蛋穿过彼此或滚出机器，滑槽保持原样。底部半圆框和框内的扭蛋机旋柄图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"S06":{"name":"新年合照","level":"微动态","action":"靠近镜头，一起定格新年合照","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留复古照相馆的深绿背景、红棕皮革、黄铜闪光碗和细腻立体玩偶的暖色反光。\n\n主角保持原有的两指手势，和右侧的小羊轻轻侧过头，脸颊靠在一起，小羊两只前蹄仍放在相机顶沿。两者笑着闭眼，约第 1.5 秒，原图右下方的黄铜闪光碗里亮起一小点暖光，微光只落在小羊耳边和相机的铜边上。让顶端至画面高度 45% 的整片深绿色背景始终保持与首帧完全相同的暗色和亮度。主角和小羊睁开眼睛，望向彼此，再把视线转回镜头。最后半秒保留细小眨眼和局部的黄铜余光。\n\n手指数与原手势始终不变，保留下方相机原有轮廓和胶卷齿孔。闪光只映在局部，不整屏泛白，不再生成一部相机。底部半圆框和框内的相机光圈与镜片图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T01":{"name":"彩蛋滑道","level":"大动态","action":"星星彩蛋过弯，小羊探头看落点","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留酒红机械玩具台、透明胶壳和亮金轨道的微缩质感。球内金星与球壳有前后层次，接触阴影贴着滑道。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。只让小羊前方那一颗装着金星的红色彩蛋顺坡向左滚动，贴近金属内沿拐过第一道弯，再进入朝右的下一段滑道。高处小羊前蹄搭住轨沿，顺着滚动方向探头转眼。左侧主角摊开的双手随落点下移，掌心对准下方出口准备接住。彩蛋转过下方弧段，在出口前减速停住，金星在壳内再轻晃一下，主角和小羊的目光停在它身上。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n只移动这一颗，其他球留在透明管内和右侧地面。彩蛋不越轨、不悬空，不从高处直接跳进手里。底部半圆框和框内的透明红壳星星扭蛋图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T02":{"name":"云上试飞","level":"大动态","action":"螺旋桨加速，主角挥手迎向云海","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留搪胶飞行玩具与复古红色双翼机的烤漆光泽，云层柔软有厚度，金色轴心清楚。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。左下机鼻的螺旋桨先慢后快，只绕原轴转动。主角高举的手掌向左右招呼一次，另一手始终扶着前排座舱。小羊从后座向前探头，眼睛望向主角，耳尖被气流带得向后轻颤。近处云边从翼下向右后方擦过，留出机身轮廓。主角把手停在原来的招手姿势，小羊在后座坐稳，螺旋桨降回平稳的转速。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n轴心与叶片组成同一个零件，翼架、轮子、机舱和地平线均不跟着转动，避免整架飞机在画面里滑移。底部半圆框和框内的带双翼的螺旋桨与云朵图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T03":{"name":"海底来客","level":"微动态","action":"掌心贴近舷窗，小羊抬眼看气泡","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。沿用深海蓝绿柔光、厚玻璃的弧形折射和有细小磨痕的黄铜舷窗，搪胶玩偶清晰立体。\n\n前 1.6 秒，左侧气泡贴着画面左边缘连成一串升起，气泡最右端始终停在左侧四分之一内。主角轻轻抬掌隔窗跟着泡泡移动。小羊踮起身，把两只前蹄举到舷窗边，抬头追着看。1.6 至 3 秒，主角和小羊放下手和蹄，转头相视，最大的一颗气泡从左侧上方漂远。舷窗、铜管和底部徽记固定。\n\n底部半圆框和框内的水波、金边贝壳与珍珠图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角的手脚和小羊的前后蹄与原有动作自然衔接，各自只有四肢，遵循原有遮挡关系。角色、道具的数量保持不变。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T04":{"name":"糖云转转","level":"微动态","action":"糖丝牵到鼻尖，小羊轻轻一吸","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保持微缩糖果摊的搪胶材质，粉色棉花糖有蓬松半透明的细丝，铜锅边缘接住棚灯暖光。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角双手握着同一根细棒，指腹带动棒身转过一小角度。锅口已有的粉色糖丝慢慢绕上心形糖云，向右牵住小羊鼻尖的细丝轻轻绷直。小羊双前蹄扶着锅沿，鼻尖动一下，再略微抬头，带得心形右缘蓬松地弹回。主角停住手腕，保持开场的笑容，松下来的糖丝自然垂出一条小弧。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n心形糖云不整体旋转，不分裂成第二团糖，糖丝始终细软，不穿过眼睛，锅体不偏移。底部半圆框和框内的心形旋糖与细金丝图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T05":{"name":"星星弹珠","level":"大动态","action":"弹簧回弹，星星弹珠滚向弯道","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。维持游乐场微缩弹珠机的搪胶质感，琥珀金跑道反射球壳与灯带，透明弹珠里的黄星始终清晰。\n\n前 1.6 秒，主角握住红色发射柄，沿原来的弹簧轴线短短压下一次，星星弹珠沿着左边金色轨道滚到弯口，小羊跟着弹珠从趴伏起身。1.6 至 3 秒，主角松开一只手，另一只手仍扶住原柄，小羊在轨道上站稳并抬头。右侧的蓝色弧形竖轨、黄铜接头和弹簧底座牢牢固定，发射柄只做小幅伸缩。\n\n底部半圆框和框内的玻璃星球与斜向星轨图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角的手脚和小羊的前后蹄与原有动作自然衔接，各自只有四肢，遵循原有遮挡关系。角色、道具的数量保持不变。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T06":{"name":"星光放映","level":"大动态","action":"手摇放映机，鼻尖小星跟着亮","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。维持微缩电影院的深紫幕布、暖色尘光和金属卷盘，搪胶玩偶的轮廓亮边细而柔。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。主角一手稳稳扶住放映机顶盖，另一手握住侧面摇柄，以摇柄轴为中心顺畅摇一圈。两只胶片盘随之绕各自轴心转动，透过原有光束的尘粒在小羊鼻尖前聚亮。小羊抬起鼻子，两只前蹄往上迎一点，鼻尖那颗小星明亮一瞬。手柄转回起点，卷盘减速，小羊眨眼，星光慢慢减弱，光束仍留在原来的方向。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n机壳、放映口和底部胶片条固定，光束从机身射向右边，不盖住人物和小羊的眼睛，不增加银幕或第二颗星。底部半圆框和框内的胶片盘与弯曲片带图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T07":{"name":"拔个头彩","level":"大动态","action":"两边一齐使劲，萝卜破土一寸","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。沿用微缩菜地里的暖色斜光、红萝卜表皮和带露水的叶脉，搪胶玩偶有明确的落脚阴影。\n\n前 1.5 秒，主角抓住左侧叶柄向后发力，小羊咬住右侧叶尖，四蹄稳稳蹬地，合力把红萝卜拔出浅浅一截。叶片顺着两边弯曲，最高的叶尖始终低于画面高度的四成，右边缘的小藤固定。1.5 至 3 秒，萝卜带着少量泥屑落在原处，主角站稳，小羊松口抬头相视，叶片向左右轻轻回弹。\n\n底部半圆框和框内的带绿叶的珐琅圆萝卜图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角的手脚和小羊的前后蹄与原有动作自然衔接，各自只有四肢，遵循原有遮挡关系。角色、道具的数量保持不变。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T08":{"name":"小龙巡游","level":"微动态","action":"掌心的小灯照亮手里的纸龙","prompt":"以我上传的无字主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定镜头拍摄一件搪胶玩具的近乎静止的微缩摄影，保留原画构图、暖色灯笼、玩偶的表情和光泽。人物双手持着一件手掌大小的纸质手偶。它是坚硬的玩具，保持和首帧完全相同的外形、尺寸、位置与折纸尾巴，全程由一根小金杆托住，不能变成活物。\n\n前 1.6 秒，人物的两只手各自在原来位置稳握同一根金杆，人物眨一次眼。小羊后蹄着地不动，两只前蹄依旧合拢捧着手中的小灯，小灯的暖光渐亮。手偶的眼睛和金杆同时映出一小粒暖色高光。整件玩具固定不动。\n1.6 至 3 秒，人物的目光移向小羊，小羊仰脸弯眼笑，灯光轻轻收回，映在两张脸上的亮度同步恢复到首帧。远处灯笼只有极轻的亮度变化。\n\n画幅上部三分之一保持干净深紫色，只有两角的原有布景。底沿弧线、两根金色卷线和下方中央金红饰框逐像素保持原位。仅一位主角、一只羊和一件手偶，主角双手双脚、小羊两只前蹄两只后蹄，遮住的部位保持遮挡。没有推拉、移镜、变形、特效、新道具或新角色。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留极轻的纸张沙沙声，不加配乐、人声或节拍。"},"T09":{"name":"一抓就中","level":"大动态","action":"轻拨摇杆，小羊把金星推近一点","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。原有游乐机的薄荷色漆面、柔亮搪胶与毛绒玩具保持不同质感，金色软星边缘留出细密缝线。把主要动作放在原有的角色和道具上，控制头部高度，不越过首帧上方留白的下沿。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。主角一手握着右侧红色摇杆往左轻拨一下，另一手保持张开朝金星迎过去。小羊在左侧原有的金色绒星后探身，两只前蹄压住星星上缘，朝伸来的掌心推近一小段。软星挤到粉色绒球，星角微微凹下再弹起，主角的目光跟着它落下。摇杆归中，主角伸出的手停在星角前，小羊抬头，绒球回弹后慢慢静止。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n手和金星之间始终留一点距离，摇杆底座固定。保留原有绒星与绒球数量，不从上方伸入新的机械抓爪。底部半圆框和框内的机械夹爪与金星图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T10":{"name":"瑞雪列车","level":"大动态","action":"小旗挥过车窗，车头吐出白汽","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留雪夜微缩蒸汽列车的烤漆、铜管与松软积雪，人物和小羊保持搪胶玩偶的柔亮边缘。\n\n前 1.5 秒，主角一手扶车窗，一手挥动小红旗，小羊前蹄搭着旁边的窗沿，伸头望向前方。小股蒸汽从烟囱口斜向右上飘出，贴着右侧边缘散开，中央夜空保持深蓝。1.5 至 3 秒，红旗缓缓收低，主角转头微笑，小羊轻点头，最后一缕薄汽从右侧消散。雪夜列车、车窗和下方装饰保持首帧位置。\n\n底部半圆框和框内的雪晶与红金轴心图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角的手脚和小羊的前后蹄与原有动作自然衔接，各自只有四肢，遵循原有遮挡关系。角色、道具的数量保持不变。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T11":{"name":"咔嚓一下","level":"微动态","action":"挨近拍张照，小羊眨眼抢镜","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留拍立得照片般的近景构图、温润搪胶光泽和红色摄影棚柔光，照片纸边与小色块清楚。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。左侧主角保持原有两指手势，另一只手轻轻搂稳小羊。先让主角眨着的那只眼睁开一点，再让小羊把脸往主角脸颊贴近，俏皮地单眨一下眼。两者脸颊刚贴紧时，上方柔光在两双眼里留下同一小点高光。小羊重新睁眼，主角恢复开场的俏皮表情，上方两角原有彩带的末端轻摆后停下。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n小羊的两只前蹄一直搭在照片下沿，人物手势不增加手指。照片边框和色条固定，不出现另一张照片或相机。底部半圆框和框内的彩色条纹与相机光圈图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T12":{"name":"拆份惊喜","level":"大动态","action":"掌心托起星星，礼盒里飞出彩纸","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留深绛红绒面礼盒、亮金折纸和搪胶玩偶的表面质感，暖光沿折痕移动。\n\n前 0.4 秒就起势，约第 1.6 秒让动作最清楚，力度有轻重。右边主角扶着盒沿的手不动，抬起的另一只手轻轻向上托一次。掌心上方已有的金星沿画面最右侧升起，划过顶部一道轻巧的弧，顺着右侧飞回，保持正中央的绛红留白。小羊从左边盒内抬起头，双前蹄仍搭在盒沿，目光追着星星。盒内几片折纸松开，沿两边飘起。星星慢慢落回掌心上方，主角和小羊相视一笑，小纸片贴着两侧盒壁落回去。到第 2.4 秒完成主要动作并收住。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。\n\n只动原有金星和少量轻薄纸片，礼盒的硬边和中央缎带不掀开，不增加礼物、星星或盒盖。底部半圆框和框内的系着金色缎带的礼盒图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T13":{"name":"醒狮擂鼓","level":"大动态","action":"鼓槌带起一片灯火","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n金红灯市里的搪胶小舞台，人物始终只有两只手，每只手只握原来的一根鼓槌，握姿稳定。近处鼓槌轻点一下，抬着的那根随后有分量地落下，鼓槌触鼓面时再短促回弹，力度先轻后重。咚的一下，小羊前蹄贴着鼓边，羊耳跟着轻弹，原画边缘金箔碎片在鼓沿两侧同时腾起一次，暖灯亮一拍再恢复。要清晰的触点和有弹性的停顿。只有这一面大鼓，鼓身、真实的金属铆钉和下沿的红金弧框固定。最后回到开始的姿势。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。底部半圆框和框内的金钉红鼓图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。固定四边和顶部留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。只在槌头触及鼓面时发出一轻一重的两声鼓响，鼓皮余振短而暖，收槌后不再敲击。不加配乐、人声或持续节拍。"},"T14":{"name":"大橘汽水","level":"大动态","action":"橘子船划开气泡浪","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n原图中人物双手始终握紧同一把薄荷色船桨，沿原有倾角向前轻划一次，桨端划过橘瓣前的汽水，巨大的橙瓣小船随浮力先下沉一小点再回弹。琥珀色汽水由桨端激起一道小浪花，向左右外侧扬起，几颗晶莹大气泡在靠近画面左右边缘的前景内破开，橙黄色光斑短暂闪亮，随后水珠落回。橙子、冰块与两位角色同向轻晃，小羊趴稳船缘露出原来两只前蹄。所有动作在中下部完成，切忌遮脸，保留下缘原有的橘瓣和金色弧框，汽水慢慢平静。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。底部半圆框和框内的鲜橘切片图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。固定四边和顶部留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。只听见桨尖划水、汽水气泡破裂和细小水花落回的声音，近处清脆，随后渐轻。不加配乐、人声或持续节拍。"},"T15":{"name":"星云发射","level":"大动态","action":"操纵杆轻推，小羊在星光里浮起","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留深蓝星云、银色驾驶舱与微缩搪胶玩偶，透明头盔有清楚的弧形边缘和细窄反光。\n\n前 1.5 秒，主角向前轻推红色操纵杆，视线转向右侧。小羊连同头盔缓缓浮起一个蹄子的高度，四蹄轻摆，从侧身转向主角。头盔最上沿始终低于画面高度的四成，身形与右舷留有一小段距离。1.5 至 3 秒，主角松开一只手望向小羊，小羊舒展双蹄，在同一小片星空中轻轻落回原位。舷窗、仪表台和底部火箭纹固定。\n\n底部半圆框和框内的火箭与星球轨道图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角的手脚和小羊的前后蹄与原有动作自然衔接，各自只有四肢，遵循原有遮挡关系。角色、道具的数量保持不变。不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T16":{"name":"锦鲤跃门","level":"微动态","action":"指尖点过池水，小羊低头追涟漪","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。维持夏夜荷塘的青绿水光、真实荷叶细脉和搪胶玩偶的细腻反射，水珠边缘留一线金色。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。主角撑在荷叶上的手保持稳定，伸到水边的食指向下轻点一次。指尖接触原来的水面，一圈浅金波纹向左铺开，几颗小水珠弹起又落回。趴在左边的小羊低头追着涟漪，靠近水面的一只耳朵轻轻颤一下，两只前蹄仍压着叶缘。主角轻抬食指，最后一滴水从指尖落下，小羊抬眼看向主角，池面逐渐安静。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n动作集中在原来的水花位置，不让手指穿入框边。水里只出现涟漪和水珠，不另加游鱼、莲花或新荷叶。底部半圆框和框内的锦鲤与水波图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T17":{"name":"面包蹦蹦","level":"微动态","action":"抹开一小块黄油，小羊轻嗅草莓","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保留烘焙玩具场景的微距质感，面包有细小气孔，草莓籽与软化的黄油接住偏暖的侧光。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。右边主角一只手稳住吐司侧缘，另一手握住抹刀，沿现有浅色抹痕缓缓划过一小段。刀面始终贴着面包，黄油底边受压变软，留下细薄亮痕。左侧小羊双前蹄捧好原来那颗草莓，凑近轻嗅一下，再抬眼看向黄油。刀尖微抬后停稳，黄油亮痕边缘柔和下来，小羊把草莓放回原来捧着的高度。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n只用同一把抹刀、同一小块黄油和同一片吐司，面包留在原来的托盘上。烤箱面板与温度表固定，草莓不分裂。底部半圆框和框内的黄油吐司图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"},"T18":{"name":"蝶入花房","level":"微动态","action":"花瓣靠近小羊的鼻尖","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n温室里，原画人物保持原有手势，将手中的这朵粉色山茶花轻轻往前递一小段。小羊向花心靠近一点点，软鼻尖轻轻碰一片花瓣，耳朵放松，双眼安静闭着。那片花瓣柔软地向内压一下，再自然回弹。一颗露珠沿叶缘滑一小段，右后方光点被叶子轻轻打碎。人物浅笑并眨眼一次，花和两人平缓回到原位。动作小而看得清，保持微缩搪胶玩偶温润的光泽，固定住下沿花丛和上方留白。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。底部半圆框和框内的粉金蝴蝶图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。固定四边和顶部留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。只留花瓣轻擦、叶片窸窣和极轻的远处振翅声，画面不添飞虫。不加配乐、人声或持续节拍。"},"T19":{"name":"翻开童话","level":"大动态","action":"书页翻开，纸鸟振翅","prompt":"以我上传的这张无字竖版静态原画为首帧和唯一角色、场景参考，生成一段镜头完全固定的 3 秒动画（3:4 竖版，960×1280 像素，24 帧/秒）。保持原图比例、构图、景别、笔触、材质、人物辨识度与光源方向。\n\n以翻开的书为唯一发光起点。一只手从书底稳稳托着书，另一只手只是轻抬已捏住的那页纸，纸页弯曲，书页中缝的暖金光沿纸纤维向上漫开，原本悬着的折纸鸟扇动两次折翼，在两位角色脸颊之间画一个很小的弧，滑回书页上方。纸鸟下方原有的金星缓缓闪亮，暖光映入两对瞳孔，小羊的视线温柔跟随，发光和纸页一起安静复位。两位角色不离开原位。场景中只保留这一本实体书，折纸鸟只有原来那只。保持边沿与地毯的结构完全静止。\n\n动作节奏从安静起势，到中段出现唯一明确的动作高潮，再平滑回到第一帧，前后自然接成循环。底部半圆框和框内的翻开的书与金星图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。固定四边和顶部留白，全程无运镜、无拉近、无切镜、无整体图层平移。始终只保留原图角色，人体一双手一双脚，小羊只有两条前腿两条后腿，被遮住的部分继续遮住。禁止增肢、换脸、变形、复制物件、口型说话、添加文案、字幕、水印、头像或界面。不添加金色圆钮、「开」字或额外挂件。只留书页抬起、弯折和贴回书面时由轻到重再渐弱的纸张摩擦声。不加配乐、人声或持续节拍。"},"T20":{"name":"金库开门","level":"微动态","action":"元宝轻倾，金光映到小羊眼里","prompt":"以我上传的无字竖版主封面为首帧和唯一画面参考，生成 3 秒视频（3:4 竖版，960×1280 像素，24 帧/秒）。机位锁定，不推拉、摇移、变焦或切镜。保持原画风、画幅、景别、光源方向和顶部留白，主角与小羊的脸、比例、相对位置和前后关系与首帧一致。保持酒红金库与微缩玩偶的柔和光比，黄铜、金币和元宝各有不同宽度的高光，暗部保留暖红层次。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n从第一拍就能看见细小动作，约第 1.5 秒出现最清楚的变化，幅度轻而可辨。左侧主角用原来的双手托着一枚元宝，手腕缓慢向小羊倾斜一点，让元宝内侧的一道弧形反光滑到右侧。小羊两只前蹄稳稳搭在叠好的金币上，仰头向前凑近一点，金色亮点从鼻尖映到眼睛里，轻眨一次。主角将元宝托平，轻轻点头，小羊收回脑袋，金币侧面的亮边一层层柔和下来。在第 2.4 秒前轻轻收势。余下时间顺着动作惯性渐渐回稳，保留轻微呼吸和自然的光影变化，不再重复一轮。结尾让运动自然收住，衔接首帧。\n\n元宝不脱手，金币不散落。背景柜门、金条与下方机械齿轮保持原位，不另画金库大门或钥匙。底部半圆框和框内的黄铜锁孔图案按首帧固定，主体动作不牵动图案，不把纹样变成实体。主角只有两只手、两只脚，小羊只有两只前蹄、两只后蹄，原本藏住的部分继续遮挡。禁止增肢、换脸、复制角色或道具，不加金色圆钮、“开”字、头像、文字、挂件、微信界面及水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。"}};
 (()=>{
  const panel=$('ipStudy'),preview=$('ipPreview'),plain=preview.src,txt=$('ipPromptText'),copy=$('ipCopyBtn'),notice=$('ipNotice'),save=$('ipSave');
- const normal="请把我上传的一张清晰照片或角色参考图，画成一张可反复用于插画创作的个人卡通 IP 三视图。用温暖细腻的手绘绘本风，约三头身，轮廓圆润，神态自然亲切，眼睛有细小的柔光。以纤细的彩色线稿勾勒，用透明水彩叠色和轻柔的彩铅笔触表现体积与材质，保留一点纸张颗粒。提炼参考图中最容易认出本人的五官、发型、穿着和配色，看不到的部分用简洁且前后一致的方式补全。\n\n16:9 横幅，干净的暖白纸面。从左到右画同一个人的正面、严格朝左的 90° 侧面、正背面。三幅都是全身自然站姿，双臂放松，双脚落地，头顶与脚底对齐，视角平视，无透视夸张。转身时保持头身比例、衣物结构、五官位置与所有细节一致，头发和衣物互不穿插，手脚数量正确，轮廓完整，三个人像之间留出均匀的空白。\n\n只在各自脚下居中排一行小字，依次写「正面」「侧面」「背面」，字体和字号一致。画面只保留这三个视角，不添加场景、生肖动物、手持道具、边框、标志或水印。";
- const hint='请把指令和参考图发给能生成图片的 Agent，确认三视图后再选款。';
+ const normal="请把我上传的一张清晰照片或角色参考图，画成一张可反复用于插画创作的个人卡通 IP 三视图。用温暖细腻的手绘绘本风，约三头身，轮廓圆润，神态自然亲切，眼睛有细小的柔光。以纤细的彩色线稿勾勒，用透明水彩叠色和轻柔的彩铅笔触表现体积与材质，保留一点纸张颗粒。提炼照片中最容易认出本人的脸型、五官、发型、穿着和配色，看不到的部分用简洁且前后一致的方式补全。\n\n16:9 横幅，干净的暖白纸面。从左到右画同一个人的正面、严格朝左的 90° 侧面、正背面。三幅都是全身自然站姿，双臂放松，双脚落地，头顶与脚底对齐，视角平视，无透视夸张。转身时保持头身比例、衣物结构、五官位置与所有细节一致，头发和衣物互不穿插，手脚数量正确，轮廓完整，三个人像之间留出均匀的空白。\n\n只在各自脚下居中排一行小字，依次写「正面」「侧面」「背面」，字体和字号一致。画面只保留这三个视角，不添加场景、生肖动物、手持道具、边框、标志或水印。";
+ const hint='请把指令和照片发给能生成图片的 Agent，确认三视图后再选款。';
  function view(key){
   const toy=key==='toy';
   for(const e of panel.querySelectorAll('[data-style-key]'))e.setAttribute('aria-pressed',String(e.dataset.styleKey===key));
   preview.src=toy?$('toyFull').src:plain;
   txt.textContent='$wechat-red-packet 请使用「红包小帮手」生成三视图，完成后等我确认，再使用红包模板。\n\n'+(toy?$('toyP').textContent:normal);
-  $('ipHeadline').textContent=toy?'用参考图生成搪胶三视图':'用照片生成手绘三视图';
-  $('ipGuide').textContent=toy?'把照片或 IP 参考图和以下指令发给能生成图片的 Agent。':'把清晰照片和以下指令一起发给能生成图片的 Agent。';
+  $('ipHeadline').textContent=toy?'用照片生成搪胶三视图':'用照片生成手绘三视图';
+  $('ipGuide').textContent=toy?'把一张清晰的本人照片和以下指令发给能生成图片的 Agent。已有卡通形象也可直接使用。':'把清晰照片和以下指令一起发给能生成图片的 Agent。';
   panel.querySelector('.ipBadge').textContent='角色设定　/　0'+(toy?2:1);
   panel.querySelector('.ipLegend').hidden=!toy;save.href=preview.src;save.download=toy?'搪胶玩偶三视图.png':'默认手绘三视图.png';
   notice.textContent=hint;copy.textContent='复制三视图指令';
@@ -20620,7 +20762,7 @@ function syncGroup(){
 }
 async function chooseGroup(mode){
  if(packing)return;if(mode==='PICK'&&!edChosen.size)mode=lastGroup;
- groupMode=mode;if(mode!=='PICK')lastGroup=mode;syncGroup();await paintEdition(edMode)
+ const priorY=scrollY;groupMode=mode;if(mode!=='PICK')lastGroup=mode;syncGroup();await paintEdition(edMode,priorY)
 }
 function updateSelect(){
  const n=edChosen.size,total=visibleStyles().length;
@@ -20668,13 +20810,35 @@ async function exportPicked(items,el){
   if(!$('edZoom').open)toast('已导出 '+items.length+' 款 · '+files.length+' 张图')
  }catch(e){alertError(e)}finally{packing=false;el.textContent=t;updateSelect()}
 }
+function croppedPieces(src,out,key){
+ const w=src.width,h=src.height;
+ let boxes=pieceCache.get(key);
+ if(!boxes){
+ const small=cv(210,464),g=ctx(small);g.drawImage(src,0,0,210,464);
+ const rgba=g.getImageData(0,0,210,464).data;
+ let breaks=[],start=-1;for(let y=0;y<351;y++){let count=0;for(let x=0;x<210;x++)if(rgba[(y*210+x)*4+3]>62)count++;if(count<2){if(start<0)start=y}else{if(start>6&&y-start>32&&y<340)breaks.push([start,y]);start=-1}}const cut=breaks.sort((a,b)=>b[1]-b[0]-(a[1]-a[0]))[0];let mid=cut?Math.round((cut[0]+cut[1])/2):0;boxes=(mid?[[0,mid],[mid,351],[352,464]]:[[0,351],[352,464]]).map(([a,b])=>{
+ let x1=210,x2=0,y1=b,y2=0;
+ for(let y=a;y<b;y++)for(let x=0;x<210;x++)if(rgba[(y*210+x)*4+3]>25){x1=Math.min(x,x1);x2=Math.max(x,x2);y1=Math.min(y,y1);y2=Math.max(y,y2)}
+ if(x1>x2)return null;
+ let l=Math.max(0,x1-10),t=Math.max(a,y1-9);
+ return [l/210,t/464,(Math.min(210,x2+11)-l)/210,(Math.min(b,y2+10)-t)/464]
+ });pieceCache.set(key,boxes)
+ }
+ const g=ctx(out);g.clearRect(0,0,out.width,out.height);
+ boxes=boxes.filter(Boolean);let total=boxes.length;
+ boxes.forEach((box,i)=>{if(!box)return;
+ const [x,y,a,b]=box;let cols=total===3&&i>0;let cx=cols?(i===1?.25:.75):.5,cy=total===1?.5:i===0?.27:.76;const scale=Math.min(out.width*(cols?.49:.96)/(a*w),out.height*(total===1?.96:i===0?.52:.45)/(b*h)),dw=w*a*scale,dh=h*b*scale;
+ g.drawImage(src,w*x,h*y,w*a,h*b,out.width*cx-dw/2,out.height*cy-dh/2,dw,dh)})
+ return out
+}
+const pieceCache=new Map();
 function editionView(images,it,mode,high=false){
  let chat=mode==='bubble',detail=mode==='details',pieces=mode==='pieces',h=chat?550:detail?1989:2320;
  let s=high?1:(visibleStyles().length>30?.49:.69),c=cv(round(1053*s),round(h*s)),g=ctx(c);g.scale(s,s);
- if(detail){g.drawImage(detailCanvas(images,'小满',it.wish,true),0,0,1053,1989);return c}
- if(!chat){g.drawImage(pieces?images[3]:openCanvas(images,'小满',it.wish),0,0)}
+ if(detail){g.drawImage(detailCanvas(images,'阿真',it.wish,true),0,0,1053,1989);return c}
+ if(!chat){g.drawImage(pieces?images[3]:openCanvas(images,'阿真',it.wish),0,0)}
  let t=chat?0:1770;
- if(pieces){let q=images[2];g.drawImage(q,183,t,687.5,550)}
+ if(pieces){let q=images[2];g.drawImage(q,183,t,687.5,550);return croppedPieces(c,cv(c.width,round(c.width*1.12)),it.id)}
  else g.drawImage(bubbleCanvas(images,it.wish),0,t,1053,550);
  return c
 }
@@ -20682,7 +20846,7 @@ const demoControllers=new WeakMap();
 function demoBoard(canvas,item,images,mode,area,act,back,initial=null){
  let baseMode=mode==='both',kind=initial||({both:'open',details:'small',pieces:'pieces',bubble:'chat'})[mode];
  const smallSlot=baseMode?1746:1989,scale=canvas.width/1053,ratio=smallSlot/1746,dx=(1053-1053*ratio)/2;
- const c=ctx(canvas),who='小满',msg=item.wish,chat=bubbleCanvas(images,msg,true);c.resetTransform();
+ const c=ctx(canvas),who='阿真',msg=item.wish,chat=bubbleCanvas(images,msg,true);c.resetTransform();
  const header=$('edTitle');
  function paint(draw){
   c.save();c.scale(scale,scale);c.clearRect(0,0,1053,smallSlot);c.beginPath();c.rect(0,0,1053,smallSlot);c.clip();c.translate(dx,0);c.scale(ratio,ratio);
@@ -20694,11 +20858,11 @@ function demoBoard(canvas,item,images,mode,area,act,back,initial=null){
   if(baseMode){c.save();c.scale(scale,scale);c.drawImage(chat,0,1770,1053,550);c.restore()}
  }
  function sync(){
-  const label=({open:'点开红包',small:'展开详情',tall:'收起详情',chat:'打开红包',pieces:'查看效果'})[kind];
+  const label=({open:'点开红包',small:'展开详情',tall:'收起详情',chat:'点开红包',pieces:'查看效果'})[kind];
   act.textContent=label;
-  if(back){back.hidden=!(kind==='small'||kind==='tall');back.textContent=area===$('edBig')?'收回红包':'收回'}
+  if(back){back.hidden=!(kind==='small'||kind==='tall');back.textContent=area===$('edBig')?'收回':'收回'}
   area.dataset.state=kind;canvas.dataset.state=kind;
-  area.setAttribute('aria-label',item.name+' · '+(baseMode&&kind!=='open'?'收回红包':label));area.setAttribute('aria-expanded',String(kind==='tall'||kind==='small'));
+  area.setAttribute('aria-label',item.name+' · '+(baseMode&&kind!=='open'?'收回':label));area.setAttribute('aria-expanded',String(kind==='tall'||kind==='small'));
   if(kind==='small'||kind==='tall')act.setAttribute('aria-expanded',String(kind==='tall'));else act.removeAttribute('aria-expanded');
   if(area===$('edBig')){
     for(const bt of $('edScenes').children){let on=bt.dataset.scene===({open:'both',small:'details',tall:'details',chat:'bubble',pieces:'pieces'})[kind];bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',String(on))}
@@ -20740,14 +20904,14 @@ function demoBoard(canvas,item,images,mode,area,act,back,initial=null){
  redraw();sync()
 }
 async function edExpand(i,m='both',initial=null,rising=false){
- fullIndex=(i+BUNDLE.length)%BUNDLE.length;fullMode=m;let j=fullIndex,item=BUNDLE[j];
+ fullIndex=(i+BUNDLE.length)%BUNDLE.length;fullMode=m;window.syncPick?.();let j=fullIndex,item=BUNDLE[j];
  let src=await galleryOriginal(item);if(j!==fullIndex||m!==fullMode)return;
  let area=$('edBig');if(area.firstElementChild)stopMotion(area.firstElementChild);
  const canvas=editionView(src.images,item,m,true);
  area.replaceChildren(canvas);area.style.background=m==='pieces'?'#e6ddd2':'';
  demoBoard(canvas,item,src.images,m,area,$('edView'),$('edBack'),initial);WXGallery.register(canvas,item,m,area);
  
- if(!$('edZoom').open)$('edZoom').showModal();window.fitUX?.player();
+ if(!$('edZoom').open)$('edZoom').showModal();window.wxRoute40?.preview();window.fitUX?.player();
  if(rising&&!reduceMedia.matches)canvas.animate([{opacity:0},{opacity:1}],{duration:280,easing:'cubic-bezier(.18,.82,.26,1)'})
 }
 let activeRoll=null;
@@ -20768,7 +20932,7 @@ function wxLongList(items,m,ts){
    demoControllers.delete(host);
    let state=({both:'open',details:'small',bubble:'chat',pieces:'pieces'})[m];
    host.dataset.state=canvas.dataset.state=state;
-   const label=({both:'点开红包',details:'展开详情',bubble:'打开红包',pieces:'查看效果'})[m];
+   const label=({both:'点开红包',details:'展开详情',bubble:'点开红包',pieces:'查看效果'})[m];
    act.textContent=label;act.removeAttribute('aria-expanded');back.hidden=true;back.onclick=null;
    host.setAttribute('aria-expanded',String(m==='details'));host.setAttribute('aria-label',it.name+' · '+label);host.dataset.preparing='1';o.poster=m==='both'&&initialPaint27[it.id];canvas.style.background='';host.classList.toggle('quickArt27',!!o.poster);
    const waitForClick=trigger=>{if(!valid(o))return;o.near=true;o.after=trigger;o.act.textContent='正在打开…';pending.delete(o);pending=new Set([o,...pending]);pump()};
@@ -20796,7 +20960,7 @@ function wxLongList(items,m,ts){
      o.near=e.isIntersecting;
      if(o.near){
  if(o.poster&&!o.ready&&!o.after){
-  o.canvas.style.background="url("+o.poster+") center / 100% 100% no-repeat";
+  o.canvas.style.background="var(--nameplate) center/100% 100% no-repeat,url("+o.poster+") center / 100% 100% no-repeat";
   if(!o.checking){o.checking=true;readImage(o.poster).then(()=>{if(valid(o)&&!o.loading)delete o.host.dataset.preparing}).catch(()=>{o.poster='';o.host.classList.remove('quickArt27');if(valid(o)&&o.near&&!o.ready){pending.add(o);pump()}})}
  }else if(!o.ready&&!o.loading)pending.add(o)
 }
@@ -20806,7 +20970,7 @@ function wxLongList(items,m,ts){
  },{rootMargin:'320px 0px'});
  for(let it of items){
    const host=$('edpic'+it.id),row=host.closest('.edcard'),act=row.querySelector('.edAction'),back=row.querySelector('.edReturn');
-   let h=m==='bubble'?550:m==='details'?1989:2320;
+   let h=m==='bubble'?550:m==='details'?1989:m==='pieces'?1179:2320;
    const canvas=cv(round(1053*.49),round(h*.49));
    canvas.setAttribute('aria-label',it.name+'示意图');host.replaceChildren(canvas);
    const o={it,canvas,row,host,act,back,near:false,ready:false,loading:false,after:null};
@@ -20816,11 +20980,11 @@ function wxLongList(items,m,ts){
  return ()=>{alive=false;pending.clear();io.disconnect();for(const o of book){delete o.host.dataset.preparing;o.host.classList.remove('quickArt27');o.canvas.style.background='';o.after=null;}book.length=0}
 }
 
-async function paintEdition(m){
+async function paintEdition(m,priorY=scrollY){
  if(activeRoll){activeRoll();activeRoll=null}
  const ts=++edGen;document.documentElement.dataset.galleryReady='false';edMode=m;$('edgrid').dataset.mode=m;
  for(const el of $('edTabs').children){el.classList.toggle('on',el.dataset.k===m);el.setAttribute('aria-pressed',String(el.dataset.k===m))}
- WXGallery.update();const editionList=visibleStyles();window.fitUX?.page(editionList);if(editionList.length>5||m==='both'){activeRoll=wxLongList(editionList,m,ts)}else for(let [i,it] of editionList.entries()){
+ WXGallery.update();const editionList=visibleStyles();window.fitUX?.page(editionList);window.wxRoute40?.filter(priorY);if(editionList.length>5||m==='both'){activeRoll=wxLongList(editionList,m,ts)}else for(let [i,it] of editionList.entries()){
    const d=await galleryOriginal(it);if(ts!==edGen)return;if(!inGroup(it))continue;
    const pic=$('edpic'+it.id);delete pic.dataset.preparing;pic.replaceChildren(editionView(d.images,it,m));pic.firstChild.setAttribute('aria-label',it.name+'示意图');
    const shell=pic.closest('.edcard'),act=shell.querySelector('.edAction'),back=shell.querySelector('.edReturn');
@@ -20830,6 +20994,7 @@ async function paintEdition(m){
  document.documentElement.dataset.galleryReady='true';if(location.hash.toLowerCase()==='#t-new'&&groupMode==='T'&&!document.body.dataset.toyLanded){document.body.dataset.toyLanded=1;requestAnimationFrame(()=>$('toyTabs').scrollIntoView({block:'start'}))}
 }
 function toGallery(on){
+ window.wxRoute40?.navigate(on);
  if(!BUNDLE.length)return;
  if($('toast'))$('toast').hidden=true;document.body.classList.toggle('isEdition',on);$('edition').hidden=!on;
  if(!on){requestAnimationFrame(()=>{dimensions();drawBoard()})}requestAnimationFrame(()=>WXGallery.revisit());
@@ -20869,7 +21034,7 @@ function drawEdition(){
  for(let bt of $('edScenes').children)bt.onclick=()=>edExpand(fullIndex,bt.dataset.scene);
  $('edDirect').onclick=()=>exportPicked([BUNDLE[fullIndex]],$('edDirect'));
  $('edZoom').onkeydown=e=>{if(e.key==='ArrowLeft')$('edPrev').click();if(e.key==='ArrowRight')$('edNext').click()};
- preparePicks();syncGroup();toGallery(true);return paintEdition('both').then(async()=>{if(jumpItem){$('edpic'+jumpItem.id).closest('.edcard').scrollIntoView({block:'start'});await edExpand(BUNDLE.indexOf(jumpItem),'both')}})
+ preparePicks();syncGroup();toGallery(true);return paintEdition(edMode).then(async()=>{if(jumpItem){$('edpic'+jumpItem.id).closest('.edcard').scrollIntoView({block:'start'});await edExpand(BUNDLE.indexOf(jumpItem),'both')}})
 }
 
 
@@ -24025,7 +24190,7 @@ const hasPixel=c=>{if(!c)return false;let t=canvas(74,112),g=high(t);g.drawImage
 function generator(item,layers,params={}){
  const id=item.id,orig=layers[0],part=layers[3],mini=layers[2],fx=params.neutral?null:window.WXMoves[id],main=canvas(957,1278),m=canvas(1053,1746),b=canvas(720,264),sp=canvas(1053,2320);
  if(!orig||!imageSize(orig))throw Error('先放入一张静态主画。');
- const G=high(main),H=high(m),B=high(b),z=high(sp),clip=params.clip||cfg.cuts[id]||[0,550,957,350.9],useMark=part&&hasPixel(part),useChat=mini&&hasPixel(mini),user=params.nick||'小满',wish=params.wish||item.wish;
+ const G=high(main),H=high(m),B=high(b),z=high(sp),clip=params.clip||cfg.cuts[id]||[0,550,957,350.9],useMark=part&&hasPixel(part),useChat=mini&&hasPixel(mini),user=params.nick||'阿真',wish=params.wish||item.wish;
  let art=part;
  if(useMark&&params.toy&&!params.ownMark){art=canvas(1053,1746);high(art).drawImage(part,0,0);art.toy=params.toy}
  const src=[main,b,mini,m];
@@ -24528,7 +24693,7 @@ $('filmLength').onclick=()=>{playhead.clear();alternate.clear();stopped.clear();
   return r.mode==='both'?s==='open':r.mode==='pieces'?s==='pieces':r.mode==='bubble'?s==='chat':s==='tall'||s==='small'
  }
  function mount(r,p){
-   p.className='wx-loop';p.setAttribute('aria-hidden','true');r.el=p;
+   p.classList.add('wx-loop');p.setAttribute('aria-hidden','true');r.el=p;
    r.area.append(p);place(r);r.area.classList.add('wx-rolling')
  }
  async function live(r,v){
@@ -24540,9 +24705,9 @@ $('filmLength').onclick=()=>{playhead.clear();alternate.clear();stopped.clear();
     if(v!==r.ver||!allowed(r)){if(v===r.ver)stop(r);return}
     const step=Math.floor((now-clock)/1000*12)%24;
     if(step!==last){last=step;let src;
-     if(r.mode==='details')src=detailCanvas([fx.main(step/24)],'小满',r.it.wish,r.area.dataset.state==='tall');
+     if(r.mode==='details')src=detailCanvas([fx.main(step/24)],'阿真',r.it.wish,r.area.dataset.state==='tall');
      else src=fx.draw(step/24,r.mode);
-     g.clearRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height)}
+     if(r.mode==='pieces')croppedPieces(src,c,r.it.id);else{g.clearRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height)}}
     r.raf=requestAnimationFrame(loop)
    }
    loop(clock);mount(r,c)
@@ -24555,12 +24720,12 @@ $('filmLength').onclick=()=>{playhead.clear();alternate.clear();stopped.clear();
    if(W.local&&!r.missing&&(r.mode==='both'||r.mode==='bubble')){
     const im=new Image(),wrap=document.createElement('span');wrap.style.overflow='hidden';im.decoding='async';im.alt='';
     im.style.cssText='position:absolute;display:block;bottom:0;left:0;width:100%;height:'+(r.mode==='both'?100:100*2320/550)+'%;max-width:none;max-height:none;margin:0;object-fit:fill';
-    im.onload=()=>{if(r.ver!==v)return;r.busy=false;if(!allowed(r))return;wrap.append(im);mount(r,wrap);void 0};
+    im.onload=()=>{if(r.ver!==v)return;r.busy=false;if(!allowed(r))return;wrap.append(im);if(r.mode==="both")wrap.classList.add("nameplate");mount(r,wrap);void 0};
     im.onerror=()=>{if(r.ver!==v)return;r.missing=true;r.busy=false;live(r,v)};
     r.busy=true;im.src=hub.picUrl(r.it.id,'full')
    }else live(r,v)
  }
- const io=new IntersectionObserver(es=>{for(const e of es){let r=watch.get(e.target);if(r){r.live=e.isIntersecting&&e.intersectionRatio>0;refresh(r)}}},{rootMargin:'0px',threshold:0.001});
+ const io=new IntersectionObserver(es=>{for(const e of es){let r=watch.get(e.target);if(r){r.live=(r.area===hero&&Z.open)||(e.isIntersecting&&e.intersectionRatio>0);refresh(r)}}},{rootMargin:'0px',threshold:0.001});
  const ro=new ResizeObserver(es=>{for(const e of es){let r=watch.get(e.target);if(r)place(r)}});
  function tidy(){for(const [c,r] of watch)if(!c.isConnected){stop(r);io.unobserve(c);ro.unobserve(c);r.mo.disconnect();watch.delete(c)}}
  function revisit(){tidy();for(const r of watch.values())refresh(r)}
@@ -24678,6 +24843,54 @@ const wxTour=window.wxTour=(()=>{
    promptTimer=setTimeout(()=>b.textContent='复制提示词',1700)
  };
  for(const id of ['edPrev','edNext','edZoom'])$(id).addEventListener(id==='edZoom'?'close':'click',()=>{$('singlePrompt').textContent='复制提示词'});
+ (()=>{
+const dlg=document.createElement('dialog');
+dlg.id='choicePanel';dlg.setAttribute('aria-labelledby','choiceTitle');dlg.innerHTML='<div class="choiceHead"><h2 id="choiceTitle"></h2><button aria-label="关闭" type="button">×</button></div><div class="choiceBody"><div id="promptKinds"><button data-kind="still">静态图</button><button data-kind="gif">GIF 红包</button><button data-kind="video">视频红包</button></div><p id="promptNote" role="status"></p><pre id="oneText" tabindex="0"></pre><div class="choiceActions"><button id="copyOne">复制提示词</button><button id="saveOne">下载提示词</button></div><div class="choiceActions"><button id="moreOne">继续选款</button><button id="groupOne"></button></div></div>';
+document.body.append(dlg);
+let chosen,kind,origin;
+const fillOne=()=>{
+ $('oneText').textContent=full([chosen],[kind],false);$('oneText').scrollTop=0;
+ $('promptNote').textContent='发给 Agent 时，请附上已确认的三视图。';
+ $('copyOne').textContent='复制提示词';
+ for(const b of $('promptKinds').children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind))
+};
+function reveal(id,anchor){
+ chosen=id;origin=anchor;kind=wxMedia==='all'?'video':wxMedia;
+ $('choiceTitle').textContent=topic(id)+' · 提示词';
+ $('groupOne').textContent='使用所选（'+edChosen.size+' 款）';fillOne();
+ if(!dlg.open)dlg.showModal();
+ if(innerWidth>=760&&anchor){
+ const r=anchor.getBoundingClientRect(),w=dlg.offsetWidth;
+ dlg.style.left=(r.right+14+w<innerWidth?r.right+10:Math.max(8,r.left-w-10))+'px';
+ dlg.style.top=Math.max(10,Math.min(r.top,innerHeight-dlg.offsetHeight-12))+'px'
+ }
+ $('promptKinds').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
+dlg.querySelector('.choiceHead button').onclick=$('moreOne').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}};
+for(const b of $('promptKinds').children)b.onclick=()=>{kind=b.dataset.kind;fillOne()};
+$('copyOne').onclick=async()=>{
+ const area=$('oneText');let ok=false;try{await navigator.clipboard.writeText(area.textContent);ok=true}catch{
+ const r=document.createRange(),s=getSelection();r.selectNodeContents(area);s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}if(ok)s.removeAllRanges()}
+ $('copyOne').textContent=ok?'✓ 已复制':'已选中文本';$('promptNote').textContent=ok?'已复制，请和三视图一起发给 Agent。':'请手动复制选中的提示词。'
+};
+$('saveOne').onclick=()=>downloadText([chosen],[kind],chosen+'-');
+$('groupOne').onclick=()=>{dlg.close();use();for(const c of boxes())c.checked=c.value===kind;fill()};
+$('edgrid').addEventListener('change',e=>{const x=e.target;if(x.matches('.edpick input')&&x.checked&&!$('edZoom').open&&!window.skipChoice)reveal(x.value,x.closest('.edcard'))});
+const bt=document.createElement('button');bt.id='zoomPick';$('singlePrompt').after(bt);
+window.syncPick=()=>{let yes=edChosen.has(BUNDLE[fullIndex]?.id);bt.textContent=yes?'✓ 已选':'选择这款';bt.setAttribute('aria-pressed',String(yes));$('edBig').dataset.frame=fullMode};
+bt.onclick=()=>{const el=cardBy(BUNDLE[fullIndex].id).querySelector('input');el.click();window.syncPick()};
+$('samples27').addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;
+ const n=edChosen.size;
+ $('demoCount27').textContent=n?'已选 '+n+' 款，下载的是阿真的示例素材。':'先在模板里选款';
+ for(const [id,name] of Object.entries({edPack:'静图',gifCollection:'GIF',filmPack:'视频',weGroup:'微信上传包'})){
+ const b=$(id);b.disabled=!n||packing;
+ const label='下载'+(name==='GIF'?' GIF':name)+'（'+n+' 款）';
+ (id==='edPack'?$('edPackLabel'):b).textContent=label
+ }
+});
+document.querySelectorAll('[data-rl27]').forEach(b=>b.title='查看更新记录');
+})();
  function downloadText(ids,types,tag){
   const out=full(ids,types,true);if(!out)return;
   const link=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff',out],{type:'text/markdown;charset=utf-8'}));
@@ -24791,7 +25004,7 @@ window.wxStudio=(()=>{
  let personal=null,localPromise=null,draft=null,idleTag=0,pickKey=0,again=null,loaded=false,playing=false,epoch=0,painting=false,currentFrame=null,flight=0,aborter=null,previewOn=true,animationKey='',animOrig=0,animBusy=false,wasSource=null;
  const blankState=()=>({main:null,bubble:null,small:null,big:null,detail:null,story:[],logo:null,empty:false});
  const forItem=o=>{if(!holder.has(o))holder.set(o,blankState());return holder.get(o)};
- const info=(text='')=>{const box=$('uAlert27');box.hidden=!text;box.textContent=text;if(text)toast(text)};
+ const info=(text='')=>{const box=$('uAlert27');box.hidden=!text;box.textContent=text;if(text)window.cropTools.showError(box)};
  const error=e=>{if(e.name==='AbortError')return;const m=e?.message||'导入失败，请换一个文件重试。';if(dlg.open){$('cErr27').textContent=m;$('cErr27').hidden=false}else info(m)};
  const el=(name,cl='',txt='')=>{let a=document.createElement(name);a.className=cl;a.textContent=txt;return a};
  const bt=(label,fn,cl='')=>{const b=el('button',cl,label);b.type='button';b.onclick=fn;return b};
@@ -24816,7 +25029,10 @@ window.wxStudio=(()=>{
  async function enter(){
    if(busy)return;
    try{
-    ++shownSample;const o=await createEmpty();cur=o;toGallery(false);$('mock').checked=false;$('lines').checked=true;$('showPend').checked=true;
+    const ticket39=++shownSample;const o=await createEmpty();
+    const resume=await window.wxDraft39.load(true);if(ticket39!==shownSample)return;
+    if(resume){cur=resume.o;toGallery(false);window.wxDraft39.apply(resume);info();return}
+    cur=o;toGallery(false);$('mock').checked=false;$('lines').checked=true;$('showPend').checked=true;
     $('wish').value=o.customWish??'新年快乐，万事如意';markSelected();choose(0);info();$('uBlank27').focus({preventScroll:true});
    }catch(e){error(e)}
  }
@@ -24863,7 +25079,7 @@ window.wxStudio=(()=>{
  function fitBoard(){
    if(!draft)return;
    const [w,h]=dim(draft),max=Math.min(w,innerWidth<=700?innerWidth-62:Math.min(415,(innerWidth*.475)-45));
-   $('cBoard27').style.width=Math.round(Math.min(max,w/h*(innerWidth<=700?Math.max(155,innerHeight*.32):Math.max(288,Math.min(570,innerHeight-242)))))+'px'
+   $('cBoard27').style.width=Math.round(Math.min(max,w/h*(innerWidth<=700?Math.max(155,innerHeight*.32):Math.max(288,Math.min(570,innerHeight-310)))))+'px'
  }
  function guidePaint(a){
    const [w,h]=dim(a);guide.width=w;guide.height=h;
@@ -24876,10 +25092,10 @@ window.wxStudio=(()=>{
    const [w,h]=dim(a);const z=$('cZoom27');z.min=a.place==='cover'?100:5;a.zoom=clamp(a.zoom,Number(z.min),480);
    const q=geom(a,w,h);a.dx=q.dx;a.dy=q.dy;
    for(const [v,key,max] of [['cX','dx',q.mx],['cY','dy',q.my],['cZoom','zoom',null]]){
-     const n=$(v+'27');if(max!==null){n.min=-max;n.max=max;n.disabled=!max}n.value=a[key];$(v+'Out27').value=a[key]+(max===null?'%':' px')
+     const n=$(v+'27');if(max!==null){n.min=-max||-1;n.max=max||1;n.disabled=!max}n.value=a[key];$(v+'Out27').value=a[key]+(max===null?'%':' px')
    }
    for(const b of $('cPlace27').children){b.setAttribute('aria-pressed',String(b.dataset.p===a.place));b.hidden=b.dataset.p==='edge'&&!isMark(a.k)}
-   $('cColour27').hidden=a.place!=='fit'||isMark(a.k)||a.k===6;$('cBg27').value=a.bg;
+   $('cColour27').hidden=isMark(a.k)||a.k===6;$('cBg27').value=a.bg;
    $('cLineRow27').hidden=a.k>=5;
    const anim=isMoving(a);$('cTime27').hidden=!anim;
    if(anim){
@@ -24893,13 +25109,13 @@ window.wxStudio=(()=>{
    const cap=a.format==='zip'?(a.k===3?'20 MB':'50 MB'):a.format==='mp4'?(a.k===5?'10 MB':'20 MB'):a.k===6?'100 KB':a.k===0||a.k===4?'500 KB':'300 KB';
    $('cSpec27').textContent=w+' × '+h+' · '+(a.format==='zip'?'PNG 序列 ZIP':a.format.toUpperCase())+' · ≤ '+cap;
    $('cAdvice27').textContent=(a.src.type==='gif'?'GIF 将转换成微信可用的动态素材。':'')+(a.k===2?'中间 216 像素自动留空，图案请放在上下边缘。':a.k===3?'自动避开昵称、祝福语和开钮区域，建议保留上下装饰。':a.k===5?'故事按 3:5 满屏输出，图片和视频可以混排。':a.k===6?'标志支持透明背景，将按正方形导出。':a.k===4?'可单独用于领取详情，不上传时沿用主封面。':'人脸放在绿色框内，避开文字和下方开钮。')+(a.k<5?' 安全线不会导出。':'')+(anim&&a.format==='zip'?' 动态序列不含声音。':'');
-   if(currentFrame)raster(a,currentFrame,view,a.format==='mp4')
+   if(currentFrame)raster(a,currentFrame,view,a.format==='mp4');window.cropTools.update(a,w,h,view)
  }
  function play(v=false){playing=v;epoch++;$('cPlay27').textContent=v?'Ⅱ 暂停':'▶ 预览片段';if(!v)return;
    const start=performance.now(),p=epoch,a=draft;
    const loop=async()=>{if(!playing||p!==epoch||draft!==a)return;
     try{let n=Math.floor((performance.now()-start)*.024)%a.frames;let fr=await a.src.frame(sourceTime(a,n));
-     if(p!==epoch||draft!==a)return;currentFrame=fr;raster(a,fr,view,a.format==='mp4');setTimeout(loop,34)
+     if(p!==epoch||draft!==a)return;currentFrame=fr;raster(a,fr,view,a.format==='mp4');window.cropTools.mini(a,view);setTimeout(loop,34)
     }catch(e){if(p===epoch){play(false);error(e)}}};loop()
  }
  async function loadFrame(){play(false);const tag=epoch,a=draft;try{const fr=await a.src.frame(sourceTime(a,0));if(tag!==epoch||draft!==a)return;currentFrame=fr;cropUI();guidePaint(a)}catch(e){if(tag===epoch)error(e)}}
@@ -24913,7 +25129,7 @@ window.wxStudio=(()=>{
    try{
     src=await window.readWxSource(file,K[k]);if(ticket!==flight||owner!==cur||top())return;
     const a=initCrop(src,k,owner,prev),frame=await src.frame(0);if(ticket!==flight)return;
-    if(draft&&draft.prev?.src!==draft.src)draft.src.close();draft={...a,prev};currentFrame=frame;
+    if(draft&&draft.prev?.src!==draft.src)draft.src.close();draft={...a,prev};currentFrame=frame;window.cropTools.sample(draft,frame)
     endWait();begin();openDone=true;
    }catch(e){if(ticket===flight)error(e)}finally{if(!openDone)src?.close();if(ticket===flight)endWait()}
  }
@@ -25183,7 +25399,7 @@ window.wxStudio=(()=>{
       checkStop();endWait();
       if(!await window.wxExportUX.confirm(report,b,o.name+'-微信上传素材.zip'))return;
     }
-    download(b,allItems?o.name+'-微信上传素材.zip':o.name+'-'+files[0].name);toast('已导出'+(allItems?files.length+' 个文件':N[typeof which==='object'?which.k:idx])+' · '+numSize(b.size))
+    download(b,allItems?o.name+'-微信上传素材.zip':o.name+'-'+files[0].name);if(allItems)window.wxDraft39?.exported();toast('已导出'+(allItems?files.length+' 个文件':N[typeof which==='object'?which.k:idx])+' · '+numSize(b.size))
    }catch(e){error(e)}finally{busy=false;aborter=null;endWait();renderNow()}
  }
  let originalOne,originalAll;
@@ -25213,8 +25429,8 @@ window.wxStudio=(()=>{
    $('cCancel27').onclick=$('cClose27').onclick=cancel;dlg.addEventListener('cancel',e=>{e.preventDefault();cancel()});
    $('cReplace27').onclick=()=>select(draft.k,draft.prev);
    $('cConfirm27').onclick=confirm;$('cropForm27').onsubmit=e=>{e.preventDefault();confirm()};
-   $('cReset27').onclick=()=>{const old=draft;draft={...initCrop(old.src,old.k,old.owner,old.prev),prev:old.prev};cropUI();loadFrame()};
-   $('cLine27').onchange=()=>guidePaint(draft);$('cPlay27').onclick=()=>play(!playing);
+   $('cReset27').onclick=()=>{const old=draft;draft={...initCrop(old.src,old.k,old.owner,old.prev),prev:old.prev};window.cropTools.reset(draft);cropUI();loadFrame()};
+   $('cLine27').onchange=()=>{guidePaint(draft);window.cropTools.legend(draft)};$('cPlay27').onclick=()=>play(!playing);
    for(const b of $('cPlace27').children)b.onclick=()=>{Object.assign(draft,{place:b.dataset.p,zoom:100,dx:0,dy:0});cropUI()};
    for(const [id,key] of [['cX27','dx'],['cY27','dy'],['cZoom27','zoom'],['cStart27','start'],['cLen27','frames']]){
     $(id).oninput=e=>{draft[key]=Number(e.target.value);cropUI();if(key==='start'||key==='frames')loadFrame()}
@@ -25233,7 +25449,12 @@ window.wxStudio=(()=>{
    working.oncancel=e=>{e.preventDefault();$('uStop27').click()};
    showRefresh()
  }
- return {wire,open,select,enter,blank:createEmpty,refresh:showRefresh,layers,motionCheck}
+ return {wire,open,select,enter,blank:createEmpty,refresh:showRefresh,layers,motionCheck,
+   local39:{K,data,personal:()=>personal,install(o,s){personal=o;holder.set(o,s)},async clear(){
+    if(personal){const d=data(personal);if(d)for(const a of Object.values(d).flat())a?.src?.close();holder.delete(personal)}
+    localPromise=null;personal=null;wasSource=null;animationKey='';previewOn=true;return createEmpty()
+   }}
+ }
 })();
 
 ;/* 红包小帮手 · 就近操作。与首页共用 edChosen、素材导出和唯一的提示词弹窗。 */
@@ -25418,11 +25639,11 @@ fly.addEventListener('click',e=>{if(e.target.closest('[data-f]')){showFly(false)
 document.addEventListener('pointerdown',e=>{if(!btn.contains(e.target)&&!fly.contains(e.target))showFly(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fly.hidden){showFly(false);btn.focus({preventScroll:true})}});
 const down=by('allDown27'),mark=document.createComment('bulk');
-down.before(mark);
-function positionBulk(){if(small.matches)one('#edition .edhead').append(down);else mark.after(down)}
+down.before(mark);const sampleBtn=by('sampleBtn27'),samplePos=document.createComment('sample');sampleBtn.before(samplePos);
+function positionBulk(){if(small.matches)one('#edition .edhead').append(sampleBtn,down);else {mark.after(down);samplePos.after(sampleBtn)}}
 positionBulk();small.addEventListener('change',positionBulk);
 const marker=document.createElement('div');marker.style.cssText='height:0;pointer-events:none';nav.before(marker);
-function resetScroll(){if(nav.getBoundingClientRect().top<=2)requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,Math.round(marker.getBoundingClientRect().top+scrollY)),behavior:'instant'}))}
+function resetScroll(){}
 let sequence=Promise.resolve(),nextLoad=0;
 function stream(r,order,valid,load){
  if(r.area===by('edBig'))return load();
@@ -25892,7 +26113,344 @@ window.hpEditor27={refresh}
  window.wxExportUX={describe,confirm,tab,mode}
 })();
 
-;init().then(()=>{const ready=drawEdition();wxTour.wire();window.wxStudio.wire();window.nearby27.wire();window.fitUX.ready();return ready}).catch(alertError);
+;;(()=>{
+ const by=id=>document.getElementById(id),one=s=>document.querySelector(s),dlg=by('crop27'),sw=by('cColour27'),pick=by('cBg27');
+ by('artTitle').after(by('uSub27'));
+ const wrap=by('artTitle').parentElement;wrap.classList.add('cropHeading');
+ one('#crop27 .c27-note').insertAdjacentHTML('afterend','<div class="legend" id="cropLegend"></div><p id="cropSmall" role="status" hidden></p>');
+ one('#crop27 .c27-info').insertAdjacentHTML('beforebegin','<div id="cropMini"><canvas width="180" height="298" aria-label="裁剪后的微信效果"></canvas><span>微信效果预览</span></div>');
+ const colors=['边缘取色','米白','朱红','绛红'],buttons=colors.map((name,i)=>{
+  const b=document.createElement('button');b.type='button';b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--sw',['#991721','#fff6e8','#c43829','#88122a'][i]);sw.append(b);
+  b.onclick=()=>{pick.value=b.style.getPropertyValue('--sw');pick.dispatchEvent(new Event('input',{bubbles:true}))};return b
+ });
+ const samples=new WeakMap();
+ function sample(a,frame){
+   if([2,3,6].includes(a.k))return;
+   const c=document.createElement('canvas');c.width=c.height=32;let g=c.getContext('2d');g.drawImage(frame,0,0,32,32);
+   const d=g.getImageData(0,0,32,32).data,bins=new Map();
+   for(let i=0;i<1024;i++){
+    if(i>=32&&i<992&&i%32>0&&i%32<31)continue;
+    const [r,g,b,alpha]=d.slice(i*4,i*4+4);if(alpha<80)continue;
+    const key=(r>>5)*64+(g>>5)*8+(b>>5),v=bins.get(key)||[0,0,0,0];
+    v[0]+=r;v[1]+=g;v[2]+=b;v[3]++;bins.set(key,v)
+   }
+   const v=[...bins.values()].sort((a,b)=>b[3]-a[3])[0];if(!v)return;
+   const color='#'+v.slice(0,3).map(t=>Math.round(t/v[3]).toString(16).padStart(2,'0')).join('');
+   samples.set(a.src,color);reset(a)
+ }
+ function reset(a){a.bg=samples.get(a.src)||a.bg}
+ let last='',pending=0,clock=0;
+ function legend(a){
+   let el=by('cropLegend'),i=a.k;el.hidden=i>4||!by('cLine27').checked;
+   if(el.hidden||last===i)return;last=i;
+   el.innerHTML=([null,null,['可画图案','中间全透明'],['上沿与下沿','系统遮挡区']][i]||['人脸建议区','微信文字区','按钮与腰封']).map((t,k)=>'<span style="--swatch:'+['#5a9e83','#d7744d','#9f7864'][k]+'">'+t+'</span>').join('')
+ }
+ function mini(a,view){
+   const el=by('cropMini');el.hidden=a.k>4;if(el.hidden||pending)return;
+   const run=()=>{pending=0;if(!dlg.open)return;
+    const layers=L.slice(),c=el.firstElementChild;
+    let pic=view;
+    if(layers.length>=4){
+      const slot=a.k===4?0:a.k;let base=view;
+      if(slot===0&&view.width!==957){base=document.createElement('canvas');base.width=957;base.height=1278;base.getContext('2d').drawImage(view,0,0,957,1278)}
+      layers[slot]=base;
+      pic=a.k===2?bubbleCanvas(layers,wish()):a.k===4?sceneCanvas(layers,'detail',nick(),wish(),true,true):openCanvas(layers,nick(),wish())
+    }
+    c.width=180;c.height=Math.round(180*pic.height/pic.width);c.getContext('2d').drawImage(pic,0,0,c.width,c.height);clock=performance.now()
+   };
+   pending=setTimeout(run,Math.max(0,100-(performance.now()-clock)))
+ }
+ dlg.addEventListener('close',()=>{clearTimeout(pending);pending=0});
+ function update(a,w,h,view){
+   const inFit=a.place==='fit';buttons[0].style.setProperty('--sw',samples.get(a.src)||'#991721');
+   for(let b of [pick,...buttons])b.disabled=!inFit;
+   sw.classList.toggle('mutedColour',!inFit);
+   const {width:x,height:y,type}=a.src,small=by('cropSmall');
+   small.hidden=type!=='still'||(x>=w&&y>=h);
+   if(!small.hidden)small.textContent='这张图只有 '+x+'×'+y+'，放大后会模糊，建议用至少 '+w+'×'+h+' 的图。';
+   for(const [id,d] of [['X','左右'],['Y','上下']])if(by('c'+id+'27').disabled)by('c'+id+'Out27').value='已铺满，无法'+d+'移动';
+   legend(a);mini(a,view)
+ }
+ function showError(el){
+   by('toast').hidden=true;
+   if(!el.getClientRects().length&&by('filesUX')?.getAttribute('aria-expanded')==='false')by('filesUX').click();
+   requestAnimationFrame(()=>el.scrollIntoView({block:'nearest'}))
+ }
+ window.cropTools={sample,reset,update,legend,mini,showError}
+})();
+
+;window.wxRoute40=(()=>{
+ const title=document.title,makeTitle='做自己的红包 · 红包小帮手',zoom=$('edZoom');
+ const jump=y=>window.scrollTo({top:y,left:0,behavior:'instant'});
+ let live=false,restoring=false,make=false,lockedY=null,galleryY=0,frame=0,visited=false;
+ history.scrollRestoration='manual';
+ function target(){
+   const [path,q]=location.hash.slice(1).split('?'),params=new URLSearchParams(q);
+   if(!['/make','/templates','/'].includes(path))return null;
+   return {make:path==='/make',params}
+ }
+ function read(params){
+   const style=(params.get('style')||'').toUpperCase(),f=params.get('type'),scene=params.get('scene');
+   groupMode=[...groups,'ALL','NEW','AB',...(edChosen.size?['PICK']:[])].includes(style)?style:'ALL';
+   if(groupMode!=='PICK')lastGroup=groupMode;
+   toyEpisode=groupMode==='T'&&['first','second'].includes(params.get('episode'))?params.get('episode'):'all';
+   const items=(params.get('pair')||'').split(',');
+   if(items.length===2&&items[0]!==items[1]&&items.every(s=>groups.includes(s)))pair=items;
+   wxMedia=f==='static'?'still':['gif','video','still'].includes(f)?f:'all';
+   edMode=['both','pieces','bubble','details'].includes(scene)?scene:'both';
+   WXGallery.switchView(wxMedia!=='still')
+ }
+ function link(edit){
+   const p=new URLSearchParams({style:groupMode,type:wxMedia==='still'?'static':wxMedia,scene:edMode});
+   if(groupMode==='AB')p.set('pair',pair.join(','));
+   if(groupMode==='T'&&toyEpisode!=='all')p.set('episode',toyEpisode);
+   return (edit?'#/make?':'#/templates?')+p
+ }
+ function write(push,props,url){
+   const state={...history.state,wx40:true,edit40:make,y40:galleryY,zoom40:null,...props};
+   history[push?'pushState':'replaceState'](state,'',url||location.href)
+ }
+ function navigate(on){
+   if(!live||make===!on)return;
+   if(!on){
+     visited=true;
+     if(!restoring){galleryY=scrollY;write(false,{},link(false))}
+   }
+   make=!on;document.title=make?makeTitle:title;
+   if(!restoring)write(true,{},link(make));
+   if(on)requestAnimationFrame(()=>{if(!make)restoreList(galleryY)})
+ }
+ function restoreList(y){
+   const more=$('uxMore'),root=document.documentElement;
+   // A phone list may only contain its first chunk. Reveal enough rows before measuring.
+   for(let n=0;n<Math.ceil(BUNDLE.length/8)&&!more.hidden&&root.scrollHeight-innerHeight+1<y;n++)more.click();
+   const origin=$('uxNav').previousElementSibling;
+   const dest=y>root.scrollHeight-innerHeight+1?Math.max(0,origin.getBoundingClientRect().top+scrollY):y;
+   if(Math.abs(scrollY-dest)>.5)jump(dest)
+ }
+ function filter(y){
+   if(!live||make||restoring)return;
+   write(false,{},link(false));cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+     if(make||lockedY!=null)return;
+     restoreList(y)
+   })
+ }
+ function preview(){
+   if(!live||restoring)return;
+   const id=zoom.open?'edZoom':$('caZoom')?.open?'caZoom':null;
+   if(!id)return;
+   const info={id,key:id==='edZoom'?BUNDLE[fullIndex].id:null,mode:fullMode};
+   if(!make)galleryY=lockedY??scrollY;
+   if(!history.state?.zoom40)write(false,{},jumpItem&&!make?link(false):null);
+   write(!history.state?.zoom40,{zoom40:info})
+ }
+ function dialogs(){
+   const active=document.querySelector('dialog[open]');
+   if(active&&lockedY===null)lockedY=scrollY;
+   if(!active&&lockedY!==null){
+      const before=lockedY;lockedY=null;
+      if(scrollY!==before)jump(before)
+   }
+ }
+ new MutationObserver(records=>{
+   if(!records.some(r=>r.target.tagName==='DIALOG'))return;
+   dialogs();
+   if(records.some(r=>r.target.id==='caZoom'&&r.target.open))preview();
+ }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+ dialogs();
+ document.addEventListener('close',e=>{
+   if(live&&!restoring&&!e.target.open&&history.state?.zoom40?.id===e.target.id)history.back()
+ },true);
+ function isHere(p){
+   const now=new URLSearchParams(link(false).split('?')[1]);
+   return ['style','type','scene','pair','episode'].every(k=>p.get(k)===now.get(k))
+ }
+ async function load(edit,view){
+   if(edit!==make){
+     if(edit&&!visited)await wxStudio.enter();
+     else toGallery(!edit)
+   }
+   if(view?.id==='edZoom'&&!edit){
+     const i=BUNDLE.findIndex(it=>it.id===view.key);
+     if(i>=0)await edExpand(i,view.mode)
+   }else if(edit&&view?.id==='caZoom')$('preview').click()
+ }
+ addEventListener('popstate',async e=>{
+   if(!live)return;
+   const dest=target(),state=e.state;
+   if(!dest&&!state?.wx40)return;
+   restoring=true;
+   try{
+     const edit=dest?.make??!!state.edit40;
+     for(const id of ['edZoom','caZoom'])if($(id)?.open&&id!==state?.zoom40?.id)$(id).close();
+     if(dest&&!isHere(dest.params)){read(dest.params);syncGroup();await paintEdition(edMode)}
+     if(Number.isFinite(state?.y40))galleryY=state.y40;
+     await load(edit,state?.zoom40)
+   }catch(err){alertError(err)}finally{restoring=false}
+ });
+ const initial=target();
+ if(initial)read(initial.params);
+ async function start(ready){
+   const prior=history.state?.zoom40;
+   live=true;restoring=true;
+   try{
+     if(initial?.make)await load(true,prior);
+     await ready;
+     if(prior&&!initial?.make&&!zoom.open)await load(false,prior)
+   }finally{restoring=false}
+   if(!prior&&zoom.open)preview()
+ }
+ return {start,filter,navigate,preview}
+})();
+
+;;(()=>{
+ 'use strict';
+ const {K,data,personal,install,clear}=wxStudio.local39;
+ const bar=document.createElement('section');
+ bar.id='draft39';bar.hidden=true;
+ bar.innerHTML='<span role="status"></span><button type="button" hidden>我的草稿</button><button type="button">清空重来</button>';
+ $('studio').querySelector('.workspace').before(bar);
+ const [msg,mine,discard]=bar.children;
+ const checks=['showPend','lines','mock','editIncludeCut'];
+ const initNick=$('nickname').defaultValue;
+ const prefs=()=>checks.map(id=>$(id).checked);
+ const status=(txt,fail=false)=>{bar.hidden=false;bar.toggleAttribute('data-fail',fail);if(msg.textContent!==txt)msg.textContent=txt};
+ const fail=()=>status('未能保存，请及时导出',true);
+ const warn=e=>{e.preventDefault();e.returnValue=true};
+ const freshState=()=>({active:'',drafts:{}});
+ let db,loading,ready=false,state=freshState(),last='',seq=0,files=[],blocked=false,restoring=false,dirty=false;
+ const keys=new WeakMap(),known=new WeakSet();
+ const saveWarn=()=>{
+   const now=Object.values(state.drafts).some(d=>d.dirty);
+   if(now===dirty)return;
+   dirty=now;if(dirty)addEventListener('beforeunload',warn);else removeEventListener('beforeunload',warn);
+ };
+ const open=()=>new Promise((resolve,reject)=>{
+   const r=indexedDB.open('red-packet-helper.editor39',1);
+   r.onupgradeneeded=()=>r.result.createObjectStore('editor');
+   r.onblocked=r.onerror=()=>reject(Error('无法打开草稿'));
+   r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;fail()};resolve()}
+ });
+ const read=key=>new Promise((resolve,reject)=>{
+   const q=db.transaction('editor').objectStore('editor').get(key);
+   q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)
+ });
+ const assetList=s=>s?K.flatMap(k=>s[k]||[]):[];
+ function uid(a){if(!keys.has(a))keys.set(a,Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));return keys.get(a)}
+ function pack(a){
+   const {src,owner,poster,prev,...cfg}=a;
+   return {cfg,file:src.file,poster:a.k===0?owner.seed.image:poster.toDataURL('image/png')}
+ }
+ // 原文件与裁剪结果只在素材变更时写入，拖动与缩放仅写参数。
+ function write(assets=[],remove=false){
+   if(blocked)return;if(!db){fail();return}
+   const n=++seq;
+   let tx;
+   try{
+     tx=db.transaction('editor','readwrite');const st=tx.objectStore('editor');
+     tx.onabort=()=>{files=[];last='';if(n===seq)fail()};
+     tx.oncomplete=()=>{if(n!==seq)return;if(remove){bar.hidden=true;msg.textContent='';mine.hidden=true;return}status(state.drafts[state.active]?.dirty?'已存本机 · 未导出':dirty?'另有草稿未导出':'已存本机')};
+     if(remove){st.clear();files=[];return}
+     if(assets.length||state.active==='personal'){
+       const keep=assets.map(uid);
+       for(const a of assets)if(!files.includes(uid(a)))st.put(pack(a),uid(a));
+       for(const k of files)if(!keep.includes(k))st.delete(k);
+       files=keep
+     }
+     st.put(state,'state')
+   }catch(e){try{tx?.abort()}catch{}files=[];last='';fail()}
+ }
+ const plain=v=>v.map(({custom,...obj})=>({...obj,custom:!!custom}));
+ const slot=o=>data(o)?'personal':o.id;
+ function record(exported=false){
+   if(!ready||restoring||!cur||blocked)return;
+   const key=slot(cur),d=data(cur),assets=assetList(d),old=state.drafts[key];
+   if(d?.empty&&!assets.length&&!old&&$('nickname').value===initNick&&$('wish').value==='新年快乐，万事如意')return;
+   if(d)known.add(cur);
+   const entry={id:cur.id,name:cur.name,seed:cur.seed.id,v:plain(cur.v),initial:plain(cur.initial),empty:!!d?.empty,assets:assets.map(uid),nick:$('nickname').value,wish:$('wish').value};
+   const signature=JSON.stringify(entry);
+   const changed=old?signature!==old.signature:!!assets.length||entry.nick!==initNick||entry.wish!==(cur.seed.wish??(d?'新年快乐，万事如意':'恭喜发财，大吉大利'))||JSON.stringify(entry.initial)!==JSON.stringify(entry.v);
+   entry.signature=signature;
+   entry.dirty=exported?false:!!(changed||old?.dirty);
+   entry.selected=selected;entry.checks=prefs();
+   const digest=JSON.stringify([key,signature,entry.dirty,selected,entry.checks]);
+   if(last===digest)return;
+   last=digest;state.active=key;state.drafts[key]=entry;
+   saveWarn();bar.hidden=false;mine.hidden=key==='personal'||!state.drafts.personal;
+   write(assets)
+ }
+ async function applyParams(o,r,s){
+   const decode=ar=>ar.map(({custom,...v},k)=>({...v,custom:custom?(s?.[K[k]]?.poster||o.v[k]?.custom):null}));
+   o.v=decode(r.v);o.initial=decode(r.initial);o.customWish=r.wish;
+   const v=o.v[0];await wxStatic27.ensure(o.seed,v.story||'',v.material||o.seed.legacySeries);
+   for(const v of o.v.slice(2))if(Object.hasOwn(DECO,v.style))await wxStatic27.get(v.style);
+   return o
+ }
+ async function sample(o){const r=state.drafts[o.id];if(r)await applyParams(o,r);return o}
+ async function hydrate(key){
+   const r=state.drafts[key];if(!r)return null;
+   if(key!=='personal'){
+     const item=BUNDLE.find(it=>it.id===key);if(!item)throw Error('未找到示例');
+     const o=saved.get(key)||await sample(initItem(await makeItem(item)));saved.set(key,o);return {o,r}
+   }
+   if(personal()&&known.has(personal()))return {o:personal(),r};
+   const s={main:null,bubble:null,small:null,big:null,detail:null,story:[],logo:null,empty:r.empty};
+   const parts=await Promise.all(r.assets.map(read));
+   const pic=parts.find(x=>x.cfg.k===0)?.poster;
+   let o;
+   if(pic)o=initItem(await makeItem({id:r.id,name:r.name,image:pic,style:'none',wish:r.wish}));
+   else if(r.empty)o=await wxStudio.blank();
+   else o=initItem(await makeItem(BUNDLE.find(it=>it.id===r.seed)));
+   o.id=r.id;o.name=r.name;
+   try{
+     for(const [i,x] of parts.entries()){
+       const k=x.cfg.k;
+       let poster=cv(...(k===0?[957,1278]:[1,1]));
+       const im=k===0?o.im:await readImage(x.poster);
+       poster.width=im.width;poster.height=im.height;ctx(poster).drawImage(im,0,0);
+       const src=await window.readWxSource(x.file,K[k]);
+       const a={...x.cfg,src,poster,owner:o};
+       keys.set(a,r.assets[i]);if(k===5)s.story.push(a);else s[K[k]]=a
+     }
+     await applyParams(o,r,s);install(o,s);return {o,r}
+   }catch(e){for(const a of assetList(s))a.src.close();throw e}
+ }
+ async function load(resume){
+   if(!loading)loading=(async()=>{
+     try{
+       await open();state=await read('state')||freshState();files=state.drafts.personal?.assets||[];saveWarn()
+     }catch{db=null;fail()}finally{ready=true}
+   })();
+   await loading;
+   if(!resume||!state.active||blocked)return null;
+   try{
+     if(cur&&slot(cur)===state.active&&(!data(cur)||known.has(cur)))return {o:cur,r:state.drafts[state.active]};
+     return await hydrate(state.active)
+   }catch{blocked=true;status('恢复失败，请清空后重试',true);return null}
+ }
+ function apply({o,r}){
+   cur=o;$('nickname').value=r.nick;$('wish').value=r.wish;r.checks.forEach((v,i)=>$(checks[i]).checked=v);
+   markSelected();choose(r.selected);requestAnimationFrame(wxFitTray);
+   if(!blocked&&db)status(state.drafts[state.active]?.dirty?'已存本机 · 未导出':dirty?'另有草稿未导出':'已存本机')
+ }
+ mine.onclick=async()=>{if(restoring||busy)return;mine.disabled=true;try{const x=await hydrate('personal');if(x)apply(x)}catch{status('无法恢复个人草稿',true)}finally{mine.disabled=false}};
+ discard.onclick=async()=>{
+   if(busy||restoring||!window.confirm('清空本机编辑草稿和所有示例调整？模板页的选择和已下载的文件会保留。'))return;
+   restoring=true;discard.disabled=true;shownSample++;wxStatic27.next();
+   try{
+     state=freshState();saved.clear();last='';saveWarn();blocked=false;
+     if(db)write([],true);else bar.hidden=true;
+     cur=await clear();$('nickname').value=initNick;$('wish').value='新年快乐，万事如意';
+     for(const id of checks)$(id).checked=$(id).defaultChecked;
+     detailOpen=false;markSelected();choose(0);window.caUX?.finish()
+   }finally{restoring=false;discard.disabled=false}
+ };
+ for(const id of ['nickname','wish',...checks])$(id).addEventListener(checks.includes(id)?'change':'input',()=>record());
+ window.wxDraft39={load,apply,record,sample,exported:()=>record(true)}
+})();
+
+;init().then(()=>{const ready=drawEdition();wxTour.wire();window.wxStudio.wire();window.nearby27.wire();window.fitUX.ready();return window.wxRoute40.start(ready)}).catch(alertError);
 
 </script><script id="irFollowJS27">(() => {
 const host=document.getElementById('irFollow27'),btn=document.getElementById('irFollowBtn27'),panel=document.getElementById('irFollowCard27');
