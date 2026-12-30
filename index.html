@@ -1897,7 +1897,7 @@ body>header .logo{display:flex;align-items:center;gap:9px}
 body>header .logo div{display:grid;gap:4px}
 body>header :is(#guideOpen,#upload),#studio #importMain,#studio #filesUX,#studio #miniPreview{display:none!important}
 body>header .actions{display:flex;gap:8px;align-items:center}
-body>header .actions button,#studio :is(#exportOne,#previewSave,#exportSet,#replaceMain,.wx-editpair button,#trayUX button,#trySample){font:580 13px/1.35 system-ui;color:#8d2c1b!important;background:#fffaf3!important;border:1px solid #e0cbb4!important;border-radius:9px;box-shadow:none!important;min-height:36px;padding:7px 10px;justify-content:center}
+body>header .actions button,#studio :is(#exportOne,#exportSet,#replaceMain,.wx-editpair button,#trayUX button,#trySample){font:580 13px/1.35 system-ui;color:#8d2c1b!important;background:#fffaf3!important;border:1px solid #e0cbb4!important;border-radius:9px;box-shadow:none!important;min-height:36px;padding:7px 10px;justify-content:center}
 body>header .actions #exportAll{background:var(--uxRed)!important;color:white!important;border-color:var(--uxRed)!important}
 body>header .actions #tipsOpen{display:inline-flex!important}
 body #studio{padding-top:14px;background:transparent}
@@ -1924,7 +1924,7 @@ body #studio .panel :is(small,.legend,.legend span,.muted,.infobar small,.u27-la
 body #studio .side .wx-editpair button{width:auto;flex:1;min-width:0;font-size:13px;white-space:normal}
 #studio .side .demo{display:grid;place-items:center;background:#f2e9dc;overflow:hidden;border-radius:12px}
 #studio .side #preview{display:block;width:auto;max-width:100%;max-height:min(46dvh,440px);height:auto;margin:auto}
-#studio .side #previewSave{font-size:12px;padding:5px 8px}
+
 #studio .side .subhead{gap:3px}
 #studio .side :is(#scenes,.pair){min-width:0;width:100%}
 #studio .side .pair input{width:100%;min-width:0}
@@ -1943,7 +1943,7 @@ body #studio .side .wx-editpair button{width:auto;flex:1;min-width:0;font-size:1
  #studio .workspace{grid-template-columns:264px minmax(320px,1fr) 295px}
  #studio .controls,#studio .side{padding:12px}
  #studio .panel h2{font-size:16px}
- #studio .side #previewSave svg{display:none}
+
  #studio .stage>.tooltop{padding:8px 12px}
  #studio #drop{padding:10px 12px}
  #studio .stage .infobar{padding:11px}
@@ -2438,7 +2438,28 @@ body.isEdition #edition #guideStart #accessSkill27 .title27 h3{white-space:nowra
  body.isEdition #edition #guideStart #accessSkill27 .title27{gap:3px}
  body.isEdition #edition #guideStart #accessSkill27 .title27 em{font-size:14px}
 }
-</style></head>
+</style><style id="exportKind27">
+#studio #smartDock27{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%}
+#studio #smartDock27[hidden],#studio #smartDock27 [hidden],#studio #exportOne[hidden]{display:none!important}
+#studio .side #smartDock27 #exportOne{display:flex;align-items:center;justify-content:center;flex:auto;min-height:39px;width:100%;gap:7px;background:#fff2e6!important;border:1px solid #d7aa86!important;color:#902a17!important;border-radius:10px;box-shadow:none;font:650 13px/1.35 system-ui;cursor:pointer;white-space:normal;padding:9px 7px}
+#studio #exportOne:not(:disabled):hover{background:#ffead9!important;border-color:#b76e4c!important}
+#studio #smartDock27 #exportOne:disabled{opacity:.5;cursor:default}
+#studio #smartDock27 #shareAnim27{display:inline-flex;justify-content:center;align-items:center;margin-inline:auto;flex:auto;gap:5px;min-height:26px;background:transparent!important;color:#864d36!important;border:0!important;border-radius:4px;font:500 12px/1.4 system-ui!important;padding:2px 8px;box-shadow:none!important;cursor:pointer}
+#studio #shareAnim27:before{content:"";display:inline-block;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor}
+#studio #smartDock27 #shareAnim27:hover{color:#981909!important;text-decoration:underline;text-underline-offset:3px}
+#studio #smartDock27 #exportHint27{font-size:12px;line-height:1.5;text-align:center;display:block;color:#735445}
+#studio #exportOne:focus-visible,#studio #shareAnim27:focus-visible{outline:2px solid #ad4b21;outline-offset:3px}
+#studio .infobar #exportOne{order:2;margin-left:auto;min-width:90px;white-space:normal}
+#studio .infobar:has(>#exportOne) > div{order:1;min-width:0}
+#studio .infobar > div:only-child{flex:auto}
+#studio .u27-asset{min-width:0}
+#motionSheet.userStill27 #exTabPrompt{display:none!important}
+#motionSheet.userStill27 .exTabs{grid-template-columns:1fr 1fr}
+#motionSheet.userStill27 #motionTitle{overflow-wrap:anywhere}
+@media(max-width:760px){#studio .infobar #exportOne{max-width:53%;min-height:40px;font-size:12px!important}#studio #smartDock27 #shareAnim27{min-height:32px}}
+
+</style>
+</head>
 <body class="isEdition wx-boot"><header><div class="wrap">
 <div class="logo">
   <svg viewBox="0 0 55 60" aria-hidden="true" fill="none" stroke="#a32416" stroke-width="2.3" stroke-linejoin="round">
@@ -2567,9 +2588,9 @@ document.body.addEventListener('click',e=>{
 <section class="panel stage">
 <div class="tooltop"><div><h2 id="artTitle">主封面</h2><small id="artMeta">957 × 1278 px</small></div><div class="toolbar"><button type="button" id="replaceMain" hidden>更换主封面</button><label class="tog"><input type="checkbox" id="lines" checked>安全线</label><label class="tog"><input type="checkbox" id="mock">模拟遮挡</label></div></div>
 <div class="u27-bar" id="uSub27" hidden><span id="uOrigin27"></span><button type="button" id="uRemove27" hidden>移除</button><button type="button" id="uRecrop27">重新裁剪</button></div><div class="stage-zone" id="drop"><div class="board" id="board"><button type="button" id="trySample" hidden>先用示例试试</button><button type="button" id="uBlank27" data-ic="upload" hidden><strong>点击导入主封面</strong><span>也可以直接把文件拖到这里</span></button><canvas width="957" height="1278" id="art" tabindex="0" aria-label="拖动调整构图，方向键可微调"></canvas></div><div class="legend" id="legend"></div></div>
-<div class="infobar"><div><b id="validation" class="ok">正在载入</b><small id="size">拖动移位，按住 Ctrl / ⌘ 滚轮缩放</small></div><button id="exportOne" class="btn compact" data-ic="download">下载本图</button></div>
+<div class="infobar"><div><b id="validation" class="ok">正在载入</b><small id="size">拖动移位，按住 Ctrl / ⌘ 滚轮缩放</small></div><button type="button" id="exportOne" class="btn compact" hidden><span id="smartExport27">导出主封面</span></button></div>
 </section>
-<aside class="panel side"><div class="subhead"><h2>微信效果预览</h2><button id="previewSave" class="reset" data-ic="download">保存预览截图</button></div>
+<aside class="panel side"><div class="subhead"><h2>微信效果预览</h2></div>
 <div class="radio" id="scenes" role="group" aria-label="预览场景"><button data-val="chat">对话</button><button data-val="open" class="active">拆红包</button><button data-val="detail">领取详情</button></div>
 <div id="uMovie27" hidden class="u27-action"><button type="button" id="uPlay27">暂停动效</button><button type="button" id="uRestart27">从头播放</button></div><div class="demo"><canvas id="preview" width="900" height="1380" role="button" tabindex="0" aria-label="放大查看微信效果"></canvas><div class="tag" id="modeTag" hidden></div></div>
 <div class="toolbar"><label class="tog"><input id="showPend" type="checkbox" checked>显示挂件</label><button id="swap" type="button">查看领取详情</button></div>
@@ -14056,7 +14077,7 @@ module.exports = ZipEntry;
     try{
       const size=dimensions(im.width,im.height);
       if(alpha)requireOk(actualAlpha(im),'该 PNG 的像素全部不透明，请去除挂件底色并保留透明区域。');
-      return wrap(file,kind,'still',size,()=>im,()=>{im.close();im=null});
+      return wrap(file,kind,'still',{...size,mediaFormat:fmt},()=>im,()=>{im.close();im=null});
     }catch(e){im.close();throw e}
   }
   function locate(ends,t){
@@ -15634,10 +15655,11 @@ function audit(c,k,expect=true){
  if(n===0)throw Error('挂件未露出，请移回可见区或设为「不使用」。');
  return n
 }
-async function encodeOne(c,k){
- const [label,w,h,cap,ext]=pxi[k];audit(c,k);
+async function encodeOne(c,k,preferPNG=false){
+ let [label,w,h,cap,ext]=pxi[k];audit(c,k);
  let blob,quality=0;
- if(k<2){
+ if(k===0&&preferPNG){const png=await asBlob(c,'image/png');if(png.type==='image/png'&&png.size<=cap){blob=png;ext='png'}}
+ if(blob){ /* 无损 PNG 已合规 */ }else if(k<2){
   for(let q of [.98,.965,.945,.925,.91,.89,.87,.84,.81,.78,.74,.70,.66,.6,.55,.50,.44,.38,.32,.25]){
    blob=await asBlob(c,'image/jpeg',q);quality=q;if(blob.size<=cap)break
   }
@@ -20717,7 +20739,6 @@ function choose(i){
  $('note').textContent=['昵称和祝福语放在上半区。人脸、手势等关键细节尽量放进绿色框，避开下方按钮。','导入微信后可直接调整气泡露出区域。横图只作取景参考。','上方 96 px、下方 72 px 可放图案。导出会清空中间 216 行，阴影也不会越界。','这是一张透明外层，微信会把它叠到主图上。联动模式下，可在主封面调整接点。'][i];
  $('art').width=w;$('art').height=h;
  $('legend').innerHTML=([['人脸建议区','微信文字区','按钮与腰封'],['底图可见区','图标与祝福语','底栏文字'],['可画图案','中间全透明'],['上沿与下沿','系统遮挡区']][i]).map((s,k)=>'<span style="--swatch:'+['#5a9e83','#d7744d','#9f7864'][k]+'">'+s+'</span>').join('');
- $('exportOne').innerHTML=icon('download')+'下载'+(i>=2?'挂件':i===0?'主图':'参考图');
  updateControls();renderNow();autoScene(i===1||i===2?'chat':'open')
 }
 function dimensions(){
@@ -20805,7 +20826,7 @@ function renderNow(){
  if(i>=2&&cur.v[i].style==='none'){label.className='muted';label.textContent='本款不使用此挂件';size.textContent='整套导出时将跳过此项';$('exportOne').disabled=true;return}
  $('exportOne').disabled=false;if(window.wxStudio?.motionCheck(i))return;label.className='muted';label.textContent='正在检查导出规格';size.textContent='拖动移位，按住 Ctrl / ⌘ 滚轮缩放';
  checkTimer=setTimeout(async()=>{try{
- const a=await encodeOne(L[i],i);if(stamp!==tick)return;
+ const a=await wxStudio.encodeLocal(L[i],i);if(stamp!==tick)return;wxStudio.exportLabel(i,a.name.split('.').pop());
  label.textContent=(i===2?'透明区合格':i===3?'遮挡区已避让':i===1?'同源裁切':'尺寸与体积合格')+' · '+numSize(a.bytes);label.className='ok';
  let zoom=cur.v[i].z===100&&cur.v[i].mode==='fill';size.textContent='拖动移位，按住 Ctrl / ⌘ 滚轮缩放';
  if(i>=2&&cur.v[i].style==='match')size.textContent='回到主封面可调整接点';if(i===0&&Math.min(cur.im.width/957,cur.im.height/1278)<.8)size.textContent='原图较小，放大可能影响清晰度'
@@ -21644,7 +21665,7 @@ async function job(id,fn){
 }
 $('exportOne').onclick=()=>job('exportOne',async()=>{const i=selected,o=cur;let file=await encodeOne(renderPack(o)[i],i);download(file.blob,o.name+'-'+file.name)});
 $('exportAll').onclick=()=>job('exportAll',async()=>{let o=cur,files=editorFiles(await encodePack(o));download(await zip(files),o.name+'-微信上传素材.zip')});
-$('previewSave').onclick=()=>job('previewSave',async()=>{download(await asBlob(preview,'image/jpeg',.94),cur.name+'-效果预览-'+({open:'拆红包',chat:'微信对话',detail:'领取详情'})[scene]+'.jpg')});
+
 $('exportSet').onclick=()=>job('exportSet',async()=>{
  let pick=window.fitUX.samples(),files=[];for(let [i,item] of pick.entries()){
   $('exportSet').textContent='正在导出 '+(i+1)+' / '+pick.length;
@@ -24728,29 +24749,29 @@ function lzw(data){
  for(let j=0;j<pos;j+=255){let q=Math.min(255,pos-j);a[i++]=q;a.set(bytes.subarray(j,j+q),i);i+=q}
  a[i]=0;return a
 }
-async function gif(render,full,progress,signal,pass=0){
- const w=(full?[462,406,346]:[480,420,342])[pass],h=full?Math.round(w*2320/1053):Math.round(w*4/3),n=[40,32,24][pass],count=w*h;
+async function gif(render,full,progress,signal,pass=0,clip=null){
+ const w=(full?[462,406,346]:[480,420,342])[pass],h=clip?Math.round(w*clip.ratio):full?Math.round(w*2320/1053):Math.round(w*4/3),n=clip?Math.min(clip.frames,[72,42,25][pass]):[40,32,24][pass],count=w*h,span=clip?Math.round(clip.frames/24*100):200;
  let cv=document.createElement('canvas');cv.width=w;cv.height=h;let g=cv.getContext('2d',{alpha:false,willReadFrequently:true});g.imageSmoothingQuality='high';
- const grab=t=>{let src=render(t);g.fillStyle='#fff9ed';g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);return g.getImageData(0,0,w,h).data},hist=new Uint32Array(32768);
+ const grab=async t=>{let src=await render(t);g.fillStyle='#fff9ed';g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);return g.getImageData(0,0,w,h).data},hist=new Uint32Array(32768);
  for(let j=0;j<6;j++){
-  if(signal?.aborted)failAbort();let a=grab(j/6);for(let p=0;p<a.length;p+=12)hist[((a[p]>>3)<<10)|((a[p+1]>>3)<<5)|(a[p+2]>>3)]++;
+  if(signal?.aborted)failAbort();let a=await grab(j/6);for(let p=0;p<a.length;p+=12)hist[((a[p]>>3)<<10)|((a[p+1]>>3)<<5)|(a[p+2]>>3)]++;
   await tick()
  }
  const {cols,table}=palette(hist),le=v=>u8(v&255,v>>8),parts=[ascii('GIF89a'),le(w),le(h),u8(247,0,0),cols,u8(33,255,11),ascii('NETSCAPE2.0'),u8(3,1,0,0,0)];
  const bayer=[-7,1,-5,3,5,-3,7,-1,-4,4,-6,2,8,0,6,-2];const luts=bayer.map(k=>Uint8Array.from({length:256},(_,i)=>Math.min(255,Math.max(0,i+Math.round(k*.70)))>>3));
  let last=new Uint8Array(count).fill(255),cur=new Uint8Array(count);
  for(let j=0;j<n;j++){
-  if(signal?.aborted)failAbort();let a=grab(j/n),x0=w,y0=h,x1=-1,y1=-1;
+  if(signal?.aborted)failAbort();let a=await grab(j/n),x0=w,y0=h,x1=-1,y1=-1;
   for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p++){
     let k=p*4,L=luts[((y&3)<<2)|(x&3)],v=table[(L[a[k]]<<10)|(L[a[k+1]]<<5)|L[a[k+2]]];cur[p]=v;
     if(v===last[p])continue;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y
   }
   if(x1<0)x0=x1=y0=y1=0;const dx=x1-x0+1,dy=y1-y0+1,patch=new Uint8Array(dx*dy);
   for(let dy0=0,k=0;dy0<dy;dy0++)for(let x=x0,i=w*(dy0+y0)+x0;x<=x1;x++,i++)patch[k++]=cur[i]===last[i]?255:cur[i];
-  const delay=Math.round(200*(j+1)/n)-Math.round(200*j/n);parts.push(u8(33,249,4,5),le(delay),u8(255,0,44),le(x0),le(y0),le(dx),le(dy),u8(0),lzw(patch));
+  const delay=Math.round(span*(j+1)/n)-Math.round(span*j/n);parts.push(u8(33,249,4,5),le(delay),u8(255,0,44),le(x0),le(y0),le(dx),le(dy),u8(0),lzw(patch));
   [last,cur]=[cur,last];progress(j+1,n);await tick()
  }
- parts.push(u8(59));const out=new Blob(parts,{type:'image/gif'});if(out.size>=4900000&&pass<2)return gif(render,full,progress,signal,pass+1);if(out.size>=5000000)throw Error('动图超出 5 MB，请减少画面中大面积的运动。');return out;
+ parts.push(u8(59));const out=new Blob(parts,{type:'image/gif'});if(out.size>=4900000&&pass<2)return gif(render,full,progress,signal,pass+1,clip);if(out.size>=5000000)throw Error('动图超出 5 MB，请减少画面中大面积的运动。');return out;
 }
 return {avc,gif,failAbort,tick}
 })();
@@ -24903,10 +24924,10 @@ function play(){
 function open(item,{baked=true,fx=null,ensure=null,custom=false}={}){
  let record=all[item.id];if(!record)return;
  active={item,record,fx,ensure,custom,saved:{},baked:!!(baked&&cfg.local&&record.sizes.full)};playing=true;selector='full';stopped=0;workLock=null;start=performance.now();
- put(E('motionTitle'),record.id+'　'+record.name);put(E('motionSub'),record.title+'　/　'+(custom?'我的画面':'动态素材'));
+ const own=custom&&!!window.wxStudio?.local39?.data(cur)?.main;card.classList.toggle('userStill27',!!own);put(E('motionTitle'),own?cur.name:record.id+'　'+record.name);put(E('motionSub'),own?'我的静图　/　制作分享动图':record.title+'　/　'+(custom?'我的画面':'动态素材'));
  let movie=E('wxFilmPeek');if(!movie){movie=document.createElement('a');movie.id='wxFilmPeek';movie.className='wx-films wx-film-peek';movie.textContent='▶  查看视频红包与提示词';E('motionAction').after(movie)}
 movie.hidden=custom||!rollKeys.includes(item.id);movie.href='#';movie.onclick=ev=>{ev.preventDefault();E('motionSheet').close();window.WXGallery.openStory(item.id)};
-put(E('motionAction'),record.action+' '+record.edge);E('motionRead').open=false;E('motionPrompt').value=record.prompt;put(status,'');
+put(E('motionAction'),own?'用裁剪后的画面制作微动效果。GIF 仅供分享，提交微信请选「微信素材包」。':record.action+' '+record.edge);E('motionRead').open=false;E('motionPrompt').value=record.prompt;put(status,'');
  put(E('motionGuide'),active.baked?'解压最外层后，按名称分别上传。主封面优先导出 MP4，浏览器不支持时改用 PNG 序列帧。请保留序列帧 ZIP。':'解压最外层后，按文件名分别上传。主封面优先导出 MP4，浏览器不支持时改用 PNG 序列帧。帧序列 ZIP 保持压缩。');
  put(E('motionKit').querySelector('b'),'制作微信动态素材包');
  year27.sheet(item,active.baked);
@@ -24923,7 +24944,7 @@ for(const bt of buttons(card,'[data-gsave]'))bt.onclick=async()=>{
  const progress=(txt,i,n)=>{if(a!==active)return;put(status,txt+'　'+i+' / '+n);put(title,Math.round(100*i/n)+'%')};
  try{put(status,'正在准备文件…');let file=a.baked&&year27.has(a.item.id)?await year27.packageFor(a.item.id,k,lock.signal):await emit(await ensureFx(a),k,progress,lock.signal);
   if(lock.signal.aborted||a!==active)return;
-  save(file.blob,a.item.id+' '+a.item.name+'-'+file.name);a.saved[k]=fmt(file.blob.size);
+  save(file.blob,(a.custom?cur.name:a.item.id+' '+a.item.name)+'-'+file.name);a.saved[k]=fmt(file.blob.size);
   put(status,'已生成 '+file.name+' · '+fmt(file.blob.size)+(file.png?'，主封面为 PNG 序列帧。':'。'))
  }catch(e){if(e.name!=='AbortError'&&a===active)put(status,'导出未完成。'+e.message)}finally{put(title,keep);if(active===a){workLock=null;shown()}}
 };
@@ -25268,15 +25289,15 @@ $('filmLength').onclick=()=>{playhead.clear();alternate.clear();stopped.clear();
  }
  const pane=bt('wx-zoomBtn wx-swift','GIF 与素材',()=>show(BUNDLE[fullIndex]));
  Z.querySelector('.zoomTop .close').before(pane);
- const shortcuts=document.createElement('div');shortcuts.className='wx-editpair wx-editor';
+ const shortcuts=document.createElement('div');shortcuts.className='wx-editpair wx-editor';shortcuts.id='smartDock27';shortcuts.hidden=true;
  function editorItem(){
    const s=cur?.v[0]?.story;return (s&&BUNDLE.find(x=>x.story===s))||by(cur?.id)||visibleStyles()[0]||BUNDLE[0]
  }
- shortcuts.append(bt('wx-swift','预览与导出 GIF',()=>{try{
+ const share=bt('wx-swift','制作分享动图',()=>window.wxStudio.shareCurrent(()=>{try{
    if(!cur||!L[0]||busy){toast('请先完成主画导入');return}
    renderNow();const it=editorItem(),hasStory=!!cur.v[0].story,own=cur.v[3].style!=='match'||!!cur.v[3].custom;
    hub.open(it,{baked:false,custom:true,fx:hub.generator(it,L,{nick:nick(),wish:wish(),clip:cutRect(cur.v[1]),ownMark:own,toy:!own&&hasStory?allDecos['Toy'+it.story]:null,neutral:!hasStory})})
- }catch(e){alertError(e)}}),bt('wx-swift wx-alt','复制 GIF 提示词',e=>hub.quick(editorItem().id,e.currentTarget)));
+ }catch(e){alertError(e)}}));share.id='shareAnim27';const tip=document.createElement('small');tip.id='exportHint27';tip.hidden=true;shortcuts.append(tip,share);
  document.querySelector('#studio .side .demo').after(shortcuts);
  function place(r){
   let p=r.el;if(!p||!p.isConnected)return;
@@ -25723,7 +25744,7 @@ window.wxStudio=(()=>{
    const a={k,owner,src,dx:0,dy:0,zoom:100,start:0,frames:moving?Math.min(cap,Math.max(minimum,length)):1,max:length,min:minimum,cap,
     sound:!!src.hasAudio,bg:'#991721',caption:prev?.caption||'',
     place:isMark(k)?(tall||src.height/src.width>.98?'fit':'edge'):k===6?'fit':'cover',
-    format:moving?(k===3||src.type==='zip'||(k!==5&&src.type==='gif'&&!window.VideoEncoder)?'zip':'mp4'):isMark(k)||k===6?'png':'jpg'};
+    format:moving?(k===3||src.type==='zip'||(k!==5&&src.type==='gif'&&!window.VideoEncoder)?'zip':'mp4'):isMark(k)||k===6||src.mediaFormat==='png'?'png':'jpg'};
    return a
  }
  function sourceTime(a,i){
@@ -25782,7 +25803,7 @@ window.wxStudio=(()=>{
    $('cCaptionBox27').hidden=a.k!==5;
    const cap=a.format==='zip'?(a.k===3?'20 MB':'50 MB'):a.format==='mp4'?(a.k===5?'10 MB':'20 MB'):a.k===6?'100 KB':a.k===0||a.k===4?'500 KB':'300 KB';
    $('cSpec27').textContent=w+' × '+h+' · '+(a.format==='zip'?'PNG 序列 ZIP':a.format.toUpperCase())+' · ≤ '+cap;
-   $('cAdvice27').textContent=(a.src.type==='gif'?'GIF 将转换成微信可用的动态素材。':'')+(a.k===2?'中间 216 像素自动留空，图案请放在上下边缘。':a.k===3?'自动避开昵称、祝福语和开钮区域，建议保留上下装饰。':a.k===5?'故事按 3:5 满屏输出，图片和视频可以混排。':a.k===6?'标志支持透明背景，将按正方形导出。':a.k===4?'可单独用于领取详情，不上传时沿用主封面。':'人脸放在绿色框内，避开文字和下方开钮。')+(a.k<5?' 安全线不会导出。':'')+(anim&&a.format==='zip'?' 动态序列不含声音。':'');
+   $('cAdvice27').textContent=(a.src.type==='gif'?'GIF 将转为'+(a.format==='mp4'?' MP4':' PNG 序列 ZIP')+'，用于微信。':sourcePNG(a)&&[0,4,5].includes(a.k)?'PNG 裁剪后超过 '+cap+' 时将转成 JPG。':'')+(a.k===2?'中间 216 像素自动留空，图案请放在上下边缘。':a.k===3?'自动避开昵称、祝福语和开钮区域，建议保留上下装饰。':a.k===5?'故事按 3:5 满屏输出，图片和视频可以混排。':a.k===6?'标志支持透明背景，将按正方形导出。':a.k===4?'可单独用于领取详情，不上传时沿用主封面。':'人脸放在绿色框内，避开文字和下方开钮。')+(a.k<5?' 安全线不会导出。':'')+(anim&&a.format==='zip'?' 动态序列不含声音。':'');
    if(currentFrame)raster(a,currentFrame,view,a.format==='mp4');window.cropTools.update(a,w,h,view)
  }
  function play(v=false){playing=v;epoch++;$('cPlay27').textContent=v?'Ⅱ 暂停':'▶ 预览片段';if(!v)return;
@@ -25814,7 +25835,7 @@ window.wxStudio=(()=>{
  }
  async function recrop(a){
    if(!a||busy||dlg.open||working.open)return;
-   play(false);draft={...a,prev:a};currentFrame=null;begin();await loadFrame()
+   play(false);draft={...a,prev:a};delete draft.actual;currentFrame=null;begin();await loadFrame()
  }
  function cancel(){
    play(false);flight++;const old=draft;draft=null;currentFrame=null;
@@ -25833,7 +25854,7 @@ window.wxStudio=(()=>{
      for(const [j,a] of items.entries()){
        const strip=el('div','u27-asset'),img=new Image();img.src=a.thumb;img.alt='';
        const title=el('span','',k===5?(j+1)+' · '+a.src.file.name:a.src.file.name);title.title=sourceText(a);
-       const cut=bt('裁剪',()=>recrop(a)),save=bt('下载',()=>runExport(a)),remove=bt('×',()=>discard(a));remove.setAttribute('aria-label','移除'+N[k]+(k===5?j+1:''));strip.append(img,title,cut,save,remove);last.after(strip);last=strip
+       const cut=bt('裁剪',()=>recrop(a)),save=bt('导出 '+(a.format==='zip'?'ZIP':a.format.toUpperCase()),()=>runExport(a)),remove=bt('×',()=>discard(a));remove.setAttribute('aria-label','移除'+N[k]+(k===5?j+1:''));strip.append(img,title,cut,save,remove);last.after(strip);last=strip
      }
    }
  }
@@ -25863,6 +25884,7 @@ window.wxStudio=(()=>{
      }
     }
     if(isMoving(a)&&a.format==='mp4'&&!window.VideoEncoder)throw Error(k===5?'当前浏览器无法编码 MP4，请在新版 Chrome 中导出。':'当前浏览器无法编码 MP4，请改用 PNG 序列 ZIP，或在新版 Chrome 中打开。');
+    if(!isMoving(a)&&sourcePNG(a)&&[0,4,5].includes(k)){const b=await asBlob(still);a.format=b.size<=(k===5?300000:500000)?'png':'jpg'}
     const thumb=cv(68,90);ctx(thumb).drawImage(still,0,0,68,90);
     a.thumb=thumb.toDataURL('image/png');a.poster=still;a.caption=$('cCaption27').value.trim().slice(0,40);
     const prev=a.prev,owned=a.owner,pic=k===0?await toData(await asBlob(still)):null;
@@ -25905,6 +25927,75 @@ window.wxStudio=(()=>{
  function animateAssets(o=cur){
    const arr=[chosen(0,o),chosen(3,o),chosen(4,o)];return arr.filter(isMoving)
  }
+ function dockExport(){
+   const dock=$('smartDock27'),one=$('exportOne'),side=document.querySelector('#studio .side');
+   if(!dock||!one||!side)return;
+   const narrow=matchMedia('(max-width:760px)').matches&&!side.classList.contains('sideShown');
+   const dest=narrow?document.querySelector('#studio .infobar'):dock;
+   if(dest&&one.parentNode!==dest)dest.prepend(one);
+   if(!narrow)dock.hidden=one.hidden
+ }
+ function sourcePNG(a){return !!a&&a.src.type==='still'&&a.src.mediaFormat==='png'}
+ function encodeLocal(c,k,o=cur){return encodeOne(c,k,k===0&&sourcePNG(chosen(k,o)))}
+ function exportLabel(i,output){
+   const a=chosen(i),d=data(cur),empty=!!d?.empty,missing=!!(i>1&&cur.v[i].style==='none'),motion=isMoving(a);
+   const fmt=output||(motion?a.format:i>1?'png':i===0&&sourcePNG(a)?(a.actual||a.format):'jpg');
+   if(output&&a)a.actual=output;
+   const names=['主封面','取景参考','气泡挂件','封面挂件'],ext=fmt==='zip'?'PNG 序列 ZIP':fmt.toUpperCase();
+   const one=$('exportOne'),text=$('smartExport27'),hint=$('exportHint27'),share=$('shareAnim27');
+   if(!one||!hint||!text||!share)return;
+   one.hidden=empty&&i<2||missing;
+   text.textContent='导出'+names[i]+' · '+ext;
+   one.title=i===1?'仅供对照微信平台取景':'按当前裁剪导出'+names[i]+'，不含微信界面和参考线';
+   one.disabled=busy||one.hidden;
+   const source=a?.src.type,changed=source==='gif'||source==='video'&&fmt==='zip'||source==='zip'&&fmt==='mp4';
+   let note=i===1?'只作取景参考，微信会从主封面取景。':changed?(source==='video'?'MP4':source==='zip'?'序列帧':'GIF')+' 将转为'+(fmt==='zip'?' PNG 序列，上传时保留 ZIP。':' MP4 用于微信。'):fmt==='zip'?'上传时保留序列帧 ZIP。':i===0&&fmt==='jpg'&&sourcePNG(a)?'裁剪后 PNG 超过 500 KB，已自动转为 JPG。':'';
+   hint.textContent=note;hint.hidden=!note||one.hidden;
+   if(!motion&&!one.hidden&&i===0)$('artMeta').textContent='957 × 1278 px   ·   '+ext+'   ·   ≤ 500 KB';
+   if(a&&sourcePNG(a)&&i===0)setDesc(i,'✓ '+ext+' · '+dim(a).join(' × '));
+   const anyMove=animateAssets().length>0;
+   share.hidden=one.hidden||empty||!motion&&(anyMove||i!==0);
+   share.textContent=motion?(i===3?'另存合成预览 GIF':'另存主画 GIF'):'制作分享动图';
+   share.title=motion?'保留裁剪后的动作，仅供分享，GIF 不含声音':'从静图制作动效，下载分享 GIF 或微信动态素材';
+   share.disabled=busy;
+   $('smartDock27').hidden=one.hidden||one.parentNode!==$('smartDock27')&&share.hidden&&hint.hidden;
+ }
+ async function shareMotion(a){
+   if(busy||working.open||dlg.open||!isMoving(a))return;
+   const o=cur,k=a.k,str=k===3?'挂件合成预览':'主画',base=renderPack(o),src=chosen(0,o);
+   busy=true;aborter=new AbortController();info();
+   try{
+     wait('正在生成分享 GIF',0,'沿用当前裁剪和时长，GIF 不含声音。');await once(25);
+     const render=async t=>{
+       checkStop();const n=Math.min(a.frames-1,Math.floor(t*a.frames)),pic=await makeFrame(a,n,o);
+       if(k===0)return pic;
+       base[3]=pic;
+       if(isMoving(src))base[0]=await makeFrame(src,n%src.frames,o);
+       return openCanvas(base,nick(),wish())
+     };
+     const b=await window.WXCodec.gif(render,false,(n,l)=>wait('正在生成分享 GIF',n/l,n+' / '+l+' 帧'),aborter.signal,0,{frames:a.frames,ratio:k===3?1746/1053:1278/957});
+     checkStop();download(b,o.name+'-'+str+'-仅供分享.gif');toast('已另存'+str+' GIF · '+numSize(b.size))
+   }catch(e){error(e)}finally{busy=false;aborter=null;endWait();renderNow()}
+ }
+ function shareCurrent(staticFx){
+   const a=chosen(selected);
+   if(isMoving(a))return shareMotion(a);
+   if(cur&&selected===0&&!data(cur)?.empty&&!animateAssets().length)return staticFx()
+ }
+ async function inspectMotion(b,a){
+   const mp=a.format==='mp4',k=a.k,cap=mp?(k===5?10000000:20000000):(k===3?20000000:50000000);
+   if(!b?.size||b.size>cap)throw Error('输出文件超出'+(cap/1000000)+' MB，请缩短片段或减少细节。');
+   const f=new File([b],'check.'+a.format,{type:mp?'video/mp4':'application/zip'}),s=await window.readWxSource(f,K[k]);
+   try{
+     checkStop();const [w,h]=dim(a);
+     if(s.type!==(mp?'video':'zip')||s.width!==w||s.height!==h||s.frames!==a.frames||Math.abs(s.duration-a.frames/24)>.046)throw Error('成品复检时尺寸、帧数或时长不符，请重新裁剪。');
+     if(k===5?a.frames>360||a.frames<1:a.frames>72||a.frames<24)throw Error('请调整片段时长。');
+     if(mp){for(const t of [0,(a.frames-1)/24]){checkStop();const frame=await s.frame(t);if(!frame)throw Error('导出视频无法播放，请重新裁剪。')}}
+     return {w,h,frames:s.frames}
+   }finally{s.close()}
+ }
+
+
  function showRefresh(){
    if(!loaded||!cur)return;
    const d=data(cur),a=chosen(selected),empty=d?.empty,borrow=cur!==wasSource;
@@ -25922,16 +26013,16 @@ window.wxStudio=(()=>{
     const row=nav.children[i],it=chosen(i);row.firstElementChild.setAttribute('aria-pressed',String(i===selected));
     row.lastElementChild.textContent=i===1?'取景':it?'替换':'＋ 上传';
     row.lastElementChild.disabled=i===1&&!!empty;
-    setDesc(i,it?'✓ '+it.format.toUpperCase()+' · '+dim(it).join(' × '):['图片、视频、序列帧','自动取自主图','透明 PNG','PNG、序列 ZIP'][i]);
+    setDesc(i,it?'✓ '+(it.actual||it.format).toUpperCase()+' · '+dim(it).join(' × '):['图片、视频、序列帧','自动取自主图','透明 PNG','PNG、序列 ZIP'][i]);
     row.firstElementChild.title=it?sourceText(it):N[i]
    }
    window.hpEditor27?.refresh(d, [chosen(0),null,chosen(2),chosen(3)]);
    const ownControls=$('uMovie27');ownControls.hidden=!dyn.length;
    $('uPlay27').textContent=previewOn?'Ⅱ 暂停动效':'▶ 播放动效';
-   const shortcut=document.querySelector('.wx-editpair.wx-editor');if(shortcut)shortcut.hidden=!!empty||!!dyn.length;
+   dockExport();exportLabel(selected);
    if(a&&isMoving(a)){
      $('artMeta').textContent=dim(a).join(' × ')+' · '+(a.format==='mp4'?'MP4':'PNG 序列 ZIP')+' · '+(a.frames/24).toFixed(2)+' 秒';
-     $('exportOne').textContent='下载 '+a.format.toUpperCase();
+
    }else if(selected===0&&empty){$('artMeta').textContent='导入后拖动取景'}
    if(empty&&selected<=1){$('exportOne').disabled=true;$('validation').textContent='请先导入主封面';$('size').textContent='支持直接拖入文件'}
    window.fitUX?.studio(!!empty,selected,!!dyn.length);if(dyn.length)scheduleMovie()
@@ -25979,10 +26070,11 @@ window.wxStudio=(()=>{
    $('validation').textContent='已应用裁剪 · '+x.frames+' 帧';$('size').textContent='导出时逐帧处理并核对大小';return true
  }
 
- async function smallPicture(c,k){
+ async function smallPicture(c,k,preferPNG=false){
    const cap=k===6?100000:300000;
-   if(k===6){const png=await asBlob(c);if(png.size<=cap)return {blob:png,ext:'png'};
-     for(let n of [178,160,144,120]){
+   if(k===6||preferPNG){const png=await asBlob(c);if(png.size<=cap)return {blob:png,ext:'png'}}
+   if(k===6){
+     for(let n of [178,160,144,120,100,88,72]){
       const scaled=cv(n,n);ctx(scaled).drawImage(c,0,0,n,n);const candidate=await asBlob(scaled);
       if(candidate.size<=cap)return {blob:candidate,ext:'png'}
      }
@@ -26030,11 +26122,12 @@ window.wxStudio=(()=>{
     if(a.sound&&a.src.hasAudio&&!out.hasAudio)throw Error('当前浏览器未能保留音轨，请用新版 Chrome，或在裁剪中取消「导出保留原声」。');
     blob=out.blob
    }else if(isMoving(a))blob=await makeSequence(a,o,tick);
-   else if(k===4)blob=(await encodeOne(a.poster,0)).blob;
-   else if(k>4){const t=await smallPicture(a.poster,k);blob=t.blob;ext=t.ext}
-   else return encodeOne(renderPack(o)[k],k);
+   else if(k===4){blob=(await encodeOne(a.poster,0,sourcePNG(a))).blob;ext=blob.type==='image/png'?'png':'jpg'}
+   else if(k>4){const t=await smallPicture(a.poster,k,sourcePNG(a));blob=t.blob;ext=t.ext}
+   else return encodeLocal(renderPack(o)[k],k,o);
    checkStop();if(!blob?.size)throw Error('没有导出有效的'+n+'。');
-   return {name:['01','02','03','04','05','06','07'][k]+'-'+n+(k===6?'':'-'+dim(a).join('x'))+'.'+ext,blob}
+   const verified=isMoving(a)?await inspectMotion(blob,a):null;
+   return {verified,name:['01','02','03','04','05','06','07'][k]+'-'+n+(k===6?'':'-'+dim(a).join('x'))+'.'+ext,blob}
  }
  async function runExport(which){
    if(busy||!cur||dlg.open||working.open)return;
@@ -26057,7 +26150,7 @@ window.wxStudio=(()=>{
       tick(0,1);checkStop();
       
       try{
-        const out=a&&(isMoving(a)||k>=4)?await fileFor(a,o,tick):await encodeOne(ls[k],k);
+        const out=a&&(isMoving(a)||k>=4)?await fileFor(a,o,tick):await encodeLocal(ls[k],k,o);
         files.push(out);
       } catch(e){
         if(!allItems||e.name==='AbortError')throw e;
@@ -26073,7 +26166,7 @@ window.wxStudio=(()=>{
       checkStop();endWait();
       if(!await window.wxExportUX.confirm(report,b,o.name+'-微信上传素材.zip'))return;
     }
-    download(b,allItems?o.name+'-微信上传素材.zip':o.name+'-'+files[0].name);if(allItems)window.wxDraft39?.exported();toast('已导出'+(allItems?files.length+' 个文件':N[typeof which==='object'?which.k:idx])+' · '+numSize(b.size))
+    const stem=o.name.replace(/(?:^|[ _-])0[1-7]-(?:主封面|气泡取景参考|气泡挂件|封面挂件|领取详情图|封面故事|品牌标志)(?:-\d{2})?(?:-\d+x\d+)?$/,'');download(b,allItems?(stem?stem+'-':'')+'微信上传素材.zip':(stem?stem+'-':'')+files[0].name);if(allItems)window.wxDraft39?.exported();toast('已导出'+(allItems?files.length+' 个文件':N[typeof which==='object'?which.k:idx])+' · '+numSize(b.size))
    }catch(e){error(e)}finally{busy=false;aborter=null;endWait();renderNow()}
  }
  let originalOne,originalAll;
@@ -26117,13 +26210,13 @@ window.wxStudio=(()=>{
    view.onlostpointercapture=view.onpointerup=view.onpointercancel=()=>{ptr=null};
    view.addEventListener('wheel',e=>{if(!draft||!e.deltaY||!(e.ctrlKey||e.metaKey))return;e.preventDefault();draft.zoom+=e.deltaY>0?-5:5;cropUI()},{passive:false});
    view.onkeydown=e=>{if(!draft)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const n=e.shiftKey?10:1;draft.dx+=n*d[0];draft.dy+=n*d[1];cropUI()};
-   window.addEventListener('resize',fitBoard);
+   window.addEventListener('resize',fitBoard);window.addEventListener('resize',dockExport);
    originalOne=$('exportOne').onclick;originalAll=$('exportAll').onclick;$('exportOne').onclick=()=>runExport('one');$('exportAll').onclick=()=>runExport('all');
    $('uStop27').onclick=()=>{if(aborter){aborter.abort();$('uMsg27').textContent='正在取消…'}else{++flight;endWait()}};
    working.oncancel=e=>{e.preventDefault();$('uStop27').click()};
    showRefresh()
  }
- return {wire,open,select,enter,blank:createEmpty,refresh:showRefresh,layers,motionCheck,
+ return {wire,open,select,enter,blank:createEmpty,refresh:showRefresh,layers,motionCheck,dockExport,encodeLocal,exportLabel,shareCurrent,
    local39:{K,data,personal:()=>personal,install(o,s){personal=o;holder.set(o,s)},async clear(){
     if(personal){const d=data(personal);if(d)for(const a of Object.values(d).flat())a?.src?.close();holder.delete(personal)}
     localPromise=null;personal=null;wasSource=null;animationKey='';previewOn=true;return createEmpty()
@@ -26405,7 +26498,7 @@ function studio(empty,index,moving){
  s.classList.toggle('emptyUX',empty);
  by('trySample').hidden=!empty||index!==0;
  by('replaceMain').hidden=empty||index!==0;
- if(!busy&&!moving)put(by('exportOne'),['下载主封面图','下载气泡取景图','下载气泡挂件','下载封面挂件'][index]);
+
  if(!empty&&emptyBefore!==false)collapseFiles(true);emptyBefore=empty;
  by('miniPreview').hidden=empty;
  if(!empty&&mob.matches)mini()
@@ -26418,7 +26511,7 @@ function mini(){
  const c=by('miniThumb'),p=by('preview');if(p.width&&p.height)c.getContext('2d').drawImage(p,0,0,c.width,c.height);loop=setTimeout(draw,300)};draw()
 }
 function openMini(on){
- const side=one('#studio .side');side.classList.toggle('sideShown',on);by('miniPreview').setAttribute('aria-expanded',String(on));by('miniPreview').lastElementChild.textContent=on?'收起⌄':'展开⌃';if(on){side.scrollTop=0;requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+ const side=one('#studio .side');side.classList.toggle('sideShown',on);window.wxStudio?.dockExport();by('miniPreview').setAttribute('aria-expanded',String(on));by('miniPreview').lastElementChild.textContent=on?'收起⌄':'展开⌃';if(on){side.scrollTop=0;requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
 }
 function wireStudio(){
  const studioEl=by('studio'),head=one('#studio .ctrl-nav'),strip=by('strip');
@@ -26620,7 +26713,7 @@ const steps=[
  [1,'选好聊天气泡的横图','用「气泡取景」移动主图露出的位置，把重点留在右侧。','720 × 264 横图供对照，在微信平台上调取景即可。'],
  [7,'让挂件接上主画','选「画面联动」，按提示在指尖或道具上定位，也可上传透明图。','气泡挂件中间 216 行会清空。不加挂件时选「不使用」。'],
  [5,'检查动态和选填素材','主封面可从 60 秒内视频截取 1 至 3 秒。PNG 序列用 24 至 72 帧，从 00001.png 开始。','详情图、品牌标志按需添加，故事支持最多五个图或视频。'],
- [10,'核对文件再上传','点「整套导出」，检查尺寸、体积和已选文件，再确认下载。','解压外层包，保留内层序列 ZIP。用有权使用的素材，到微信平台检查收发效果。']
+ [10,'核对文件再上传','导出当前项可看按钮上的格式。点「整套导出」核对清单，确认后下载。GIF 只作分享。','解压外层包，保留内层序列 ZIP。用有权使用的素材，到微信平台检查收发效果。']
 ];
 const dialog=by('tipsDialog'),safe=by('hpSafe27'),article=by('hpSteps27'),tabs=[by('hpStepsTab27'),by('hpSafeTab27')],guide=by('guideDialog');
 article.innerHTML=steps.map(([k,t,a,b],i)=>'<section>'+diagram(k)+'<div><h3><em>0'+(i+1)+'</em>'+t+'</h3><p>'+a+'</p><p>'+b+'</p></div></section>').join('');
@@ -26705,12 +26798,12 @@ window.hpEditor27={refresh}
        w=image.width;h=image.height;image.close();
        ok=ok&&(k===6?w===h&&w<=200:w===dims[k][0]&&h===dims[k][1]);
       }else{
-       const expected=f.name.match(/-(\d+)x(\d+)\./);
-       ok=ok&&!!expected&&+expected[1]===w&&+expected[2]===h;
+       const actual=f.verified;
+       ok=ok&&!!actual&&actual.w===w&&actual.h===h;
       }
       dimension=w+' × '+h+(frames?' / 帧':'');
     }
-    rows.push({label:f.name,description:dimension+'　'+size(b.size),ok,kind:ext.toUpperCase()});
+    rows.push({label:f.name,description:dimension+'　'+size(b.size)+(frames?' · 上传时保留 ZIP':''),ok,ref:text||k===1,kind:ext.toUpperCase()});
    }
    for(const r of failed)rows.push({label:r.label,description:r.reason,ok:false,kind:'!'});
    for(let k=0;k<names.length;k++){
@@ -26728,7 +26821,7 @@ window.hpEditor27={refresh}
    for(const r of report.rows){
     const row=node('div','exRow'+(r.ok?'':' exFailed'));
     const meta=node('div','exMeta');meta.append(node('b','',r.label),node('span','',r.description));
-    row.append(node('span','exFile',r.kind),meta,node('span','exPass',r.ok?'✓ 合格':'需修改'));list.append(row);
+    row.append(node('span','exFile',r.kind),meta,node('span','exPass',r.ok?(r.ref?'仅参考':'✓ 已检'):'需修改'));list.append(row);
    }
    const missing=$('exSkipped');missing.hidden=!report.omitted.length;missing.replaceChildren();
    if(report.omitted.length){
@@ -26763,7 +26856,7 @@ window.hpEditor27={refresh}
   panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);
   button.onclick=()=>tab(key);
   button.onkeydown=e=>{
-    const next={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+    const only=sheet.classList.contains('userStill27'),next=only?{ArrowRight:i===2?1:2,ArrowLeft:i===1?2:1,Home:1,End:2}[e.key]:{ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
     if(next==null)return;e.preventDefault();tab(keys[next]);btns[next].focus({preventScroll:true});
   };
   btns.push(button);tabs.append(button)
@@ -26777,7 +26870,7 @@ window.hpEditor27={refresh}
  const note=node('div','exLocal','所有文件在本机生成，不上传');layout.after(note);
  function mode(which){
    for(const b of gif.querySelectorAll('[data-gsave]'))b.hidden=b.dataset.gsave!==which;
-   tip.textContent=which==='main'?'只保留主画，方便另作设计。切换到「整套效果」可一起查看挂件和气泡。':'包含红包封面、挂件与聊天气泡。切换到「无字主画」可单独下载主画。';
+   tip.textContent='GIF 仅供分享。'+(which==='main'?'只保留主画，方便另作设计。切换到「整套效果」可一起查看挂件和气泡。':'包含红包封面、挂件与聊天气泡。切换到「无字主画」可单独下载主画。');
  }
  tab('GIF');mode('full');
  window.wxExportUX={describe,confirm,tab,mode}
@@ -27144,7 +27237,7 @@ document.addEventListener('focusin',e=>{if(!host.contains(e.target))reset()});
 document.addEventListener('keydown',e=>{ignoreFocus=false;if(e.key==='Escape'&&!panel.hidden){e.preventDefault();reset()}},true);
 window.addEventListener('resize',position,{passive:true});window.addEventListener('blur',reset);
 })();
-</script><!--wxRelease27-dialog--><dialog id="rl27" aria-labelledby="rl27-title"><div class="rl27-head"><div><strong>红包小帮手</strong><h2 id="rl27-title">更新记录</h2></div><button type="button" aria-label="关闭更新记录" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div id="rl27-list" tabindex="0" role="region" aria-label="按日期倒序排列的发布记录"><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.2.0</span></div><h3>羊年特辑，小羊当主角</h3><dl><dt>羊年特辑</dt><dd>第 21 组「小羊年景」有 8 款以原创卡通羊为主角的红包。选好 Y01 至 Y08 中的任意一款，把指令发给能生图的 Agent，无需上传个人照片或生成三视图。</dd><dt>聊天气泡</dt><dd>点「挂件动图」查看小红包，切换「微信静态」和「动效演示」。下载「气泡套图」可拿到同一取景的底图和透明 PNG。微信小挂件使用静态 PNG，建议搭配四字祝福。</dd><dt>预览与教程</dt><dd>Y04「蝶吻花开」里的蝴蝶会从鼻尖飞起，再轻轻落下。滚动到半张封面时，画面也能连续播放。昵称只显示文字，教程同步更新。</dd><dt>144 款红包</dt><dd>原有 136 款个人 IP 模板全部保留。每款都有静态图、GIF 和视频三种提示词，共 432 条。混合选款时，只有个人 IP 款需要角色参考。</dd><dt>更新已安装的 Skill</dt><dd>已经安装的用户可以复制更新指令，交给原来的 Agent。先备份旧版，再核对模板、提示词与挂件，保留自己的作品和修改。</dd><dt>搜索与分享</dt><dd>更新网页标题、搜索摘要、站点地图和分享封面。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.1</span></div><h3>跟着动图，把指令发给 Agent</h3><dl><dt>网页版选款</dt><dd>点开模板即可复制提示词。高清图加载时也能选款、切换样式，或先回到 Agent 里粘贴指令。</dd><dt>看清复制和粘贴</dt><dd>安装、三视图、静态、GIF 和视频教程都从网页复制开始，接着演示在 Agent 的输入框中粘贴、发送和查看结果。</dd><dt>先练习，再制作</dt><dd>单栏对话里可以练习添加参考图、粘贴完整指令、发送和查看示例回复。练习只在本地运行。</dd><dt>按顺序跟着做</dt><dd>动图默认连续播放，可以暂停、回看或按章节跳转。开启减少动态效果时默认暂停。每段都保留文字说明。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.0</span></div><h3>跟着动图做第一款红包</h3><dl><dt>看动图，跟着点</dt><dd>右上角「使用教程」先显示 GIF。六个章节共 18 段，可暂停、回放、拖动进度或放大查看。想看原来的说明，点「文字教程」。</dd><dt>试着给 Agent 发一条消息</dt><dd>复制安装指令，发给能生成图片的 Agent。再用 A01「开门见喜」练习附图、粘贴和发送。练习只在本地运行，不上传照片，不消耗模型额度。</dd><dt>把自己的作品做完</dt><dd>从安装 Skill、制作三视图到静态、GIF、视频红包，逐步演示改图、重新裁剪、上传挂件、保留声音和整套导出。</dd><dt>选好就能用</dt><dd>先切换静态图、GIF 或视频，点开红包即可复制这一款的提示词。多选时点底部「使用所选」。工作区整套导出前可以核对清单，随时返回编辑。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.0.0</span></div><h3>红包小帮手上线</h3><dl><dt>先挑喜欢的风格</dt><dd>首发 20 组、136 款红包。A、H、M、T 四组标了金色小星，点开红包就能看领取效果。浏览长列表时，点右下角的箭头可回到顶部。</dd><dt>同一款，三种玩法</dt><dd>每款都有静图、GIF 和视频，配好 408 条提示词。可以跨组多选，再从红包旁边下载示例或复制提示词。</dd><dt>换成自己的角色</dt><dd>从照片制作手绘或 3D 搪胶三视图。把生成的素材带回「做自己的红包」，按画面裁剪、预览和导出。</dd><dt>关注阿真Irene</dt><dd>点页顶「关注阿真Irene」查看二维码，了解后续更新。</dd></dl></article></div></dialog><script>;(function installRelease27(){
+</script><!--wxRelease27-dialog--><dialog id="rl27" aria-labelledby="rl27-title"><div class="rl27-head"><div><strong>红包小帮手</strong><h2 id="rl27-title">更新记录</h2></div><button type="button" aria-label="关闭更新记录" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div id="rl27-list" tabindex="0" role="region" aria-label="按日期倒序排列的发布记录"><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.2.0</span></div><h3>羊年特辑，小羊当主角</h3><dl><dt>羊年特辑</dt><dd>第 21 组「小羊年景」有 8 款以原创卡通羊为主角的红包。选好 Y01 至 Y08 中的任意一款，把指令发给能生图的 Agent，无需上传个人照片或生成三视图。</dd><dt>聊天气泡</dt><dd>点「挂件动图」查看小红包，切换「微信静态」和「动效演示」。下载「气泡套图」可拿到同一取景的底图和透明 PNG。微信小挂件使用静态 PNG，建议搭配四字祝福。</dd><dt>按素材导出</dt><dd>选中主封面或挂件，按钮会标明实际导出格式。网页版导入 GIF 后可按微信要求转为 MP4 或 PNG 序列包，也能另存裁剪后的 GIF 供分享。整套导出会检查成品，并单独标出参考文件。</dd><dt>预览与教程</dt><dd>Y04「蝶吻花开」里的蝴蝶会从鼻尖飞起，再轻轻落下。滚动到半张封面时，画面也能连续播放。昵称只显示文字，教程同步更新。</dd><dt>144 款红包</dt><dd>原有 136 款个人 IP 模板全部保留。每款都有静态图、GIF 和视频三种提示词，共 432 条。混合选款时，只有个人 IP 款需要角色参考。</dd><dt>更新已安装的 Skill</dt><dd>已经安装的用户可以复制更新指令，交给原来的 Agent。先备份旧版，再核对模板、提示词与挂件，保留自己的作品和修改。</dd><dt>搜索与分享</dt><dd>更新网页标题、搜索摘要、站点地图和分享封面。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.1</span></div><h3>跟着动图，把指令发给 Agent</h3><dl><dt>网页版选款</dt><dd>点开模板即可复制提示词。高清图加载时也能选款、切换样式，或先回到 Agent 里粘贴指令。</dd><dt>看清复制和粘贴</dt><dd>安装、三视图、静态、GIF 和视频教程都从网页复制开始，接着演示在 Agent 的输入框中粘贴、发送和查看结果。</dd><dt>先练习，再制作</dt><dd>单栏对话里可以练习添加参考图、粘贴完整指令、发送和查看示例回复。练习只在本地运行。</dd><dt>按顺序跟着做</dt><dd>动图默认连续播放，可以暂停、回看或按章节跳转。开启减少动态效果时默认暂停。每段都保留文字说明。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.1.0</span></div><h3>跟着动图做第一款红包</h3><dl><dt>看动图，跟着点</dt><dd>右上角「使用教程」先显示 GIF。六个章节共 18 段，可暂停、回放、拖动进度或放大查看。想看原来的说明，点「文字教程」。</dd><dt>试着给 Agent 发一条消息</dt><dd>复制安装指令，发给能生成图片的 Agent。再用 A01「开门见喜」练习附图、粘贴和发送。练习只在本地运行，不上传照片，不消耗模型额度。</dd><dt>把自己的作品做完</dt><dd>从安装 Skill、制作三视图到静态、GIF、视频红包，逐步演示改图、重新裁剪、上传挂件、保留声音和整套导出。</dd><dt>选好就能用</dt><dd>先切换静态图、GIF 或视频，点开红包即可复制这一款的提示词。多选时点底部「使用所选」。工作区整套导出前可以核对清单，随时返回编辑。</dd></dl></article><article><div class="rl27-when"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>v1.0.0</span></div><h3>红包小帮手上线</h3><dl><dt>先挑喜欢的风格</dt><dd>首发 20 组、136 款红包。A、H、M、T 四组标了金色小星，点开红包就能看领取效果。浏览长列表时，点右下角的箭头可回到顶部。</dd><dt>同一款，三种玩法</dt><dd>每款都有静图、GIF 和视频，配好 408 条提示词。可以跨组多选，再从红包旁边下载示例或复制提示词。</dd><dt>换成自己的角色</dt><dd>从照片制作手绘或 3D 搪胶三视图。把生成的素材带回「做自己的红包」，按画面裁剪、预览和导出。</dd><dt>关注阿真Irene</dt><dd>点页顶「关注阿真Irene」查看二维码，了解后续更新。</dd></dl></article></div></dialog><script>;(function installRelease27(){
  const modal=document.getElementById('rl27'),area=document.getElementById('rl27-list'),close=modal.querySelector('button');
  let trigger;
  function open(ev){
@@ -27226,7 +27319,7 @@ document.addEventListener('DOMContentLoaded',request,{once:true});request()
  let at=0,stamp=0,frame=0,current=null,transport='gif',mediaEpoch=0,phase='idle',pos=0,moving=false,pending=null,big=false,origin=null;
  const set=(n,value)=>{g(n).textContent=value},create=(n,text)=>{const el=document.createElement(n);if(text)el.textContent=text;return el};
  const button=(label,act)=>{const el=create('button',label);el.type='button';el.onclick=act;return el};
- const info=()=>items[at],suffix=location.protocol==='file:'?'':'?v=hb120-6cf0d8414cc7',uri=ext=>folder+info()[ext]+suffix,duration=()=>info().duration,fmt=s=>Math.floor(s/60)+':'+two(Math.floor(s%60));
+ const info=()=>items[at],suffix=location.protocol==='file:'?'':'?v=hb120-0c182ac6555f',uri=ext=>folder+info()[ext]+suffix,duration=()=>info().duration,fmt=s=>Math.floor(s/60)+':'+two(Math.floor(s%60));
  let playBtn=g('Play'),slider=g('Range'),scr=g('Scroll');
  const inTour=()=>tour.open&&current&&current.isConnected;
  function scale(v){
@@ -27327,7 +27420,7 @@ document.addEventListener('DOMContentLoaded',request,{once:true});request()
   if(what==='map'){
    child=create('img');child.src=folder+'map.webp'+suffix;child.alt='从准备角色到导出文件的完整步骤';set('OverlayTitle','完整流程图 · 可横向查看')
   }else{
-   child=create('iframe');child.src=folder+'practice.html?v=hb120-6cf0d8414cc7&lesson='+encodeURIComponent(info().key);child.title='对话练习，仅使用示范文件';child.setAttribute('allow','clipboard-write');set('OverlayTitle','本地对话练习')
+   child=create('iframe');child.src=folder+'practice.html?v=hb120-0c182ac6555f&lesson='+encodeURIComponent(info().key);child.title='对话练习，仅使用示范文件';child.setAttribute('allow','clipboard-write');set('OverlayTitle','本地对话练习')
   }
   host.append(child);extra.showModal();g('OverlayExit').focus({preventScroll:true});host.scrollTop=0;host.scrollLeft=0
  }
@@ -27416,5 +27509,5 @@ document.addEventListener('DOMContentLoaded',request,{once:true});request()
  g('FromText').onclick=()=>open();
  window.openTutorial27=open;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showFromURL,{once:true});else showFromURL();
-})({"chapters":[["安装 Skill","首次使用，把安装指令发给能生成图片的 Agent。"],["角色三视图","用一张清晰正面照或角色图，先把形象定下来。"],["静态红包","先用 A01 学会选款，后面可以换成任意款式。"],["GIF 红包","可以让 Agent 做动作，也可以用工作区让静图动起来。"],["视频红包","先确认视频模型和额度，再做动作、时长与声音。"],["修改与导出","从一句修改要求，到裁剪、挂件和整套导出。"]],"items":[{"id":"install","title":"从网页复制安装指令，粘贴到 Agent 输入框","short":"安装 Skill","duration":8.1,"steps":[{"title":"在网页上点「复制安装指令」","text":"看到「已复制」后，打开能生图的 Agent，推荐 Codex。","start":0,"end":3.25},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":3.25,"end":8.1}],"gif":"install.gif","mp4":"install.mp4","poster":"install.webp","captions":"install.vtt","gifBytes":1233682,"mp4Bytes":888965,"section":0,"label":"复制，粘贴到 Agent","hint":"在首页点「复制安装指令」，切到能生图的 Agent，点输入框粘贴。","detail":"强烈推荐 Codex，也可用支持生图和安装 Skill 的 Antigravity。Mac 按 Command + V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。","key":"install","chapterNumber":0},{"id":"agent-install","title":"核对指令，发送并查看安装结果","short":"安装 Skill","duration":9.7,"steps":[{"title":"整条安装指令已经粘贴好了","text":"看清仓库名 wechat-red-packet-skill，这一步只发文字。","start":0,"end":3.45},{"title":"点输入框右下角的发送箭头","text":"Agent 会从 GitHub 读取项目并安装。等待它确认结果。","start":3.45,"end":5.9},{"title":"看 Agent 回复，确认已安装","text":"核对 144 款模板、432 条提示词和 288 张挂件。选小羊年景可以跳过三视图。","start":5.9,"end":9.7}],"gif":"agent-install.gif","mp4":"agent-install.mp4","poster":"agent-install.webp","captions":"agent-install.vtt","gifBytes":387539,"mp4Bytes":295659,"section":0,"label":"发送，确认安装","hint":"确认输入框里有完整的 GitHub 地址和安装要求，再点发送箭头。","detail":"这一次只发文字。等 Agent 确认安装成功，按提示刷新或新开对话。已经装好就直接开始做三视图。","key":"install","chapterNumber":1},{"id":"views","title":"选画风，附上照片并粘贴三视图指令","short":"角色三视图","duration":18.95,"steps":[{"title":"打开首页的「手绘」","text":"在第 02 步选一种画风，这里先看手绘版。","start":0,"end":2.8},{"title":"点「3D 搪胶」比较两种画风","text":"看左边的正面、侧面和背面，右边是对应的指令。","start":2.8,"end":5.2},{"title":"选定画风，这次用「默认手绘」","text":"想要玩偶质感，可以留在 3D 搪胶版。","start":5.2,"end":7.6},{"title":"复制手绘三视图指令","text":"看到「已复制」，回到刚才的 Agent 对话。","start":7.6,"end":10.85},{"title":"在 Agent 里附上照片或正面角色图","text":"点输入框旁的加号，选择清晰照片。也可以把图片拖进对话。","start":10.85,"end":14.1},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":14.1,"end":18.95}],"gif":"views.gif","mp4":"views.mp4","poster":"views.webp","captions":"views.vtt","gifBytes":2135643,"mp4Bytes":1656588,"section":1,"label":"附照片，粘贴指令","hint":"选好画风，点「复制三视图指令」。回到 Agent，点「＋」附上照片，再粘贴整段指令。","detail":"演示用手绘版。想要玩偶质感，选「3D 搪胶」后再复制。已有三视图可以直接选款。","key":"views","chapterNumber":0},{"id":"agent-views","title":"发送指令，检查并保存三视图","short":"角色三视图","duration":11,"steps":[{"title":"核对图片和刚粘贴的指令","text":"照片和三视图指令在同一条消息里。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"保存三视图","text":"确认三张是同一角色，后面做红包时再把这张图附上。","start":7.2,"end":11}],"gif":"agent-views.gif","mp4":"agent-views.mp4","poster":"agent-views.webp","captions":"agent-views.vtt","gifBytes":2700108,"mp4Bytes":1152107,"section":1,"label":"发送，保存三视图","hint":"看到照片缩略图和三视图指令在同一条消息里，再点发送。","detail":"检查正面、正侧面和背面的比例、服装与配色。保存这张图，做红包时还要一起附上。","key":"views","chapterNumber":1},{"id":"still","title":"选静态图，附上三视图并粘贴提示词","short":"静态图","duration":17.05,"steps":[{"title":"先切换到「静态图」","text":"要做静态红包，先点首页模板上方的「静态图」。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"still.gif","mp4":"still.mp4","poster":"still.webp","captions":"still.vtt","gifBytes":1839165,"mp4Bytes":1425169,"section":2,"label":"选款，附图粘贴","hint":"选「静态图」，点开 A01 的画面，再点「复制提示词」。回到 Agent 附上三视图，粘贴指令。","detail":"先选好格式，再复制对应的整套指令。这里要附上一步生成的三视图。","key":"still","chapterNumber":0},{"id":"agent-still","title":"发送静态图指令，保存三份素材","short":"静态红包","duration":11,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"保存三份静态素材","text":"无字主封面、气泡挂件和封面挂件。放进工作区检查开合。","start":7.2,"end":11}],"gif":"agent-still.gif","mp4":"agent-still.mp4","poster":"agent-still.webp","captions":"agent-still.vtt","gifBytes":2242012,"mp4Bytes":1403439,"section":2,"label":"发送，保存素材","hint":"核对三视图和指令，点发送。等 Agent 生成主封面和两张挂件。","detail":"分别保存主封面 JPG、气泡挂件 PNG 和封面挂件 PNG。带黄色「开」字的整张效果图用来预览。","key":"still","chapterNumber":1},{"id":"gif","title":"选 GIF 红包，附图并粘贴提示词","short":"GIF 红包","duration":17.05,"steps":[{"title":"先切换到「GIF 红包」","text":"想要循环播放的效果，先切到 GIF 红包。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"gif.gif","mp4":"gif.mp4","poster":"gif.webp","captions":"gif.vtt","gifBytes":1849026,"mp4Bytes":1499903,"section":3,"label":"选 GIF，附图粘贴","hint":"选「GIF 红包」，点开 A01 的画面并复制提示词。切到 Agent，附上三视图并粘贴指令。","detail":"已有无字主画可以一起附上。直接下载网页示例会保留阿真的角色。","key":"gif","chapterNumber":0},{"id":"agent-gif","title":"发送动效指令，检查 GIF 首尾循环","short":"GIF 红包","duration":11.45,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"看动作是否连贯","text":"确认小羊和人物没有变形。带框 GIF 用来分享。","start":7.2,"end":11.45}],"gif":"agent-gif.gif","mp4":"agent-gif.mp4","poster":"agent-gif.webp","captions":"agent-gif.vtt","gifBytes":2498078,"mp4Bytes":1771888,"section":3,"label":"发送，检查循环","hint":"确认同一条消息里有参考图和动作要求，再发送。","detail":"先看静态画面，再看小羊闻花的循环。检查首尾有没有跳帧，角色有没有变形。","key":"gif","chapterNumber":1},{"id":"makegif","title":"让自己的静图动起来，导出 GIF 与微信动态素材","short":"静图转 GIF","duration":25.95,"steps":[{"title":"点右侧的「预览与导出 GIF」","text":"添加静态主封面和两张挂件后，在「微信效果预览」里打开它。","start":0,"end":2.8},{"title":"确认在「GIF 预览」页签","text":"在这里预览和下载动图。要跟 Agent 说明动作，切到「提示词」。","start":2.8,"end":5.4},{"title":"先看整套效果，再点「无字主画」","text":"左侧展示 2 秒循环，可以在两种预览之间切换。","start":5.4,"end":8.5},{"title":"点「下载无字主画 GIF」","text":"下载纯画面，用于保存或继续编辑。","start":8.5,"end":11.55},{"title":"点回「整套效果」","text":"看红包、聊天气泡和装饰一起动起来的样子。","start":11.55,"end":13.95},{"title":"点「下载整套预览 GIF」","text":"这张带按钮的动图适合分享给朋友。","start":13.95,"end":17},{"title":"提交到微信，切到「微信素材包」","text":"这里可以单独下载主封面、封面挂件和气泡挂件。","start":17,"end":19.4},{"title":"需要提交时，点「制作微信动态素材包」","text":"等浏览器处理完成，再保存 ZIP。处理速度取决于设备。","start":19.4,"end":22.35},{"title":"只解压最外层的 ZIP","text":"主封面、封面挂件和气泡挂件分开提交。里面的序列帧 ZIP 保持压缩。","start":22.35,"end":25.95}],"gif":"makegif.gif","mp4":"makegif.mp4","poster":"makegif.webp","captions":"makegif.vtt","gifBytes":2550714,"videoBytes":1377200,"section":3,"label":"静图做 GIF","hint":"导入静图和挂件后，点「预览与导出 GIF」。手机先展开「微信效果预览」。","detail":"在「GIF 预览」切换整套效果和无字主画。要提交时，切到「微信素材包」，点「制作微信动态素材包」。只解压最外层。","key":"","chapterNumber":2},{"id":"gifedit","title":"把 GIF 主画转成可提交的动态素材","short":"GIF 转换","duration":19.8,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的GIF 主画后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选没有微信按钮的 GIF 主画，带框的整套预览只用来展示。","start":2.8,"end":5.4},{"title":"点「预览片段」检查动作","text":"看人物、挂件和红包边缘是否自然，再决定保留哪一段。","start":5.4,"end":8.8},{"title":"选要导出的格式","text":"这里用 MP4。需要序列帧时，在「格式」里选 PNG 序列 ZIP。","start":8.8,"end":11.75},{"title":"点「确认裁剪并使用」","text":"页面会把选好的片段放进右侧的红包预览。","start":11.75,"end":14.15},{"title":"点下方「下载 MP4」","text":"原来的 GIF 可以留着分享，转换后的文件用作动态主封面。","start":14.15,"end":17},{"title":"核对导出的动态主封面","text":"这次得到一段 2 秒的 MP4。提交时再配上对应挂件。","start":17,"end":19.8}],"gif":"gifedit.gif","mp4":"gifedit.mp4","poster":"gifedit.webp","captions":"gifedit.vtt","gifBytes":1923565,"videoBytes":1432463,"section":3,"label":"把 GIF 转成上传文件","hint":"已有无字 GIF 主画，可以直接从工作区导入。","detail":"预览后选 MP4 或 PNG 序列，确认裁剪后保存。请保留内层的 PNG 序列 ZIP。","key":"","chapterNumber":3},{"id":"video","title":"选视频红包，附图并粘贴提示词","short":"视频红包","duration":17.05,"steps":[{"title":"先切换到「视频红包」","text":"想做视频，先点「视频红包」。生成视频会消耗自己的模型额度。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"video.gif","mp4":"video.mp4","poster":"video.webp","captions":"video.vtt","gifBytes":1837523,"mp4Bytes":1425654,"section":4,"label":"选视频，附图粘贴","hint":"选「视频红包」，点开 A01 的画面并复制提示词。回到 Agent，附上三视图并粘贴指令。","detail":"先确认 Agent 可以生成视频，也有足够额度。如需声音，把要求写在同一条消息里。","key":"video","chapterNumber":0},{"id":"agent-video","title":"核对视频要求，发送并查看效果","short":"视频红包","duration":11.45,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"先确认 Agent 可以生成视频，再检查所需额度。","start":4.75,"end":7.2},{"title":"看视频里的动作和声音","text":"播放时注意「开」字圆钮的位置。上传时用无字主画。","start":7.2,"end":11.45}],"gif":"agent-video.gif","mp4":"agent-video.mp4","poster":"agent-video.webp","captions":"agent-video.vtt","gifBytes":2598481,"mp4Bytes":1801234,"section":4,"label":"发送，检查视频","hint":"确认动作、时长和声音要求再发送。这里用 3 秒视频示范。","detail":"先定好无字主画，再制作视频。预览时黄色「开」字按钮保持固定。练习用已有示例，不消耗额度。","key":"video","chapterNumber":1},{"id":"videoedit","title":"截取视频片段，保留声音并导出","short":"视频编辑","duration":25.05,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的主封面视频后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选择有声 MP4 主画，不要选带「开」字的演示视频。","start":2.8,"end":5.4},{"title":"先拖「起点」滑杆","text":"选想从哪里开始。这里从第 9 帧开始，约 0.38 秒。","start":5.4,"end":7.8},{"title":"再调「时长」","text":"这里保留 2 秒，共 48 帧。按自己需要调整即可。","start":7.8,"end":10.2},{"title":"勾选「导出保留原声」","text":"不想带声音，就取消勾选。原片有声音时才会出现这个选项。","start":10.2,"end":13.3},{"title":"点「预览片段」看一遍","text":"先看动作和起止位置，确认没有截掉重要画面。","start":13.3,"end":16.8},{"title":"确认格式是 MP4，再确认裁剪","text":"确认后，工作区会按选定的片段更新。","start":16.8,"end":19.2},{"title":"点下方「下载 MP4」","text":"这里先保存视频主封面。配齐两张挂件后，可以用「整套导出」。","start":19.2,"end":22.3},{"title":"核对导出时长与声音","text":"这份 MP4 是 2 秒的有声主封面。请用播放器打开听一遍。","start":22.3,"end":25.05}],"gif":"videoedit.gif","mp4":"videoedit.mp4","poster":"videoedit.webp","captions":"videoedit.vtt","gifBytes":3195539,"videoBytes":2282421,"section":4,"label":"剪片段，保留原声","hint":"工作区导入视频，拖动「起点」和「时长」后点「预览片段」。","detail":"有音轨时才可保留原声。按「确认裁剪并使用」后下载 MP4，再看一次实际时长和声音。","key":"","chapterNumber":2},{"id":"agent-edit","title":"把要改的主画和修改要求一起发出","short":"修改主画","duration":17.8,"steps":[{"title":"在 Agent 里附上要修改的主画","text":"用原图或刚才的版本，让 Agent 知道要修改哪一张。","start":0,"end":3.25},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":3.25,"end":8.1},{"title":"说清保留什么、只改哪里","text":"这里要求恢复完整取景，保留角色、动作、颜色和挂件。","start":8.1,"end":11.55},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":11.55,"end":14},{"title":"核对改动前后的取景","text":"看两侧窗格和花枝是否露出。想精确微调，可以在工作区重新裁剪。","start":14,"end":17.8}],"gif":"agent-edit.gif","mp4":"agent-edit.mp4","poster":"agent-edit.webp","captions":"agent-edit.vtt","gifBytes":635904,"mp4Bytes":450922,"section":5,"label":"跟 Agent 说怎么改","hint":"发回要改的那张图，说明想保留什么、只改哪里。","detail":"示范把略放大的主画恢复到完整构图。换成自己的要求后，再核对主体、四肢和挂件的衔接。","key":"edit","chapterNumber":0},{"id":"crop","title":"导入主封面，调整裁剪与重新取景","short":"主封面裁剪","duration":23.2,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的图片后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选 Agent 给的主封面。这里用 957 × 1278 的 JPG 示范。","start":2.8,"end":5.4},{"title":"拖动「缩放」滑杆","text":"这里从 100% 调至 108%，同时看左边的人物有没有出框。","start":5.4,"end":8.2},{"title":"按住左边的图片，拖动取景","text":"避开上方文字区和下方按钮，把人物放在中间。","start":8.2,"end":10.8},{"title":"点「确认裁剪并使用」","text":"右边的微信预览会用调整后的画面。","start":10.8,"end":13.2},{"title":"想改取景，点「重新裁剪」","text":"保留原图，可以随时回到裁剪窗口。","start":13.2,"end":15.6},{"title":"把缩放滑杆拉回 100%","text":"这张原图的比例已经合适，恢复全图正好。","start":15.6,"end":18},{"title":"再点「确认裁剪并使用」","text":"预览更新后，再去添加两张挂件。","start":18,"end":20.4},{"title":"看下方的尺寸与体积提示","text":"这次的主封面已合格。以后更换主图，也在这里检查。","start":20.4,"end":23.2}],"gif":"crop.gif","mp4":"crop.mp4","poster":"crop.webp","captions":"crop.vtt","gifBytes":3531045,"videoBytes":2513414,"section":5,"label":"重新裁剪主画","hint":"点「做自己的红包」，在工作区点「点击导入主封面」。","detail":"调整缩放和位置，点「确认裁剪并使用」。不满意可以重新裁剪，导出时采用确认后的取景。","key":"","chapterNumber":1},{"id":"charms","title":"分别上传气泡挂件和封面挂件","short":"添加挂件","duration":17.8,"steps":[{"title":"点「气泡挂件」右边的「＋ 上传」","text":"手机先展开「上传素材」。气泡挂件用 480 × 384 的透明 PNG。","start":0,"end":2.8},{"title":"看清上下边缘，再确认裁剪","text":"中间要留空，避免遮住聊天气泡里的文字。","start":2.8,"end":5.2},{"title":"接着上传「封面挂件」","text":"选择 1053 × 1746 的透明 PNG，用在大红包上。","start":5.2,"end":7.6},{"title":"检查位置后，点「确认裁剪并使用」","text":"保留透明背景，让图案与主封面的边缘衔接。","start":7.6,"end":10.2},{"title":"点右上方的「对话」","text":"看聊天里小红包的上下装饰，有没有碰到文字。","start":10.2,"end":12.6},{"title":"再切换到「拆红包」","text":"大红包使用另一张挂件。对照两个场景检查是否配套。","start":12.6,"end":15},{"title":"确认「显示挂件」已勾选","text":"手机点底部「微信效果预览」展开，检查图案是否盖住脸或「开」字。","start":15,"end":17.8}],"gif":"charms.gif","mp4":"charms.mp4","poster":"charms.webp","captions":"charms.vtt","gifBytes":1760123,"videoBytes":1445054,"section":5,"label":"分别装上两个挂件","hint":"分别上传「气泡挂件」和「封面挂件」。手机上先展开「上传素材」。","detail":"检查小红包，再切到「拆红包」看大挂件。手机上展开「微信效果预览」后点放大图标，就能试开合。留意重复道具和空圈。","key":"","chapterNumber":2},{"id":"export","title":"检查红包开合，导出整套素材","short":"预览与导出","duration":25.75,"steps":[{"title":"试着改一句祝福语","text":"在右下角输入「新岁开门见喜」。祝福语、昵称只影响模拟预览。","start":0,"end":3.15},{"title":"点预览下方的放大图标","text":"电脑在右侧查看。手机先展开底部的「微信效果预览」。","start":3.15,"end":5.55},{"title":"点黄色「开」字，查看领取详情","text":"留意打开后露出的画面是否完整，按钮本身不用画进主图。","start":5.55,"end":8.5},{"title":"点下方「收回红包」","text":"先看领取详情，确认露出的画面完整，再收回红包。","start":8.5,"end":11.55},{"title":"点右上角的「×」关闭放大预览","text":"回到工作区，继续检查素材。","start":11.55,"end":13.95},{"title":"点右上角「整套导出」","text":"先看生成的清单，核对各项素材。","start":13.95,"end":16.6},{"title":"核对「确认导出清单」","text":"检查主封面和两张挂件是否合格。缺少文件时，点「返回编辑」。","start":16.6,"end":19.65},{"title":"点「确认导出」，保存 ZIP","text":"清单里标明「本次不导出」的选填项目，不会附在压缩包里。","start":19.65,"end":22.45},{"title":"解压下载的 ZIP，核对三份文件","text":"这套静态素材包含 1 张主封面、1 张气泡挂件和 1 张封面挂件。","start":22.45,"end":25.75}],"gif":"export.gif","mp4":"export.mp4","poster":"export.webp","captions":"export.vtt","gifBytes":2919495,"videoBytes":1797637,"section":5,"label":"改祝福，整套导出","hint":"改好祝福语，放大预览，点「开」和「收回红包」。再点「整套导出」。","detail":"核对主封面和两种挂件，点「确认导出」，解开最外层 ZIP。想再改点「返回编辑」。黄色圆钮仅用于预览。","key":"","chapterNumber":3},{"id":"examples","title":"下载示例，复制多款红包的整套指令","short":"下载与多选","duration":33.55,"steps":[{"title":"想先看成品，选一款红包","text":"点 A01 右上角的「选择」。下面的下载按钮会保存示例角色的成品。","start":0,"end":2.8},{"title":"先看这款红包的三种提示词","text":"点选静态图、GIF 或视频，可以单独复制或下载对应提示词。","start":2.8,"end":5.6},{"title":"点左下角的「继续选款」","text":"关闭这个面板，保留选中的 A01。想拿到示例素材，请看底部下载按钮。","start":5.6,"end":8.25},{"title":"点底部「GIF」保存完整演示","text":"得到带微信界面和「开」字的循环动图，用来分享效果。","start":8.25,"end":11.2},{"title":"点「静图」下载素材包","text":"解压后是主封面和两张透明挂件。","start":11.2,"end":13.6},{"title":"点「视频」下载有声主画","text":"这里下载的是主封面 MP4，配套挂件可以从静图包中取。","start":13.6,"end":16.4},{"title":"想编辑这一款，可以点「去制作」","text":"想同时做几款，留在本页，继续选下一张。","start":16.4,"end":19.3},{"title":"再点 A02 右上角的「选择」","text":"这次同时选中 A01 和 A02。","start":19.3,"end":22.1},{"title":"点右下角的「使用所选」","text":"按钮上的数字 2 表示已经选中两款红包。","start":22.1,"end":25.1},{"title":"检查勾选的红包类型","text":"这里示范两款都做成 GIF。想同时生成静态图，也可以一起勾选。","start":25.1,"end":28.05},{"title":"点「复制整套指令」","text":"一次复制两款红包的提示词。","start":28.05,"end":30.55},{"title":"切回同一个 Agent，附上三视图","text":"粘贴整套指令，确认附件是自己的三视图，再一起发送。","start":30.55,"end":33.55}],"gif":"examples.gif","mp4":"examples.mp4","poster":"examples.webp","captions":"examples.vtt","gifBytes":3888110,"videoBytes":2993939,"section":5,"label":"下载示例与多选","hint":"一款可直接点「选择」。想多选，点「继续选款」，勾好后点「使用所选」。","detail":"下载静图、GIF 或视频会保留示例角色。想换成自己的角色，请选好格式，复制整套指令，和三视图一起发给 Agent。","key":"","chapterNumber":4}],"prompts":{"install":"请从 GitHub 仓库 https://github.com/irenerachel/wechat-red-packet-skill 的 main 分支安装「红包小帮手」。先检查 SKILL.md 和脚本，确认安全后再将完整项目安装到当前 Agent 的个人 Skill 目录，文件夹命名为 wechat-red-packet。若已安装，请先备份并保留个人作品、设置和自定义内容。核对实际安装的版本、款式数量、三类提示词和配套挂件，告诉我如何启动。","views":"$wechat-red-packet 请使用「红包小帮手」生成三视图，完成后等我确认，再使用红包模板。\n\n请把我上传的一张清晰照片或角色参考图，画成一张可反复用于插画创作的个人卡通 IP 三视图。用温暖细腻的手绘绘本风，约三头身，轮廓圆润，神态自然亲切，眼睛有细小的柔光。以纤细的彩色线稿勾勒，用透明水彩叠色和轻柔的彩铅笔触表现体积与材质，保留一点纸张颗粒。提炼照片中最容易认出本人的脸型、五官、发型、穿着和配色，看不到的部分用简洁且前后一致的方式补全。\n\n16:9 横幅，干净的暖白纸面。从左到右画同一个人的正面、严格朝左的 90° 侧面、正背面。三幅都是全身自然站姿，双臂放松，双脚落地，头顶与脚底对齐，视角平视，无透视夸张。转身时保持头身比例、衣物结构、五官位置与所有细节一致，头发和衣物互不穿插，手脚数量正确，轮廓完整，三个人像之间留出均匀的空白。\n\n只在各自脚下居中排一行小字，依次写「正面」「侧面」「背面」，字体和字号一致。画面只保留这三个视角，不添加场景、生肖动物、手持道具、边框、标志或水印。","still":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付静态图。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【静态图】\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n","gif":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付GIF 红包。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款先完成并核对静态主画和挂件，再以该款为基础制作所选动效。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【GIF 红包】\n先根据以下场景绘制主画和挂件。\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n\n请把我上传的「A01 开门见喜」静态图做成一段 2 秒的无缝循环 GIF，锁定原画幅、机位与构图，保持原图中的角色、姿态、比例、配色和画风。描金窗格与透光花瓣，梅心呈暖蜜色。\n\n主画动作\n一阵穿窗风把几片红梅从左窗沿送到手中的花枝，花瓣途中轻轻翻面，在小羊鼻尖前收住。动作先轻后重，再缓缓回到起始状态。让光线、投影和接触点同步变化。\n\n如另有透明封面挂件，请在原尺寸与透明通道上独立制作同周期的动效。喜鹊以踩枝的脚爪为轴探头，右下花枝轻颤，零落的花瓣顺着探头的节奏飘向画外。让动作沿原来的接点传到画面外，保持人物、文字区、红弧和圆形开关周围的留白。没有挂件图时只动主画。系统的黄色「开」钮只在预览时叠加，始终固定位置、大小和方向，导出时隐藏。\n\n以 24 fps 做 48 帧母版，结尾自然接回首帧，不重复定格。避免全画面推拉、整体漂移、突然闪白、肢体增减或变形。不要添加文字、按钮、头像、水印或新角色。另导出 2 秒循环 GIF，等比缩放，优先保留小动作与透明轮廓，文件小于 5 MB。\n","video":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付视频红包。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款先完成并核对静态主画和挂件，再以该款为基础制作所选动效。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【视频红包 · 微动态】\n先根据以下场景绘制主画和挂件。\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n\n以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和赭红窗棂的哑光纹理、枝头描金和透进来的斜阳。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，右侧主角蹲稳，指尖把红梅递近一点。左边小羊轻轻仰鼻嗅花，鼻尖刚碰花蕊便眯起眼，枝梢被顶得轻颤。\n1.8 至 3 秒，主角忍笑停手，小羊把鼻子缩回一点，枝条弹回。沿窗光飘过的一瓣红梅落在脚边，两扇窗不动。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。\n","edit":"请保留 A01 的角色、动作、挂件位置和颜色。只把略微放大的主封面恢复到完整取景，让两边窗格和底部花枝都露出来。上方继续留给头像和祝福语，主画里不要画黄色「开」字按钮。请给我修改前后对比，再单独导出改好的主封面。"}});
+})({"chapters":[["安装 Skill","首次使用，把安装指令发给能生成图片的 Agent。"],["角色三视图","用一张清晰正面照或角色图，先把形象定下来。"],["静态红包","先用 A01 学会选款，后面可以换成任意款式。"],["GIF 红包","可以让 Agent 做动作，也可以用工作区让静图动起来。"],["视频红包","先确认视频模型和额度，再做动作、时长与声音。"],["修改与导出","从一句修改要求，到裁剪、挂件和整套导出。"]],"items":[{"id":"install","title":"从网页复制安装指令，粘贴到 Agent 输入框","short":"安装 Skill","duration":8.1,"steps":[{"title":"在网页上点「复制安装指令」","text":"看到「已复制」后，打开能生图的 Agent，推荐 Codex。","start":0,"end":3.25},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":3.25,"end":8.1}],"gif":"install.gif","mp4":"install.mp4","poster":"install.webp","captions":"install.vtt","gifBytes":1233682,"mp4Bytes":888965,"section":0,"label":"复制，粘贴到 Agent","hint":"在首页点「复制安装指令」，切到能生图的 Agent，点输入框粘贴。","detail":"强烈推荐 Codex，也可用支持生图和安装 Skill 的 Antigravity。Mac 按 Command + V，Windows 按 Ctrl + V，手机长按输入框选「粘贴」。","key":"install","chapterNumber":0},{"id":"agent-install","title":"核对指令，发送并查看安装结果","short":"安装 Skill","duration":9.7,"steps":[{"title":"整条安装指令已经粘贴好了","text":"看清仓库名 wechat-red-packet-skill，这一步只发文字。","start":0,"end":3.45},{"title":"点输入框右下角的发送箭头","text":"Agent 会从 GitHub 读取项目并安装。等待它确认结果。","start":3.45,"end":5.9},{"title":"看 Agent 回复，确认已安装","text":"核对 144 款模板、432 条提示词和 288 张挂件。选小羊年景可以跳过三视图。","start":5.9,"end":9.7}],"gif":"agent-install.gif","mp4":"agent-install.mp4","poster":"agent-install.webp","captions":"agent-install.vtt","gifBytes":394502,"mp4Bytes":297904,"section":0,"label":"发送，确认安装","hint":"确认输入框里有完整的 GitHub 地址和安装要求，再点发送箭头。","detail":"这一次只发文字。等 Agent 确认安装成功，按提示刷新或新开对话。已经装好就直接开始做三视图。","key":"install","chapterNumber":1},{"id":"views","title":"选画风，附上照片并粘贴三视图指令","short":"角色三视图","duration":18.95,"steps":[{"title":"打开首页的「手绘」","text":"在第 02 步选一种画风，这里先看手绘版。","start":0,"end":2.8},{"title":"点「3D 搪胶」比较两种画风","text":"看左边的正面、侧面和背面，右边是对应的指令。","start":2.8,"end":5.2},{"title":"选定画风，这次用「默认手绘」","text":"想要玩偶质感，可以留在 3D 搪胶版。","start":5.2,"end":7.6},{"title":"复制手绘三视图指令","text":"看到「已复制」，回到刚才的 Agent 对话。","start":7.6,"end":10.85},{"title":"在 Agent 里附上照片或正面角色图","text":"点输入框旁的加号，选择清晰照片。也可以把图片拖进对话。","start":10.85,"end":14.1},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":14.1,"end":18.95}],"gif":"views.gif","mp4":"views.mp4","poster":"views.webp","captions":"views.vtt","gifBytes":2135643,"mp4Bytes":1656588,"section":1,"label":"附照片，粘贴指令","hint":"选好画风，点「复制三视图指令」。回到 Agent，点「＋」附上照片，再粘贴整段指令。","detail":"演示用手绘版。想要玩偶质感，选「3D 搪胶」后再复制。已有三视图可以直接选款。","key":"views","chapterNumber":0},{"id":"agent-views","title":"发送指令，检查并保存三视图","short":"角色三视图","duration":11,"steps":[{"title":"核对图片和刚粘贴的指令","text":"照片和三视图指令在同一条消息里。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"保存三视图","text":"确认三张是同一角色，后面做红包时再把这张图附上。","start":7.2,"end":11}],"gif":"agent-views.gif","mp4":"agent-views.mp4","poster":"agent-views.webp","captions":"agent-views.vtt","gifBytes":2700108,"mp4Bytes":1152107,"section":1,"label":"发送，保存三视图","hint":"看到照片缩略图和三视图指令在同一条消息里，再点发送。","detail":"检查正面、正侧面和背面的比例、服装与配色。保存这张图，做红包时还要一起附上。","key":"views","chapterNumber":1},{"id":"still","title":"选静态图，附上三视图并粘贴提示词","short":"静态图","duration":17.05,"steps":[{"title":"先切换到「静态图」","text":"要做静态红包，先点首页模板上方的「静态图」。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"still.gif","mp4":"still.mp4","poster":"still.webp","captions":"still.vtt","gifBytes":1823789,"mp4Bytes":1426002,"section":2,"label":"选款，附图粘贴","hint":"选「静态图」，点开 A01 的画面，再点「复制提示词」。回到 Agent 附上三视图，粘贴指令。","detail":"先选好格式，再复制对应的整套指令。这里要附上一步生成的三视图。","key":"still","chapterNumber":0},{"id":"agent-still","title":"发送静态图指令，保存三份素材","short":"静态红包","duration":11,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"保存三份静态素材","text":"无字主封面、气泡挂件和封面挂件。放进工作区检查开合。","start":7.2,"end":11}],"gif":"agent-still.gif","mp4":"agent-still.mp4","poster":"agent-still.webp","captions":"agent-still.vtt","gifBytes":2242012,"mp4Bytes":1403439,"section":2,"label":"发送，保存素材","hint":"核对三视图和指令，点发送。等 Agent 生成主封面和两张挂件。","detail":"分别保存主封面 JPG、气泡挂件 PNG 和封面挂件 PNG。带黄色「开」字的整张效果图用来预览。","key":"still","chapterNumber":1},{"id":"gif","title":"选 GIF 红包，附图并粘贴提示词","short":"GIF 红包","duration":17.05,"steps":[{"title":"先切换到「GIF 红包」","text":"想要循环播放的效果，先切到 GIF 红包。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"gif.gif","mp4":"gif.mp4","poster":"gif.webp","captions":"gif.vtt","gifBytes":1876415,"mp4Bytes":1499430,"section":3,"label":"选 GIF，附图粘贴","hint":"选「GIF 红包」，点开 A01 的画面并复制提示词。切到 Agent，附上三视图并粘贴指令。","detail":"已有无字主画可以一起附上。直接下载网页示例会保留阿真的角色。","key":"gif","chapterNumber":0},{"id":"agent-gif","title":"发送动效指令，检查 GIF 首尾循环","short":"GIF 红包","duration":11.45,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":4.75,"end":7.2},{"title":"看动作是否连贯","text":"确认小羊和人物没有变形。带框 GIF 用来分享。","start":7.2,"end":11.45}],"gif":"agent-gif.gif","mp4":"agent-gif.mp4","poster":"agent-gif.webp","captions":"agent-gif.vtt","gifBytes":2498078,"mp4Bytes":1771888,"section":3,"label":"发送，检查循环","hint":"确认同一条消息里有参考图和动作要求，再发送。","detail":"先看静态画面，再看小羊闻花的循环。检查首尾有没有跳帧，角色有没有变形。","key":"gif","chapterNumber":1},{"id":"makegif","title":"静图做分享 GIF 和微信素材包","short":"静图转 GIF","duration":25.95,"steps":[{"title":"点预览下的「制作分享动图」","text":"先在左侧选「主封面」。生成的 GIF 仅供分享。","start":0,"end":2.8},{"title":"确认在「GIF 预览」页签","text":"这里的 GIF 仅供分享。要上传到微信，请切到「微信素材包」。","start":2.8,"end":5.4},{"title":"先看整套效果，再点「无字主画」","text":"左侧展示 2 秒循环，可以在两种预览之间切换。","start":5.4,"end":8.5},{"title":"点「下载无字主画 GIF」","text":"保存单独的画面，适合分享或继续编辑。","start":8.5,"end":11.55},{"title":"点回「整套效果」","text":"看红包、聊天气泡和装饰一起动起来的样子。","start":11.55,"end":13.95},{"title":"点「下载整套预览 GIF」","text":"这张带按钮的动图适合分享给朋友。","start":13.95,"end":17},{"title":"提交到微信，切到「微信素材包」","text":"这里可以单独下载主封面、封面挂件和气泡挂件。","start":17,"end":19.4},{"title":"需要提交时，点「制作微信动态素材包」","text":"等浏览器处理完成，再保存 ZIP。处理速度取决于设备。","start":19.4,"end":22.35},{"title":"只解压最外层的 ZIP","text":"主封面、封面挂件和气泡挂件分开提交。里面的序列帧 ZIP 保持压缩。","start":22.35,"end":25.95}],"gif":"makegif.gif","mp4":"makegif.mp4","poster":"makegif.webp","captions":"makegif.vtt","gifBytes":2645254,"videoBytes":1467017,"section":3,"label":"静图做 GIF","hint":"导入主图和挂件，选「主封面」，再点「制作分享动图」。手机先展开「微信效果预览」。","detail":"GIF 仅供分享。提交到微信时，切到「微信素材包」，点「制作微信动态素材包」。下载后只解压最外层 ZIP。","key":"","chapterNumber":2},{"id":"gifedit","title":"把 GIF 主画转成可提交的动态素材","short":"GIF 转换","duration":19.8,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的GIF 主画后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选没有微信按钮的 GIF 主画，带框的整套预览只用来展示。","start":2.8,"end":5.4},{"title":"点「预览片段」检查动作","text":"看人物、挂件和红包边缘是否自然，再决定保留哪一段。","start":5.4,"end":8.8},{"title":"选要导出的格式","text":"这里用 MP4。需要序列帧时，在「格式」里选 PNG 序列 ZIP。","start":8.8,"end":11.75},{"title":"点「确认裁剪并使用」","text":"页面会把选好的片段放进右侧的红包预览。","start":11.75,"end":14.15},{"title":"点预览下的「导出主封面 · MP4」","text":"保存转换后的动态主封面。原来的 GIF 可以留着分享。","start":14.15,"end":17},{"title":"核对导出的动态主封面","text":"这次得到 2 秒的 MP4。「另存主画 GIF」保留原动作，仅供分享。","start":17,"end":19.8}],"gif":"gifedit.gif","mp4":"gifedit.mp4","poster":"gifedit.webp","captions":"gifedit.vtt","gifBytes":2183799,"videoBytes":1528941,"section":3,"label":"把 GIF 转成上传文件","hint":"已有无字 GIF 主画，可以直接从工作区导入。","detail":"微信上传用 MP4 或 PNG 序列 ZIP。确认裁剪后在预览下导出主封面。「另存主画 GIF」沿用裁剪后的原动作，仅供分享。","key":"","chapterNumber":3},{"id":"video","title":"选视频红包，附图并粘贴提示词","short":"视频红包","duration":17.05,"steps":[{"title":"先切换到「视频红包」","text":"想做视频，先点「视频红包」。生成视频会消耗自己的模型额度。","start":0,"end":2.8},{"title":"直接点 A01「开门见喜」的画面","text":"点中间的插画，打开放大预览。右上角的「选择」留给多选。","start":2.8,"end":5.7},{"title":"点「复制提示词」","text":"看到「已复制」，回到刚才的 Agent 对话。","start":5.7,"end":8.95},{"title":"在 Agent 里附上上一步保存的三视图","text":"确认输入框里已经出现三视图的缩略图，别只发文字。","start":8.95,"end":12.2},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":12.2,"end":17.05}],"gif":"video.gif","mp4":"video.mp4","poster":"video.webp","captions":"video.vtt","gifBytes":1841941,"mp4Bytes":1426285,"section":4,"label":"选视频，附图粘贴","hint":"选「视频红包」，点开 A01 的画面并复制提示词。回到 Agent，附上三视图并粘贴指令。","detail":"先确认 Agent 可以生成视频，也有足够额度。如需声音，把要求写在同一条消息里。","key":"video","chapterNumber":0},{"id":"agent-video","title":"核对视频要求，发送并查看效果","short":"视频红包","duration":11.45,"steps":[{"title":"核对图片和刚粘贴的指令","text":"长指令可以上下滚动查看。确认格式、款号和附件无误。","start":0,"end":4.75},{"title":"点输入框右下角的发送箭头","text":"先确认 Agent 可以生成视频，再检查所需额度。","start":4.75,"end":7.2},{"title":"看视频里的动作和声音","text":"播放时注意「开」字圆钮的位置。上传时用无字主画。","start":7.2,"end":11.45}],"gif":"agent-video.gif","mp4":"agent-video.mp4","poster":"agent-video.webp","captions":"agent-video.vtt","gifBytes":2598481,"mp4Bytes":1801234,"section":4,"label":"发送，检查视频","hint":"确认动作、时长和声音要求再发送。这里用 3 秒视频示范。","detail":"先定好无字主画，再制作视频。预览时黄色「开」字按钮保持固定。练习用已有示例，不消耗额度。","key":"video","chapterNumber":1},{"id":"videoedit","title":"截取视频片段，保留声音并导出","short":"视频编辑","duration":25.05,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的主封面视频后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选择有声 MP4 主画，不要选带「开」字的演示视频。","start":2.8,"end":5.4},{"title":"先拖「起点」滑杆","text":"选想从哪里开始。这里从第 9 帧开始，约 0.38 秒。","start":5.4,"end":7.8},{"title":"再调「时长」","text":"这里保留 2 秒，共 48 帧。按自己需要调整即可。","start":7.8,"end":10.2},{"title":"勾选「导出保留原声」","text":"不想带声音，就取消勾选。原片有声音时才会出现这个选项。","start":10.2,"end":13.3},{"title":"点「预览片段」看一遍","text":"先看动作和起止位置，确认没有截掉重要画面。","start":13.3,"end":16.8},{"title":"确认格式是 MP4，再确认裁剪","text":"确认后，工作区会按选定的片段更新。","start":16.8,"end":19.2},{"title":"点预览下的「导出主封面 · MP4」","text":"先保存视频主封面。配齐两张挂件后，可以用「整套导出」。","start":19.2,"end":22.3},{"title":"核对导出时长与声音","text":"用播放器确认 MP4 有 2 秒原声。另存 GIF 会保留原动作，不带声音。","start":22.3,"end":25.05}],"gif":"videoedit.gif","mp4":"videoedit.mp4","poster":"videoedit.webp","captions":"videoedit.vtt","gifBytes":3424570,"videoBytes":2374684,"section":4,"label":"剪片段，保留原声","hint":"工作区导入视频，拖动「起点」和「时长」后点「预览片段」。","detail":"有原声时，可勾选「导出保留原声」。确认后，点「导出主封面 · MP4」并检查音轨。「另存主画 GIF」沿用裁剪后的原动作，不含声音，仅供分享。","key":"","chapterNumber":2},{"id":"agent-edit","title":"把要改的主画和修改要求一起发出","short":"修改主画","duration":17.8,"steps":[{"title":"在 Agent 里附上要修改的主画","text":"用原图或刚才的版本，让 Agent 知道要修改哪一张。","start":0,"end":3.25},{"title":"点 Agent 输入框，粘贴整段指令","text":"Mac 按 Command + V，Windows 按 Ctrl + V，手机长按选「粘贴」。","start":3.25,"end":8.1},{"title":"说清保留什么、只改哪里","text":"这里要求恢复完整取景，保留角色、动作、颜色和挂件。","start":8.1,"end":11.55},{"title":"点输入框右下角的发送箭头","text":"后面在同一个对话里继续，方便 Agent 沿用之前的形象。","start":11.55,"end":14},{"title":"核对改动前后的取景","text":"看两侧窗格和花枝是否露出。想精确微调，可以在工作区重新裁剪。","start":14,"end":17.8}],"gif":"agent-edit.gif","mp4":"agent-edit.mp4","poster":"agent-edit.webp","captions":"agent-edit.vtt","gifBytes":635904,"mp4Bytes":450922,"section":5,"label":"跟 Agent 说怎么改","hint":"发回要改的那张图，说明想保留什么、只改哪里。","detail":"示范把略放大的主画恢复到完整构图。换成自己的要求后，再核对主体、四肢和挂件的衔接。","key":"edit","chapterNumber":0},{"id":"crop","title":"导入主封面，调整裁剪与重新取景","short":"主封面裁剪","duration":23.2,"steps":[{"title":"点右上角「做自己的红包」","text":"拿到 Agent 做好的图片后，回到网页首页。","start":0,"end":2.8},{"title":"点画面中央的「点击导入主封面」","text":"选 Agent 给的主封面。这里用 957 × 1278 的 JPG 示范。","start":2.8,"end":5.4},{"title":"拖动「缩放」滑杆","text":"这里从 100% 调至 108%，同时看左边的人物有没有出框。","start":5.4,"end":8.2},{"title":"按住左边的图片，拖动取景","text":"避开上方文字区和下方按钮，把人物放在中间。","start":8.2,"end":10.8},{"title":"点「确认裁剪并使用」","text":"右边的微信预览会用调整后的画面。","start":10.8,"end":13.2},{"title":"想改取景，点「重新裁剪」","text":"保留原图，可以随时回到裁剪窗口。","start":13.2,"end":15.6},{"title":"把缩放滑杆拉回 100%","text":"这张原图的比例已经合适，恢复全图正好。","start":15.6,"end":18},{"title":"再点「确认裁剪并使用」","text":"看右侧预览，确认人物和小羊都在安全区域内。","start":18,"end":20.4},{"title":"点预览下的「导出主封面 · JPG」","text":"先检查尺寸和体积，保存的图片会保留刚确认的取景。","start":20.4,"end":23.2}],"gif":"crop.gif","mp4":"crop.mp4","poster":"crop.webp","captions":"crop.vtt","gifBytes":3461407,"videoBytes":2526191,"section":5,"label":"重新裁剪主画","hint":"点「做自己的红包」，在工作区点「点击导入主封面」。","detail":"调整取景后点「确认裁剪并使用」。想换位置，点「重新裁剪」。点预览下的「导出主封面 · JPG」保存。","key":"","chapterNumber":1},{"id":"charms","title":"分别上传气泡挂件和封面挂件","short":"添加挂件","duration":17.8,"steps":[{"title":"点「气泡挂件」右边的「＋ 上传」","text":"手机先展开「上传素材」。气泡挂件用 480 × 384 的透明 PNG。","start":0,"end":2.8},{"title":"看清上下边缘，再确认裁剪","text":"中间要留空，避免遮住聊天气泡里的文字。","start":2.8,"end":5.2},{"title":"接着上传「封面挂件」","text":"选择 1053 × 1746 的透明 PNG，用在大红包上。","start":5.2,"end":7.6},{"title":"检查位置后，点「确认裁剪并使用」","text":"保留透明背景，让图案与主封面的边缘衔接。","start":7.6,"end":10.2},{"title":"点右上方的「对话」","text":"看聊天里小红包的上下装饰，有没有碰到文字。","start":10.2,"end":12.6},{"title":"再切换到「拆红包」","text":"大红包使用另一张挂件。对照两个场景检查是否配套。","start":12.6,"end":15},{"title":"确认「显示挂件」已勾选","text":"手机点底部「微信效果预览」展开，检查图案是否盖住脸或「开」字。","start":15,"end":17.8}],"gif":"charms.gif","mp4":"charms.mp4","poster":"charms.webp","captions":"charms.vtt","gifBytes":1774234,"videoBytes":1436488,"section":5,"label":"分别装上两个挂件","hint":"分别上传「气泡挂件」和「封面挂件」。手机上先展开「上传素材」。","detail":"检查小红包，再切到「拆红包」看大挂件。手机上展开「微信效果预览」后点放大图标，就能试开合。留意重复道具和空圈。","key":"","chapterNumber":2},{"id":"export","title":"检查红包开合，导出整套素材","short":"预览与导出","duration":25.75,"steps":[{"title":"试着改一句祝福语","text":"在右下角输入「新岁开门见喜」。祝福语、昵称只影响模拟预览。","start":0,"end":3.15},{"title":"点预览下方的放大图标","text":"电脑在右侧查看。手机先展开底部的「微信效果预览」。","start":3.15,"end":5.55},{"title":"点黄色「开」字，查看领取详情","text":"留意打开后露出的画面是否完整，按钮本身不用画进主图。","start":5.55,"end":8.5},{"title":"点下方「收回红包」","text":"先看领取详情，确认露出的画面完整，再收回红包。","start":8.5,"end":11.55},{"title":"点右上角的「×」关闭放大预览","text":"回到工作区，继续检查素材。","start":11.55,"end":13.95},{"title":"点右上角「整套导出」","text":"先看生成的清单，核对各项素材。","start":13.95,"end":16.6},{"title":"核对「确认导出清单」","text":"检查主封面和两张挂件是否合格。缺少文件时，点「返回编辑」。","start":16.6,"end":19.65},{"title":"点「确认导出」，保存 ZIP","text":"清单里标明「本次不导出」的选填项目，不会附在压缩包里。","start":19.65,"end":22.45},{"title":"解压下载的 ZIP，核对三份文件","text":"这套静态素材包含 1 张主封面、1 张气泡挂件和 1 张封面挂件。","start":22.45,"end":25.75}],"gif":"export.gif","mp4":"export.mp4","poster":"export.webp","captions":"export.vtt","gifBytes":2607339,"videoBytes":1713583,"section":5,"label":"改祝福，整套导出","hint":"改好祝福语，放大预览，点「开」和「收回红包」。再点「整套导出」。","detail":"核对主封面和两种挂件，点「确认导出」，解开最外层 ZIP。想再改点「返回编辑」。黄色圆钮仅用于预览。","key":"","chapterNumber":3},{"id":"examples","title":"下载示例，复制多款红包的整套指令","short":"下载与多选","duration":33.55,"steps":[{"title":"想先看成品，选一款红包","text":"点 A01 右上角的「选择」。下面的下载按钮会保存示例角色的成品。","start":0,"end":2.8},{"title":"先看这款红包的三种提示词","text":"点选静态图、GIF 或视频，可以单独复制或下载对应提示词。","start":2.8,"end":5.6},{"title":"点左下角的「继续选款」","text":"关闭这个面板，保留选中的 A01。想拿到示例素材，请看底部下载按钮。","start":5.6,"end":8.25},{"title":"点底部「GIF」保存完整演示","text":"得到带微信界面和「开」字的循环动图，用来分享效果。","start":8.25,"end":11.2},{"title":"点「静图」下载素材包","text":"解压后是主封面和两张透明挂件。","start":11.2,"end":13.6},{"title":"点「视频」下载有声主画","text":"这里下载的是主封面 MP4，配套挂件可以从静图包中取。","start":13.6,"end":16.4},{"title":"想编辑这一款，可以点「去制作」","text":"想同时做几款，留在本页，继续选下一张。","start":16.4,"end":19.3},{"title":"再点 A02 右上角的「选择」","text":"这次同时选中 A01 和 A02。","start":19.3,"end":22.1},{"title":"点右下角的「使用所选」","text":"按钮上的数字 2 表示已经选中两款红包。","start":22.1,"end":25.1},{"title":"检查勾选的红包类型","text":"这里示范两款都做成 GIF。想同时生成静态图，也可以一起勾选。","start":25.1,"end":28.05},{"title":"点「复制整套指令」","text":"一次复制两款红包的提示词。","start":28.05,"end":30.55},{"title":"切回同一个 Agent，附上三视图","text":"粘贴整套指令，确认附件是自己的三视图，再一起发送。","start":30.55,"end":33.55}],"gif":"examples.gif","mp4":"examples.mp4","poster":"examples.webp","captions":"examples.vtt","gifBytes":3888110,"videoBytes":2993939,"section":5,"label":"下载示例与多选","hint":"一款可直接点「选择」。想多选，点「继续选款」，勾好后点「使用所选」。","detail":"下载静图、GIF 或视频会保留示例角色。想换成自己的角色，请选好格式，复制整套指令，和三视图一起发给 Agent。","key":"","chapterNumber":4}],"prompts":{"install":"请从 GitHub 仓库 https://github.com/irenerachel/wechat-red-packet-skill 的 main 分支安装「红包小帮手」。先检查 SKILL.md 和脚本，确认安全后再将完整项目安装到当前 Agent 的个人 Skill 目录，文件夹命名为 wechat-red-packet。若已安装，请先备份并保留个人作品、设置和自定义内容。核对实际安装的版本、款式数量、三类提示词和配套挂件，告诉我如何启动。","views":"$wechat-red-packet 请使用「红包小帮手」生成三视图，完成后等我确认，再使用红包模板。\n\n请把我上传的一张清晰照片或角色参考图，画成一张可反复用于插画创作的个人卡通 IP 三视图。用温暖细腻的手绘绘本风，约三头身，轮廓圆润，神态自然亲切，眼睛有细小的柔光。以纤细的彩色线稿勾勒，用透明水彩叠色和轻柔的彩铅笔触表现体积与材质，保留一点纸张颗粒。提炼照片中最容易认出本人的脸型、五官、发型、穿着和配色，看不到的部分用简洁且前后一致的方式补全。\n\n16:9 横幅，干净的暖白纸面。从左到右画同一个人的正面、严格朝左的 90° 侧面、正背面。三幅都是全身自然站姿，双臂放松，双脚落地，头顶与脚底对齐，视角平视，无透视夸张。转身时保持头身比例、衣物结构、五官位置与所有细节一致，头发和衣物互不穿插，手脚数量正确，轮廓完整，三个人像之间留出均匀的空白。\n\n只在各自脚下居中排一行小字，依次写「正面」「侧面」「背面」，字体和字号一致。画面只保留这三个视角，不添加场景、生肖动物、手持道具、边框、标志或水印。","still":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付静态图。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【静态图】\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n","gif":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付GIF 红包。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款先完成并核对静态主画和挂件，再以该款为基础制作所选动效。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【GIF 红包】\n先根据以下场景绘制主画和挂件。\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n\n请把我上传的「A01 开门见喜」静态图做成一段 2 秒的无缝循环 GIF，锁定原画幅、机位与构图，保持原图中的角色、姿态、比例、配色和画风。描金窗格与透光花瓣，梅心呈暖蜜色。\n\n主画动作\n一阵穿窗风把几片红梅从左窗沿送到手中的花枝，花瓣途中轻轻翻面，在小羊鼻尖前收住。动作先轻后重，再缓缓回到起始状态。让光线、投影和接触点同步变化。\n\n如另有透明封面挂件，请在原尺寸与透明通道上独立制作同周期的动效。喜鹊以踩枝的脚爪为轴探头，右下花枝轻颤，零落的花瓣顺着探头的节奏飘向画外。让动作沿原来的接点传到画面外，保持人物、文字区、红弧和圆形开关周围的留白。没有挂件图时只动主画。系统的黄色「开」钮只在预览时叠加，始终固定位置、大小和方向，导出时隐藏。\n\n以 24 fps 做 48 帧母版，结尾自然接回首帧，不重复定格。避免全画面推拉、整体漂移、突然闪白、肢体增减或变形。不要添加文字、按钮、头像、水印或新角色。另导出 2 秒循环 GIF，等比缩放，优先保留小动作与透明轮廓，文件小于 5 MB。\n","video":"$wechat-red-packet 请使用「红包小帮手」，按我确认的个人 IP 三视图制作以下 1 款微信红包，交付视频红包。人物以我提供的参考为准，保留每一款独立的构图、配色和挂件联动。每款先完成并核对静态主画和挂件，再以该款为基础制作所选动效。每款单独输出并检查人物、羊的四肢和微信界面安全区。开字金钮由微信提供，位置固定，不烘焙进图片或视频。\n\nA01 开门见喜 · 锦绣光影\n\n【视频红包 · 微动态】\n先根据以下场景绘制主画和挂件。\n请用我上传的个人 IP 参考图制作 2027 羊年微信红包「A01 开门见喜」，保留角色辨识度。先画平面主图和独立透明挂件，用离线 HTML Canvas 对位，单独导出以下四张图。\n\n主封面 JPG 957×1278，≤500 KB。暗红透光的纸面上，两扇描金窗格向左右打开。我上传的 IP 在画面下方蹲下递出一枝红梅，小羊踮脚去闻。整张画稿无文字。让窗外的春光斜斜透过两侧木雕花格，在地面留下几道虚实相间的暖光，角色脚下保留轻柔投影。左上方梅花只勾一线金，近处花瓣呈润泽的胭脂红，远处隐入绛红薄雾。窗格只在边缘出现，视线跟着花瓣落到手里的梅枝。中央 y208 至 604 留白，动作放在 y618 至 1044。\n\n封面挂件透明 PNG 1053×1746，≤300 KB。主图左上角对齐挂件画布的 (48,114)。单独画一只衔梅的喜鹊，羽尖泛靛蓝微光，落在左上沿探向画内。实测鸟爪、鸟喙和手中梅枝的坐标，让爪子踩实枝条，花瓣从喙边沿左侧飘到小羊鼻尖，右下窗枝再探出几枚花瓣。\n\n聊天取景样张 JPG 720×264，无字。从主画横向截取递梅的一幕，保留小羊和花枝。\n\n气泡挂件透明 PNG 480×384，≤300 KB。喜鹊移到气泡右上沿，爪下接窗枝，让一朵红梅和几片花瓣顺风飘出下沿。只画上 96 行、下 72 行，y96 至 311 全透明，中段只沿用主图上的线条和物件，不另行补画。\n\n叠图检查遮挡与断线。用「喜事来敲门」模拟祝福语，再用长句复查。微信上传主图和两张挂件，按样张取景。勿画微信头像、昵称、系统祝福语、按钮或腰封。\n\n以我上传的主画为首帧，生成 3 秒竖版视频（3:4 竖版，960×1280 像素，24 帧/秒）。固定机位，保持原画幅，不推拉、不移镜、不切镜。保留原画风、上方留白和赭红窗棂的哑光纹理、枝头描金和透进来的斜阳。躯干和脚下支撑点保持稳定，只让指定的动作轻轻发生。中央上方的头像和祝福区只保留原有背景。沿边装饰与主画相接的地方始终停在原位，底部正中留给系统按钮。\n\n前 1.8 秒，右侧主角蹲稳，指尖把红梅递近一点。左边小羊轻轻仰鼻嗅花，鼻尖刚碰花蕊便眯起眼，枝梢被顶得轻颤。\n1.8 至 3 秒，主角忍笑停手，小羊把鼻子缩回一点，枝条弹回。沿窗光飘过的一瓣红梅落在脚边，两扇窗不动。结尾让运动自然收住，衔接首帧。\n\n主角与小羊保持原来的脸、比例和相对位置，遵循原有遮挡，手指与羊蹄连接自然。人物只有两手两脚，小羊只有两只前蹄、两只后蹄，原本被遮住的部位保持遮挡。不增加角色或肢体，不添加金色圆钮、「开」字、头像、文字、挂件、微信界面或水印。仅保留与动作同步的轻柔拟音，音量克制，起落自然，不加配乐、人声或节拍。\n","edit":"请保留 A01 的角色、动作、挂件位置和颜色。只把略微放大的主封面恢复到完整取景，让两边窗格和底部花枝都露出来。上方继续留给头像和祝福语，主画里不要画黄色「开」字按钮。请给我修改前后对比，再单独导出改好的主封面。"}});
 </script></body></html>

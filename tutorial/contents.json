@@ -87,8 +87,8 @@
       "mp4": "agent-install.mp4",
       "poster": "agent-install.webp",
       "captions": "agent-install.vtt",
-      "gifBytes": 387539,
-      "mp4Bytes": 295659,
+      "gifBytes": 394502,
+      "mp4Bytes": 297904,
       "section": 0,
       "label": "发送，确认安装",
       "hint": "确认输入框里有完整的 GitHub 地址和安装要求，再点发送箭头。",
@@ -231,8 +231,8 @@
       "mp4": "still.mp4",
       "poster": "still.webp",
       "captions": "still.vtt",
-      "gifBytes": 1839165,
-      "mp4Bytes": 1425169,
+      "gifBytes": 1823789,
+      "mp4Bytes": 1426002,
       "section": 2,
       "label": "选款，附图粘贴",
       "hint": "选「静态图」，点开 A01 的画面，再点「复制提示词」。回到 Agent 附上三视图，粘贴指令。",
@@ -319,8 +319,8 @@
       "mp4": "gif.mp4",
       "poster": "gif.webp",
       "captions": "gif.vtt",
-      "gifBytes": 1849026,
-      "mp4Bytes": 1499903,
+      "gifBytes": 1876415,
+      "mp4Bytes": 1499430,
       "section": 3,
       "label": "选 GIF，附图粘贴",
       "hint": "选「GIF 红包」，点开 A01 的画面并复制提示词。切到 Agent，附上三视图并粘贴指令。",
@@ -368,19 +368,19 @@
     },
     {
       "id": "makegif",
-      "title": "让自己的静图动起来，导出 GIF 与微信动态素材",
+      "title": "静图做分享 GIF 和微信素材包",
       "short": "静图转 GIF",
       "duration": 25.95,
       "steps": [
         {
-          "title": "点右侧的「预览与导出 GIF」",
-          "text": "添加静态主封面和两张挂件后，在「微信效果预览」里打开它。",
+          "title": "点预览下的「制作分享动图」",
+          "text": "先在左侧选「主封面」。生成的 GIF 仅供分享。",
           "start": 0,
           "end": 2.8
         },
         {
           "title": "确认在「GIF 预览」页签",
-          "text": "在这里预览和下载动图。要跟 Agent 说明动作，切到「提示词」。",
+          "text": "这里的 GIF 仅供分享。要上传到微信，请切到「微信素材包」。",
           "start": 2.8,
           "end": 5.4
         },
@@ -392,7 +392,7 @@
         },
         {
           "title": "点「下载无字主画 GIF」",
-          "text": "下载纯画面，用于保存或继续编辑。",
+          "text": "保存单独的画面，适合分享或继续编辑。",
           "start": 8.5,
           "end": 11.55
         },
@@ -431,12 +431,12 @@
       "mp4": "makegif.mp4",
       "poster": "makegif.webp",
       "captions": "makegif.vtt",
-      "gifBytes": 2550714,
-      "videoBytes": 1377200,
+      "gifBytes": 2645254,
+      "videoBytes": 1467017,
       "section": 3,
       "label": "静图做 GIF",
-      "hint": "导入静图和挂件后，点「预览与导出 GIF」。手机先展开「微信效果预览」。",
-      "detail": "在「GIF 预览」切换整套效果和无字主画。要提交时，切到「微信素材包」，点「制作微信动态素材包」。只解压最外层。",
+      "hint": "导入主图和挂件，选「主封面」，再点「制作分享动图」。手机先展开「微信效果预览」。",
+      "detail": "GIF 仅供分享。提交到微信时，切到「微信素材包」，点「制作微信动态素材包」。下载后只解压最外层 ZIP。",
       "key": "",
       "chapterNumber": 2
     },
@@ -477,14 +477,14 @@
           "end": 14.15
         },
         {
-          "title": "点下方「下载 MP4」",
-          "text": "原来的 GIF 可以留着分享，转换后的文件用作动态主封面。",
+          "title": "点预览下的「导出主封面 · MP4」",
+          "text": "保存转换后的动态主封面。原来的 GIF 可以留着分享。",
           "start": 14.15,
           "end": 17
         },
         {
           "title": "核对导出的动态主封面",
-          "text": "这次得到一段 2 秒的 MP4。提交时再配上对应挂件。",
+          "text": "这次得到 2 秒的 MP4。「另存主画 GIF」保留原动作，仅供分享。",
           "start": 17,
           "end": 19.8
         }
@@ -493,12 +493,12 @@
       "mp4": "gifedit.mp4",
       "poster": "gifedit.webp",
       "captions": "gifedit.vtt",
-      "gifBytes": 1923565,
-      "videoBytes": 1432463,
+      "gifBytes": 2183799,
+      "videoBytes": 1528941,
       "section": 3,
       "label": "把 GIF 转成上传文件",
       "hint": "已有无字 GIF 主画，可以直接从工作区导入。",
-      "detail": "预览后选 MP4 或 PNG 序列，确认裁剪后保存。请保留内层的 PNG 序列 ZIP。",
+      "detail": "微信上传用 MP4 或 PNG 序列 ZIP。确认裁剪后在预览下导出主封面。「另存主画 GIF」沿用裁剪后的原动作，仅供分享。",
       "key": "",
       "chapterNumber": 3
     },
@@ -543,8 +543,8 @@
       "mp4": "video.mp4",
       "poster": "video.webp",
       "captions": "video.vtt",
-      "gifBytes": 1837523,
-      "mp4Bytes": 1425654,
+      "gifBytes": 1841941,
+      "mp4Bytes": 1426285,
       "section": 4,
       "label": "选视频，附图粘贴",
       "hint": "选「视频红包」，点开 A01 的画面并复制提示词。回到 Agent，附上三视图并粘贴指令。",
@@ -639,14 +639,14 @@
           "end": 19.2
         },
         {
-          "title": "点下方「下载 MP4」",
-          "text": "这里先保存视频主封面。配齐两张挂件后，可以用「整套导出」。",
+          "title": "点预览下的「导出主封面 · MP4」",
+          "text": "先保存视频主封面。配齐两张挂件后，可以用「整套导出」。",
           "start": 19.2,
           "end": 22.3
         },
         {
           "title": "核对导出时长与声音",
-          "text": "这份 MP4 是 2 秒的有声主封面。请用播放器打开听一遍。",
+          "text": "用播放器确认 MP4 有 2 秒原声。另存 GIF 会保留原动作，不带声音。",
           "start": 22.3,
           "end": 25.05
         }
@@ -655,12 +655,12 @@
       "mp4": "videoedit.mp4",
       "poster": "videoedit.webp",
       "captions": "videoedit.vtt",
-      "gifBytes": 3195539,
-      "videoBytes": 2282421,
+      "gifBytes": 3424570,
+      "videoBytes": 2374684,
       "section": 4,
       "label": "剪片段，保留原声",
       "hint": "工作区导入视频，拖动「起点」和「时长」后点「预览片段」。",
-      "detail": "有音轨时才可保留原声。按「确认裁剪并使用」后下载 MP4，再看一次实际时长和声音。",
+      "detail": "有原声时，可勾选「导出保留原声」。确认后，点「导出主封面 · MP4」并检查音轨。「另存主画 GIF」沿用裁剪后的原动作，不含声音，仅供分享。",
       "key": "",
       "chapterNumber": 2
     },
@@ -764,13 +764,13 @@
         },
         {
           "title": "再点「确认裁剪并使用」",
-          "text": "预览更新后，再去添加两张挂件。",
+          "text": "看右侧预览，确认人物和小羊都在安全区域内。",
           "start": 18,
           "end": 20.4
         },
         {
-          "title": "看下方的尺寸与体积提示",
-          "text": "这次的主封面已合格。以后更换主图，也在这里检查。",
+          "title": "点预览下的「导出主封面 · JPG」",
+          "text": "先检查尺寸和体积，保存的图片会保留刚确认的取景。",
           "start": 20.4,
           "end": 23.2
         }
@@ -779,12 +779,12 @@
       "mp4": "crop.mp4",
       "poster": "crop.webp",
       "captions": "crop.vtt",
-      "gifBytes": 3531045,
-      "videoBytes": 2513414,
+      "gifBytes": 3461407,
+      "videoBytes": 2526191,
       "section": 5,
       "label": "重新裁剪主画",
       "hint": "点「做自己的红包」，在工作区点「点击导入主封面」。",
-      "detail": "调整缩放和位置，点「确认裁剪并使用」。不满意可以重新裁剪，导出时采用确认后的取景。",
+      "detail": "调整取景后点「确认裁剪并使用」。想换位置，点「重新裁剪」。点预览下的「导出主封面 · JPG」保存。",
       "key": "",
       "chapterNumber": 1
     },
@@ -841,8 +841,8 @@
       "mp4": "charms.mp4",
       "poster": "charms.webp",
       "captions": "charms.vtt",
-      "gifBytes": 1760123,
-      "videoBytes": 1445054,
+      "gifBytes": 1774234,
+      "videoBytes": 1436488,
       "section": 5,
       "label": "分别装上两个挂件",
       "hint": "分别上传「气泡挂件」和「封面挂件」。手机上先展开「上传素材」。",
@@ -915,8 +915,8 @@
       "mp4": "export.mp4",
       "poster": "export.webp",
       "captions": "export.vtt",
-      "gifBytes": 2919495,
-      "videoBytes": 1797637,
+      "gifBytes": 2607339,
+      "videoBytes": 1713583,
       "section": 5,
       "label": "改祝福，整套导出",
       "hint": "改好祝福语，放大预览，点「开」和「收回红包」。再点「整套导出」。",
