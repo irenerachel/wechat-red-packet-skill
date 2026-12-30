@@ -1896,6 +1896,36 @@ body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge{font-size:12px!i
 body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge:before{display:none!important}
 @media(max-width:675px){#edition #wxStarter .sCard>div>span i{display:block!important;font-style:normal!important}}
 
+/* 朱红与鎏金 */
+body.isEdition #edition #guideStart{
+ background:radial-gradient(ellipse at 10% -100%,#fc8760aa,transparent 57%),radial-gradient(ellipse at 65% 120%,#7d090b99,transparent 50%),linear-gradient(112deg,#a32018,#bb3520 32%,#9b1815 75%,#8d1312);
+ color:#fff6e2;border-color:#9d2418;box-shadow:inset 0 0 0 1px #84151033,0 3px 9px #9a371313}
+#edition #guideStart:after,#edition #guideStart:before{display:block}
+#edition #guideStart:after{inset:4px;border-radius:9px}
+body.isEdition #edition #guideStart>section{border-color:#ffdbab61!important}
+body.isEdition #edition #guideStart :is(h2,h3,p),body.isEdition #edition #guideStart #collapseGuide{color:#fff7e6!important}
+body.isEdition #edition #guideStart :is(.title27 em,strong,.same27,#collapseGuide span){color:#ffe2a7!important}
+#collapseGuide i{background:#ffda87;box-shadow:0 0 0 2px #fac56540}
+body.isEdition #edition #guideStart button:not(#collapseGuide){background:#78101138;color:#fff7e3;border-color:#ffc98999}
+body.isEdition #edition #guideStart button#install27,body.isEdition #edition #guideStart button:not(#collapseGuide):hover{background:linear-gradient(110deg,#fff0c9,#ffd99d);color:#832116;border-color:#ffe1a8}
+body.isEdition #edition .edhead .edactions #edImport,body.isEdition #edition #uxDock #useNow27:enabled,body.isEdition #edition #uxNav #wxSwitch .wx-segment button[aria-pressed=true],body.isEdition #edition #edgrid .edcard.picked27 .edcardtop .edpick,#wxStarter .sCard button[aria-pressed=true]{
+ background:linear-gradient(115deg,#bf3622,#9c1914)!important;border-color:#a22519!important;color:#fff8e7!important;box-shadow:0 2px 5px #871d151c!important}
+body.isEdition #edition .edhead .edactions #edImport:hover,body.isEdition #edition #uxDock #useNow27:enabled:hover{background:#8e1411!important}
+#edition #edImport svg,#edition #uxNav .wx-segment button[aria-pressed=true] svg{color:#ffe1a5!important}
+body.isEdition #edition #edgrid .edcard:not(.picked27) .edcardtop .edpick{color:#b12a19!important;border-color:#e6a392!important;background:#fff5ec!important}
+body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge.wx-is-video,#wxStarter .sCard small{background:#ffe5d9!important;color:#9b2516!important}
+body.isEdition[data-media=gif] #edition #edgrid .edcard .minor27 .wx-type-badge{background:#ffedc6!important;color:#805009!important}
+body.isEdition[data-media=static] #edition #edgrid .edcard .minor27 .wx-type-badge{background:#e0efe6!important;color:#245f4a!important}
+body.isEdition #edition #uxNav #styleFly #families button.rec27 i{background:#ffdf9e!important;color:#8b3212!important;border-color:#e4b65f!important}
+body.isEdition #edition #uxNav #styleFly #families button[aria-pressed=true] i{background:#a42318!important;color:#fff5d9!important}
+body.isEdition #edition #uxDock #allDown27{background:#fff0d5!important;border-color:#e6bf82!important;color:#803e13!important}
+body #studio #board #trySample{background:linear-gradient(115deg,#bf3622,#9c1914)!important;color:#fff7dc!important;border-color:#9e2014!important}
+
+body #edZoom #uxPlayer #singlePrompt{background:linear-gradient(110deg,#bc3020,#981510)!important;color:white!important;font-size:14px;font-weight:650;border-color:#971b13;min-width:110px;min-height:40px}
+body #edZoom #uxPlayer{position:sticky;bottom:0;z-index:4;background:var(--uxPaper)}
+body #edZoom .zoomTop .wx-zoomBtn{color:#842619!important;background:#faead7!important}
+@media(max-width:360px){body #edZoom #uxPlayer #singlePrompt{min-width:94px}}
+
 </style><script>try{if(localStorage.getItem("hongbao.guide.collapsed")==="1")document.documentElement.classList.add("guideClosed")}catch{}</script></head>
 <body class="isEdition wx-boot"><header><div class="wrap">
 <div class="logo">
@@ -1922,7 +1952,7 @@ body.isEdition #edition #edgrid .edcard .minor27 .wx-type-badge:before{display:n
  <section><div class="title27"><em>02</em><h3>生成你的三视图</h3></div><p>选画风，把照片和指令发给 Agent。</p><div class="style27"><button type="button" class="ipChoice" id="ipDefaultOpen"><img alt="" decoding="async" src="static/160c8dae0c7f123dcc23b7d2e6d413d0.webp"><span>手绘</span><i>↗</i></button>
  <button type="button" class="ipChoice" id="ipToyOpen"><img alt="" decoding="async" src="static/402a46a30e78f47951186f14571d9039.webp"><span>3D 搪胶</span><i>↗</i></button>
  </div></section>
- <section><div class="title27"><em>03</em><h3>选款，生成红包</h3></div><p>点「选择」，再点「使用所选」复制指令。</p><p class="final27">把提示词和<strong>上一步生成的三视图</strong><br>一起发给<span class="same27">同一个 Agent。</span></p></section>
+ <section><div class="title27"><em>03</em><h3>选款，生成红包</h3></div><p>点红包，再点「复制提示词」。</p><p class="final27">把提示词和<strong>上一步生成的三视图</strong><br>一起发给<span class="same27">同一个 Agent。</span></p></section>
 </section>
 <nav id="uxNav" aria-label="模板筛选"><section id="wxSwitch" aria-label="红包类型">
   <div class="wx-left"><div class="wx-segment" role="group" aria-label="切换红包类型"><button id="allFormats" type="button" aria-pressed="false">全部</button>
@@ -1998,7 +2028,7 @@ document.body.addEventListener('click',e=>{
 </script><div id="edgrid" data-mode="both"></div><button type="button" id="uxMore" hidden>加载更多</button>
   <!--wxRelease27-footer--><footer class="rl27-footer"><button type="button" data-rl27="footer" aria-haspopup="dialog" aria-controls="rl27"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.5 9a8.5 8.5 0 1 1 .2 6M12 7.2V12l3.1 2.2"/></svg>更新记录<span>v1.0.0</span></button></footer><!--/wxRelease27-footer--><div class="edbottom"><span>点红包打开，再点收回。跨组勾选后点「已选」查看。未勾选时可直接导出当前组。静图包默认每款 3 张。GIF 用于预览与分享，动态上传请下载微信素材。主封面、封面挂件、气泡挂件分别上传。勾选后另附取景参考。昵称、祝福语和「开」按钮只用于预览。</span><a href="https://cover.weixin.qq.com/cgi-bin/mmcover-bin/readtemplate?t=page/index.html#/doc?page=design#%E5%88%B6%E4%BD%9C%E8%A7%84%E8%8C%83" target="_blank" rel="noopener noreferrer">微信官方制作规范 ↗</a></div>
 </main>
-<dialog id="edZoom"><div class="zoomTop"><h2 id="edTitle"></h2><button type="button" aria-label="关闭" class="close">×</button></div><div id="edScenes" class="edtabs"><button data-scene="bubble">聊天气泡</button><button data-scene="both">拆红包</button><button data-scene="details">领取详情</button><button data-scene="pieces">挂件</button></div><div id="edBig" class="zoomFrame" role="button" tabindex="0"></div><div class="zoomBase"><button id="edPrev" aria-label="上一个">←</button><button id="edBack" hidden>返回封面</button><button id="edView">切换场景</button><button id="edDirect" data-ic="download">下载这款</button><button id="edNext" aria-label="下一个">→</button></div><div id="uxPlayer"><button id="uxSound">听声音</button><button id="uxPause">暂停</button><button id="uxAssets">素材</button></div><p class="edHint">点红包打开，再点收回 · 金额仅供演示</p></dialog><dialog id="promptDialog"><div class="split top"><h2>复制本款提示词</h2><button class="close" aria-label="关闭">×</button></div><textarea id="promptText" style="display:block;max-width:78vw;width:650px;height:52vh;font:15px/1.7 inherit;border:0;resize:none;padding:16px" readonly></textarea></dialog><main class="wrap" id="studio">
+<dialog id="edZoom"><div class="zoomTop"><h2 id="edTitle"></h2><button type="button" aria-label="关闭" class="close">×</button></div><div id="edScenes" class="edtabs"><button data-scene="bubble">聊天气泡</button><button data-scene="both">拆红包</button><button data-scene="details">领取详情</button><button data-scene="pieces">挂件</button></div><div id="edBig" class="zoomFrame" role="button" tabindex="0"></div><div class="zoomBase"><button id="edPrev" aria-label="上一个">←</button><button id="edBack" hidden>返回封面</button><button id="edView">切换场景</button><button id="edDirect" data-ic="download">下载这款</button><button id="edNext" aria-label="下一个">→</button></div><div id="uxPlayer"><button type="button" aria-live="polite" id="singlePrompt">复制提示词</button><button id="uxSound">听声音</button><button id="uxPause">暂停</button><button id="uxAssets">素材</button></div><p class="edHint">点红包打开，再点收回 · 金额仅供演示</p></dialog><dialog id="promptDialog"><div class="split top"><h2>复制本款提示词</h2><button class="close" aria-label="关闭">×</button></div><textarea id="promptText" style="display:block;max-width:78vw;width:650px;height:52vh;font:15px/1.7 inherit;border:0;resize:none;padding:16px" readonly></textarea></dialog><main class="wrap" id="studio">
 <div class="workspace">
 <aside class="controls panel">
 <section class="ctrl-nav"><div class="subhead padbot"><h2>上传素材</h2><button id="help" class="reset" data-ic="help">怎么用</button></div><button type="button" id="importMain" class="u27-target">
@@ -24449,6 +24479,24 @@ const wxTour=window.wxTour=(()=>{
   });
   return (md?'# 红包小帮手 · '+ids.length+' 款羊年红包提示词\n\n请将自己的三视图、制作要求和选中款式的提示词发给能生成图片的 Agent，强烈推荐 Codex，也可用 Antigravity。图生视频提示词可用于制作新视频，模板区只展示已完成的成片。\n\n'+fence+'text\n'+header+'\n'+fence:header)+'\n\n'+sections.join('\n\n')+'\n'
  }
+ let promptTimer;
+ $('singlePrompt').onclick=async()=>{
+   const id=BUNDLE[fullIndex]?.id;if(!catalog[id])return;
+   const kind=wxMedia==='all'?'video':wxMedia;
+   const text=full([id],[kind],false),b=$('singlePrompt');
+   clearTimeout(promptTimer);
+   try{await navigator.clipboard.writeText(text)}
+   catch{
+     const field=$('promptText'),d=$('promptDialog');
+     field.value=text;d.showModal();field.focus();field.select();
+     let copied=false;try{copied=document.execCommand('copy')}catch{}
+     if(!copied)return;
+     d.close()
+   }
+   b.textContent='✓ 已复制';
+   promptTimer=setTimeout(()=>b.textContent='复制提示词',1700)
+ };
+ for(const id of ['edPrev','edNext','edZoom'])$(id).addEventListener(id==='edZoom'?'close':'click',()=>{$('singlePrompt').textContent='复制提示词'});
  function downloadText(ids,types,tag){
   const out=full(ids,types,true);if(!out)return;
   const link=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff',out],{type:'text/markdown;charset=utf-8'}));
@@ -25263,7 +25311,7 @@ grid.addEventListener('click',e=>{
  const act=e.target.closest('.edAction'),pic=e.target.closest('.edpic'),zoom=e.target.closest('.edZoomBtn');
  if(!act&&!pic&&!zoom)return;e.stopImmediatePropagation();e.preventDefault();
  if(card.classList.contains('uxBusy'))return;
- let open=!!act||!!(pic&&edMode==='both'&&(!e.detail||e.clientY<pic.getBoundingClientRect().top+pic.offsetHeight*.75));
+ let open=!!act;
  if(act&&edMode==='details')open=false;
  view(card,open)
 },true);
