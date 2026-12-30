@@ -253,7 +253,7 @@ body.isEdition{background:#f5eee2;color:#481f19}
 @media(max-width:560px){header .logo small{display:none}header .wrap .logo h1{font-size:16px;letter-spacing:0}header .wrap{gap:6px}header .actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}header .btn{font-size:12px;padding:6px 9px}header .logo{flex:none}header #upload{display:none}}</style></head>
 <body><header><div class="wrap">
 <div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InIiIHgyPSIwLjQiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZDQ0NjJiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTUxNTE2Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYyYmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlN2ExM2EiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiByeD0iMTciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0idXJsKCNyKSIvPjxwYXRoIGQ9Ik05IDE1SDU1VjQ5SDlaIiBzdHJva2U9IiNmN2M4N2MiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik05IDE4QzIzIDM0IDQxIDM0IDU1IDE4IiBzdHJva2U9IiNmOWNlOGQiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik0zMiAyNEMzNiAxOCA0NCAyMyA0MSAyOUM0OSAzMCA0NiA0MCAzOSAzOUM0MCA0NiAzMSA0OSAyOCA0MkMyMiA0NyAxNiAzOSAyMSAzNEMxNSAyOSAxOSAyMSAyNiAyNVEyNyAyMCAzMiAyNFoiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSI0LjgiIGZpbGw9IiNhYjFjMTciLz48L3N2Zz4=" alt=""><div><h1>做自己的红包</h1><small>红包小帮手　/　离线工作区</small></div></div>
-<div class="actions"><button type="button" id="toEdition" hidden>‹ 返回图集</button><button class="plain hide-small" id="tipsOpen" data-ic="help">使用说明</button><button class="plain" id="guideOpen" data-ic="ruler"><span>安全区<span class="hide-sm">图解</span></span></button><button class="btn" id="upload" data-ic="upload"><span>导入<span class="hide-xs">图片</span></span></button><button class="btn primary" id="exportAll" data-ic="download"><span><span class="hide-xs">整套</span>导出</span></button></div>
+<div class="actions"><button type="button" id="toEdition" hidden>‹ 返回图集</button><button class="plain hide-small" id="tipsOpen" data-ic="help">使用说明</button><button class="plain" id="guideOpen" data-ic="ruler"><span>安全区<span class="hide-sm">图解</span></span></button><button class="btn" id="upload" data-ic="upload"><span>导入<span class="hide-xs">图片</span></span></button><button class="btn primary" id="exportAll" data-ic="download" title="整套导出 ZIP"><span><span class="hide-xs">整套</span>导出 ZIP</span></button></div>
 </div></header>
 <main id="edition" hidden>
   <div class="edhead"><div class="edbrand">
@@ -303,9 +303,9 @@ body.isEdition{background:#f5eee2;color:#481f19}
 <section class="panel stage">
 <div class="tooltop"><div><h2 id="artTitle">主封面</h2><small id="artMeta">957 × 1278 px</small></div><div class="toolbar"><label class="tog"><input type="checkbox" id="lines" checked>安全线</label><label class="tog"><input type="checkbox" id="mock">模拟遮挡</label></div></div>
 <div class="u27-bar" id="uSub27" hidden><span id="uOrigin27"></span><button type="button" id="uRemove27" hidden>移除</button><button type="button" id="uRecrop27">重新裁剪</button></div><div class="stage-zone" id="drop"><div class="board" id="board"><button type="button" id="uBlank27" data-ic="upload" hidden><strong>点击导入主封面</strong><span>也可以直接把文件拖到这里</span></button><canvas width="957" height="1278" id="art" tabindex="0" aria-label="拖动调整构图，方向键可微调"></canvas></div><div class="legend" id="legend"></div></div>
-<div class="infobar"><div><b id="validation" class="ok">正在载入</b><small id="size">拖动移位，滚轮缩放</small></div><button id="exportOne" class="btn compact" data-ic="download">下载本图</button></div>
+<div class="infobar"><div><b id="validation" class="ok">正在载入</b><small id="size">拖动移位，滚轮缩放</small></div><button id="exportOne" class="btn compact" data-ic="download">下载 JPG</button></div>
 </section>
-<aside class="panel side"><div class="subhead"><h2>微信效果预览</h2><button id="previewSave" class="reset" data-ic="download">存效果图</button></div>
+<aside class="panel side"><div class="subhead"><h2>微信效果预览</h2></div>
 <div class="radio" id="scenes" role="group" aria-label="预览场景"><button data-val="chat">对话</button><button data-val="open" class="active">拆红包</button><button data-val="detail">领取详情</button></div>
 <div id="uMovie27" hidden class="u27-action"><button type="button" id="uPlay27">暂停动效</button><button type="button" id="uRestart27">从头播放</button></div><div class="demo"><canvas id="preview" width="900" height="1380" role="button" tabindex="0" aria-label="点击预览切换场景"></canvas><div class="tag" id="modeTag" hidden></div></div>
 <div class="toolbar"><label class="tog"><input id="showPend" type="checkbox" checked>显示挂件</label><button id="swap" type="button">查看领取详情</button></div>
@@ -13102,7 +13102,7 @@ function choose(i){
  $('note').textContent=['昵称和祝福语放在上半区。人脸、手势等关键细节尽量放进绿色框，避开下方按钮。','导入微信后可直接调整气泡露出区域。横图只作取景参考。','上方 96 px、下方 72 px 可放图案。导出会清空中间 216 行，阴影也不会越界。','这是一张透明外层，微信会把它叠到主图上。联动模式下，可在主封面调整接点。'][i];
  $('art').width=w;$('art').height=h;
  $('legend').innerHTML=([['人脸建议区','微信文字区','按钮与腰封'],['底图可见区','图标与祝福语','底栏文字'],['可画图案','中间全透明'],['上沿与下沿','系统遮挡区']][i]).map((s,k)=>'<span style="--swatch:'+['#5a9e83','#d7744d','#9f7864'][k]+'">'+s+'</span>').join('');
- $('exportOne').innerHTML=icon('download')+'下载'+(i>=2?'挂件':i===0?'主图':'参考图');
+ $('exportOne').innerHTML=icon('download')+'下载 '+pxi[i][4].toUpperCase();
  updateControls();renderNow();autoScene(i===1||i===2?'chat':'open')
 }
 function dimensions(){
@@ -13419,7 +13419,7 @@ async function job(id,fn){
 }
 $('exportOne').onclick=()=>job('exportOne',async()=>{const i=selected,o=cur;let file=await encodeOne(renderPack(o)[i],i);download(file.blob,o.name+'-'+file.name)});
 $('exportAll').onclick=()=>job('exportAll',async()=>{let o=cur,files=editorFiles(await encodePack(o));download(await zip(files),o.name+'-微信上传素材.zip')});
-$('previewSave').onclick=()=>job('previewSave',async()=>{download(await asBlob(preview,'image/jpeg',.94),cur.name+'-效果预览-'+({open:'拆红包',chat:'微信对话',detail:'领取详情'})[scene]+'.jpg')});
+
 $('exportSet').onclick=()=>job('exportSet',async()=>{
  let pick=visibleStyles(),files=[];for(let [i,item] of pick.entries()){
   $('exportSet').textContent='正在导出 '+(i+1)+' / '+pick.length;
@@ -13712,7 +13712,13 @@ window.wxStudio=(()=>{
    if(a&&isMoving(a)){
      $('artMeta').textContent=dim(a).join(' × ')+' · '+(a.format==='mp4'?'MP4':'PNG 序列 ZIP')+' · '+(a.frames/24).toFixed(2)+' 秒';
      $('exportOne').textContent='下载 '+a.format.toUpperCase();
-   }else if(selected===0&&empty){$('artMeta').textContent='导入后拖动取景'}
+     $('exportOne').title=N[selected]+' · '+(a.format==='mp4'?'MP4':'PNG 序列 ZIP');
+   }else{
+     const button=$('exportOne'),[name,w,h,,ext]=pxi[selected],caption='下载 '+ext.toUpperCase();
+     if(button.textContent!==caption&&!busy)button.innerHTML=icon('download')+caption;
+     button.title=name+' · '+w+' × '+h+' · '+ext.toUpperCase();
+     if(selected===0&&empty)$('artMeta').textContent='导入后拖动取景'
+   }
    if(empty&&selected<=1){$('exportOne').disabled=true;$('validation').textContent='请先导入主封面';$('size').textContent='支持直接拖入文件'}
    if(dyn.length)scheduleMovie()
  }
