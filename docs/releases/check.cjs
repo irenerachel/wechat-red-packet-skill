@@ -42,6 +42,9 @@ function check(buf) {
     }
     ensure(x.videoPrompt === plan.prompt && x.videoAction === plan.action && x.videoLevel === plan.level, id + ' 视频动作或提示词不一致');
   });
+  const update=commands.update;
+  ensure(typeof update==='string'&&update.includes('备份')&&update.includes('恢复'),'更新指令需包含备份与回退说明');
+  for(const file of ['README.md','安装与使用.md'])ensure(read(file).includes(update),file+' 的更新指令与网页不同');
   const install = commands.install;
   ensure(install && install.includes('https://github.com/irenerachel/wechat-red-packet-skill'), '安装指令的仓库地址不一致');
   for (const file of ['README.md', '安装与使用.md']) {
@@ -53,7 +56,7 @@ function check(buf) {
   const normalized = Buffer.from(html);
   ensure(adapt(normalized).equals(normalized), '版本号或更新记录尚未同步，请用 update.cjs 更新待发布网页');
   const version = JSON.parse(read('docs/releases/更新记录.json'))[0].版本;
-  console.log('v' + version + ' · ' + rows.length + ' 款 · ' + rows.length * 3 + ' 条提示词 · 安装指令和更新记录一致');
+  console.log('v' + version + ' · ' + rows.length + ' 款 · ' + rows.length * 3 + ' 条提示词 · 安装、更新指令及更新记录一致');
 }
 function run(args) {
   const files = args.filter(x => x !== '--live');

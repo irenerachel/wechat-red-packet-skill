@@ -42,7 +42,8 @@ function parse(argv) {
   if (v.help) return v;
   if (!v.input || !v.out) throw Error('需要 --input 和 --out，请用 --help 查看用法。');
   if(v.template!==undefined){
-    if(!/^(?:[A-S]0[1-8]|T(?:0[1-9]|1[0-9]|20))$/.test(v.template)||v.story||v.style)throw Error('请选择一个有效模板，不要同时指定 story 或 style。');
+    if(!/^(?:[A-SY]0[1-8]|T(?:0[1-9]|1[0-9]|20))$/.test(v.template)||v.story||v.style)throw Error('请选择一个有效模板，不要同时指定 story 或 style。');
+    if(v.template[0]==='Y'&&(v.shift!==undefined||v.anchors!==undefined))throw Error('小羊年景通过主画和两张挂件直接对位。请用 --focus 调整气泡取景。');
     v.page??=path.resolve(__dirname,'../assets/linked.html');
   }
   if(v.shift!==undefined){

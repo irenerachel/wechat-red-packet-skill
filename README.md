@@ -2,17 +2,19 @@
 
 ## [打开红包小帮手网页版 ↗](https://hongbao.azhenai.cn/)
 
-直接打开就能看 136 款红包，手机和电脑都能用，无需登录 GitHub。想先逛逛，点一款红包试试开合。想换成自己的 IP，跟着下面五步做。
+v1.2.0 提供 21 组、144 款微信红包。手机和电脑都能预览。每款有静态图、GIF 和视频三条创作提示词，共 432 条。
 
-用一张照片或已有的卡通形象，做一套自己的 2027 羊年微信红包。先生成角色三视图，再挑喜欢的画面，就可以让能生图的 Agent 按你的形象制作红包。
+**想直接做小羊红包？** 选「小羊年景」，复制指令发给 Agent。**想让自己入画？** 用一张照片或现有 IP 生成三视图，再从原有 136 款里挑选。
+
+[已安装，如何更新](#已安装用户如何更新)　·　[查看小羊系列](https://hongbao.azhenai.cn/#Y)　·　[小羊年景提示词](assets/小羊年景-可复用提示词.md)
 
 **跟着动图做一遍**
 
-[安装 Skill](https://hongbao.azhenai.cn/?v=agent111#tutorial-install) · [生成三视图](https://hongbao.azhenai.cn/?v=agent111#tutorial-views) · [静态红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-still) · [GIF 红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-gif) · [视频红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-video) · [修改与导出](https://hongbao.azhenai.cn/?v=agent111#tutorial-agent-edit)
+[安装 Skill](https://hongbao.azhenai.cn/#tutorial-install) · [生成三视图](https://hongbao.azhenai.cn/#tutorial-views) · [静态红包](https://hongbao.azhenai.cn/#tutorial-still) · [GIF 红包](https://hongbao.azhenai.cn/#tutorial-gif) · [视频红包](https://hongbao.azhenai.cn/#tutorial-video) · [修改与导出](https://hongbao.azhenai.cn/#tutorial-agent-edit)
 
 点网页右上角的「GIF 使用教程」也能找到这六章。点「去练习」可以试着附图、粘贴和发送。练习只显示示例回复，正式制作请回到自己的 Agent。
 
-**[下载全部提示词](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/hongbao-prompts.md)**　·　[更新记录](docs/releases/CHANGELOG.md)
+**[全部提示词](assets/144款红包创作提示词.md)**　·　[安装与更新](安装与使用.md)　·　[更新记录](docs/releases/CHANGELOG.md)
 
 <p align="center">
   <img src="docs/examples/A01.gif" width="23%" alt="A01 开门见喜">
@@ -23,21 +25,87 @@
 
 <p align="center">锦绣光影　·　奇境篇　·　飞彩贺岁　·　搪胶奇遇</p>
 
-20 个系列，136 款模板。每款含静图、GIF 和视频三套提示词，共 408 条。网页里的人物是阿真 Irene 的示例 IP。想换成自己，请带着你的三视图使用提示词。
+上排是阿真 Irene 的个人 IP 示例。下面四张来自新系列「小羊年景」。
+
+<p align="center">
+  <img src="docs/examples/Y01.webp" width="23%" alt="Y01 金羊闻梅">
+  <img src="docs/examples/Y02.webp" width="23%" alt="Y02 荷叶小憩">
+  <img src="docs/examples/Y03.webp" width="23%" alt="Y03 骑鲤逛灯">
+  <img src="docs/examples/Y04.webp" width="23%" alt="Y04 蝶吻花开">
+</p>
+
+<p align="center">金羊闻梅　·　荷叶小憩　·　骑鲤逛灯　·　蝶吻花开</p>
 
 ## 01　让 Agent 从 GitHub 安装 Skill
 
 强烈推荐使用支持图片生成的 **Codex**。也可以使用已经支持图片生成和 Skill 的 Antigravity。制作视频还需要可用的视频模型，调用前请留意自己的额度。
 
-在首页点「复制安装指令」，回到能生成图片的 Agent，点对话框粘贴。Mac 按 `Command + V`，Windows 按 `Ctrl + V`，手机长按输入框选「粘贴」。看见完整的仓库地址和安装要求后，点发送箭头。这一步只发文字，Agent 会从 GitHub 安装 Skill。
+首次使用，在首页点「复制安装指令」，回到能生成图片的 Agent，点对话框粘贴。Mac 按 `Command + V`，Windows 按 `Ctrl + V`，手机长按输入框选「粘贴」。看见完整的仓库地址和安装要求后，点发送箭头。这一步只发文字，Agent 会从 GitHub 安装 Skill。
 
-也可以直接复制下面这段。根据 Agent 的提示刷新或新开对话。已经装好就从第 02 步开始。
+也可以直接复制下面这段。根据 Agent 的提示刷新或新开对话。已经安装过，请看下面的更新方法。
 
 ```text
-请从 GitHub 仓库 https://github.com/irenerachel/wechat-red-packet-skill 下载并安装「红包小帮手」。使用 main 分支，先检查根目录的 SKILL.md 和脚本，再将完整项目安装到当前 Agent 的个人 Skill 目录，文件夹命名为 wechat-red-packet。已有同名版本请先备份。安装后核对 136 款模板、三类提示词和 272 张挂件，并告诉我如何启动。
+请从 GitHub 仓库 https://github.com/irenerachel/wechat-red-packet-skill 的 main 分支安装「红包小帮手」。先检查 SKILL.md 和脚本，确认安全后再将完整项目安装到当前 Agent 的个人 Skill 目录，文件夹命名为 wechat-red-packet。若已安装，请先备份并保留个人作品、设置和自定义内容。核对实际安装的版本、款式数量、三类提示词和配套挂件，告诉我如何启动。
 ```
 
-## 02　发照片，生成角色三视图
+## 已安装用户如何更新
+
+如果工作区里还有未保存的调整，请先导出成品。想保留选款时，在离线选款页点「使用所选」，把指令保存为 TXT。新版选款页可展开「使用说明」，点「导入旧版 TXT」合并原来的款号。图片、裁剪和补充文字请另存。
+
+打开原先使用的 Agent，在对话框里粘贴下面的更新指令并发送。更新只需文字，无需上传个人照片、作品或账号信息。
+
+```text
+请帮我更新已安装的「红包小帮手」Skill（wechat-red-packet）。找到当前 Agent 实际使用的安装目录，对照 https://github.com/irenerachel/wechat-red-packet-skill 的 main 分支核对最新提交和文件。若已是最新版，告诉我即可。需要更新时先完整备份旧版，在临时目录检查新版 SKILL.md、脚本和变更，保留我的作品、个人设置及自定义内容，遇到冲突另存。确认无误后在原位置更新，避免重复安装。核验模板目录、静态图、GIF 和视频提示词、配套挂件并试运行选款。校验失败就恢复旧版。告诉我更新前后版本、备份位置和是否需要重启。找不到原安装时先问我。
+```
+
+请保留 Agent 返回的备份路径。新版核验通过后，按 Agent 提示刷新或另开对话。先用下面这句检查能否读到新款，不会消耗生图或视频额度。
+
+```text
+请用 $wechat-red-packet 报出当前版本、款数和系列数，列出「小羊年景」八个编号与名称，再读出 Y01 的三类提示词标题。只检查本地资料，不生成文件，不调用模型。
+```
+
+本版应显示 v1.2.0、21 组、144 款，另有 432 条提示词和 288 张配套挂件。若仍看不到 Y 组，先核对 Agent 实际载入的目录。若新版损坏，请从备份恢复，并保留有冲突的文件。
+
+## 羊年特辑 · 小羊年景
+
+[在线选小羊红包](https://hongbao.azhenai.cn/#Y)　·　[查看小羊系列的 24 条提示词](assets/小羊年景-可复用提示词.md)
+
+这一组由原创卡通羊当主角。安装后搜「小羊年景」或 Y01 至 Y08 的款号，选静态图、GIF 或视频。复制提示词，直接发给能生成图片的 Agent。全程无需上传个人照片或三视图。
+
+| 编号 | 款名 | 祝福语 | 预览 |
+| --- | --- | --- | --- |
+| Y01 | 金羊闻梅 | 金玉满堂 | [看图](docs/examples/Y01.webp) |
+| Y02 | 荷叶小憩 | 万事从容 | [看图](docs/examples/Y02.webp) |
+| Y03 | 骑鲤逛灯 | 年年有余 | [看图](docs/examples/Y03.webp) |
+| Y04 | 蝶吻花开 | 花开富贵 | [看图](docs/examples/Y04.webp) |
+| Y05 | 大橘在怀 | 大吉大利 | [看图](docs/examples/Y05.webp) |
+| Y06 | 飞天逐云 | 好事乘风 | [看图](docs/examples/Y06.webp) |
+| Y07 | 雪落长安 | 岁岁平安 | [看图](docs/examples/Y07.webp) |
+| Y08 | 纸鸢踏青 | 一路生花 | [看图](docs/examples/Y08.webp) |
+
+也可以先复制这一句试试。
+
+```text
+请用 $wechat-red-packet 直接制作 Y01「金羊闻梅」静态红包。按这款的场景画原创卡通羊，完成无字主画和两张透明挂件。用「金玉满堂」检查大小红包预览，核对羊的四肢、挂件接点和黄色按钮留白，再把预览与上传素材分开交付。
+```
+
+想让小羊动起来，可以等主画确认后接着发这一句。
+
+```text
+请继续使用刚才确认的 Y01 无字主画，按同款动作提示词制作 2 秒循环 GIF。保持构图、四肢和挂件接点稳定。让微信的黄色「开」字按钮留在预览层，检查首尾衔接，再给我看动图。
+```
+
+如果需要视频红包，可以继续发这一句。
+
+```text
+请沿用已确认的 Y01 无字主画，把这张图作为首帧，按本款视频提示词制作 3 秒视频红包。先让我看红包里播放的效果，黄色「开」字按钮固定不动。可用的视频模型、时长和额度不足时，请告诉我具体限制。
+```
+
+离线操作可以打开[小羊年景选款页](assets/selector.html#Y)或[联动排版页](assets/linked.html#Y01)。网页制作的光影动效可用于试排。若需要小羊按剧情做动作，请把同款 GIF 或视频提示词和确认过的主画一起交给支持相应功能的 Agent。
+
+个人 IP 款按下面的三视图步骤操作。混合选款时，只给 A 至 T 组附人物参考，Y 组仍然画小羊。
+
+## 02　个人 IP 款 · 发照片，生成角色三视图
 
 先选手绘或 3D 搪胶，点「复制三视图指令」。在 Agent 输入框旁点「＋」附一张清晰正面照或已有的 IP 图，粘贴对应指令，确认照片缩略图和文字都在，再一起发送。看清正面、正侧面和背面的人物比例、发型轮廓和颜色是否一致，确认后保存这张三视图。已有三视图可以跳过这一步。
 
@@ -55,7 +123,7 @@
 
 <a id="choose"></a>
 
-## 03　选款，带上三视图一起发送
+## 03　个人 IP 款 · 选款后带上三视图一起发送
 
 - 打开[网页版](https://hongbao.azhenai.cn/)或 Agent 给你的选款页。离线选款时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
 - 先选「静态图」「GIF 红包」或「视频红包」，点红包看大图，再点「复制提示词」。要先看文字，点卡片上的「选择」，再切换静态图、GIF 或视频。
@@ -89,13 +157,13 @@
 
 **怎么查看新版内容？** 点网页标题旁的版本号即可查看更新记录。在长列表中，点右下角的向上箭头就能回到顶部，已选的款式会保留。
 
-**怎么直接看示例？** 打开[网页版](https://hongbao.azhenai.cn/)即可。网页的示例下载保留演示形象，用自己的三视图重新生成即可换成自己的 IP。
+**怎么直接看示例？** 打开[网页版](https://hongbao.azhenai.cn/)即可。Y 组示例里只有小羊。个人 IP 款的示例保留演示形象，想换成自己请附上自己的三视图重新生成。
 
 **照片要传到 GitHub 吗？** 不用。把照片发给你选择的 Agent。工作区的裁剪和素材导出在浏览器本地完成，关闭页面前请先保存成品。
 
 **没有生图或视频模型怎么办？** 仍可选款、复制提示词或用已有素材排版。生成全新的图片和视频需要相应工具。网页版和 Skill不包含模型额度。
 
-**只想查看提示词？** 可以在网页多选后下载，也可以直接阅读[从照片到红包](assets/从照片到微信红包-通用提示词.md)、[136 款 GIF 提示词](assets/136款静图转GIF提示词.md)和[136 款视频提示词](assets/136款红包图生视频提示词.md)。
+**只想查看提示词？** 可以在网页多选后下载，也可以阅读[全部 432 条提示词](assets/144款红包创作提示词.md)。原有个人 IP 系列请参阅[从照片到红包](assets/从照片到微信红包-通用提示词.md)、[136 款 GIF 提示词](assets/136款静图转GIF提示词.md)和[136 款视频提示词](assets/136款红包图生视频提示词.md)。
 
 [安装与使用说明](安装与使用.md) · [Skill 定义](SKILL.md) · [反馈问题](https://github.com/irenerachel/wechat-red-packet-skill/issues)
 
