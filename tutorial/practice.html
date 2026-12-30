@@ -43,19 +43,20 @@ textarea::placeholder{color:#928880}#compose:focus-within{border-color:#a03b27}.
 @media(max-width:1070px){.wrap{grid-template-columns:35% 1fr;gap:12px}.bar{gap:10px}.chatTop h2 span,.bar .return,.hint{display:none}.tools{gap:6px}.tools button{padding:8px 9px}.panel{padding:18px}#compose{margin:5px 13px 18px}#example{gap:13px}.step{padding-inline:16px}.file{padding:9px;gap:8px}.file b{font-size:15px}.file .thumb{max-width:79px}.chatTop h2{font-size:17px}.nextButtons{padding:0 15px 14px;gap:10px}.subnote{font-size:14px}}
 @media(max-width:800px){.bar{min-height:54px;padding:9px 13px;flex-wrap:wrap}.bar .brand{font-size:20px}.bar strong{font-size:14px;padding-left:12px}.bar .safe{font-size:12px}.seal{width:26px;height:31px;font-size:16px}.wrap{display:block;width:min(96%,630px);padding:9px 0}.chat{margin-top:12px}.chatTop{padding:9px 14px}.asideTop{padding:10px 16px}.asideTop small,.welcome .preview,.welcome h1{display:none}.asideTop p,aside>p,.welcome p,.replyNote{font-size:14px}select{font-size:20px;margin:0}.asideTop p{min-height:auto}aside>p{margin:0 14px;padding:10px 0}.step{padding:9px 13px 0}.sLabel{font-size:15px;margin-bottom:8px}#hintTxt{max-height:78px;padding:6px 10px;font-size:14px}.file{min-height:63px;padding:5px 8px}.thumb{height:58px}.file .info b{font-size:15px}.file .info small{font-size:12px}#copy{margin-top:7px;font-size:15px;padding:8px}.panel{min-height:45px;padding:11px 15px}.welcome p{font-size:14px}.chatTop h2{font-size:16px}.botLogo{width:30px;height:30px}.tools button,#reset,#next{font-size:14px}.nextButtons{flex-wrap:wrap;gap:8px}.tools{gap:8px}#compose{padding:8px 12px}.sent{max-width:100%}.guidepic b{font-size:12px}.guidepic>img.art,.guidepic .motion,.guidepic>video{height:185px}.guidepic>img{height:143px}#example{min-height:0;gap:7px}.replyTitle{font-size:20px}.stats,.subnote{font-size:13px}.stats b{font-size:24px}textarea{font-size:16px;padding:4px;min-height:76px}#sentText{font-size:14px}}
 .thumb.front{width:auto!important;aspect-ratio:.56;background:#fffaf5}.thumb.front img{left:50%;transform:translateX(-20.2%)}.bar .return{display:block}@media(max-width:800px){.bar .safe{order:4;width:100%;margin-left:0}.bar .return{font-size:13px;margin-left:auto}}@media(max-width:385px){.bar{gap:8px}.bar .brand{font-size:17px}.bar strong{font-size:13px;padding-left:8px}.bar .return{font-size:12px}.tools{gap:5px}.tools button{padding:8px;font-size:13px}#compose{margin:5px 8px 10px;padding:8px}.guidepic b{font-size:11px}.stats b{font-size:22px}.stats{font-size:12px}}
+#hintTxt{overflow-wrap:anywhere}#sentText,textarea{overflow-wrap:anywhere}
 </style></head><body>
 <header class="bar"><span class="brand"><i class="seal">福</i>红包小帮手</span><strong>对话练习</strong><span class="safe">仅本地演示，不上传、不扣额度</span><a class="return" href="#" id="return">回到教程</a></header>
 <main class="wrap">
 <aside>
 <div class="asideTop"><small>跟着示例试一次</small><label><select id="pick" aria-label="选择要练习的步骤"></select></label><p id="goal"></p></div>
-<div class="step"><p class="sLabel"><i>1</i>点一下，附上示例文件</p><button id="attach" class="file" draggable="true"></button></div>
+<div class="step"><p class="sLabel"><i>1</i><span id="firstAction">点一下，附上示例文件</span></p><button id="attach" class="file" draggable="true"></button></div>
 <div class="step"><p class="sLabel"><i>2</i>复制这一步的指令</p><div id="hintTxt" tabindex="0"></div><button type="button" id="copy" class="solid">复制本段指令</button></div>
 <p>实际制作时，请到支持生图的 Agent 里操作。推荐 Codex。附件和回复在这里仅作示范。</p>
 </aside>
 <section class="chat" id="chat">
 <div class="chatTop"><div class="botLogo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2q1 9 10 10-9 1-10 10Q11 13 2 12 11 11 12 2Z"/><path d="M5 2v6M2 5h6"/></svg></div><h2>Agent 对话示范<span>同一个对话里继续</span></h2><button id="reset">重新练习 ↺</button></div>
 <div class="panel">
-<div id="welcome" class="welcome"><div class="preview" id="art"></div><h1>先附文件，再粘贴指令</h1><p>点下方输入框，按 ⌘ V 或 Ctrl + V。手机长按选「粘贴」，也可以点「填入示例」。</p></div>
+<div id="welcome" class="welcome"><div class="preview" id="art"></div><h1 id="readyTitle">先附文件，再粘贴指令</h1><p>点下方输入框，按 ⌘ V 或 Ctrl + V。手机长按选「粘贴」，也可以点「填入示例」。</p></div>
 <div id="reply" hidden><div class="sent"><div class="sentHeader" id="sentFile"></div><p id="sentText"></p></div>
 <div class="replyLead">示例回复　/　看这里要拿到什么</div>
 <h3 class="replyTitle" id="resTitle"></h3><p class="replyNote" id="response"></p><div id="example"></div></div>
@@ -72,15 +73,21 @@ textarea::placeholder{color:#928880}#compose:focus-within{border-color:#a03b27}.
 'use strict';
 const by=id=>document.getElementById(id),courses=window.HB_DEMO,ids=Object.keys(courses);
 const img=(f,cls='',alt='演示素材')=>'<img draggable="false" alt="'+alt+'" class="'+cls+'" src="ip-'+f+'.webp">';
-const demoFile=k=>k==='install'?'<span class="thumb"><span class="zip">ZIP</span></span>':k==='views'?'<span class="thumb front">'+img('views','','角色正面示范')+'</span>':k==='edit'?'<span class="thumb">'+img('before')+'</span>':'<span class="thumb wide">'+img('views','','角色三视图')+'</span>';
-const art=k=>({install:'<span class="thumb"><span class="zip">ZIP</span></span><i>→</i>'+img('cover'),views:demoFile('views')+'<i>→</i>'+img('views'),still:img('views')+'<i>→</i>'+img('cover'),gif:img('cover')+'<i>→</i><img alt="动图示范" src="ip-gif.gif">',video:img('views')+'<i>→</i>'+img('cover'),edit:img('before')+'<i>→</i>'+img('after')})[k];
+const demoFile=k=>k==='install'?'<span class="thumb"><span class="zip" style="font-size:17px">Skill</span></span>':k==='views'?'<span class="thumb front">'+img('views','','角色正面示范')+'</span>':k==='edit'?'<span class="thumb">'+img('before')+'</span>':'<span class="thumb wide">'+img('views','','角色三视图')+'</span>';
+const art=k=>({install:'<span class="thumb"><span class="zip" style="font-size:17px">Skill</span></span><i>→</i>'+img('cover'),views:demoFile('views')+'<i>→</i>'+img('views'),still:img('views')+'<i>→</i>'+img('cover'),gif:img('cover')+'<i>→</i><img alt="动图示范" src="ip-gif.gif">',video:img('views')+'<i>→</i>'+img('cover'),edit:img('before')+'<i>→</i>'+img('after')})[k];
 const figure=(picture,label)=>'<div class="guidepic">'+picture+'<b>'+label+'</b></div>';
 const stats=[['136','款模板'],['408','条提示词'],['272','张透明挂件']].map(x=>'<div class="stats"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
 const actual=k=>({install:stats,views:figure(img('views','art','手绘三视图'),'正面　·　正侧面　·　背面'),still:figure(img('cover'),'无字主封面')+figure(img('bubble','overlay'),'气泡挂件')+figure(img('seal','overlay'),'封面挂件'),gif:figure('<img src="ip-gif.gif" class="motion" alt="A01 示例完整循环 GIF">','整套预览 GIF')+figure(img('cover'),'无字主画参考'),video:figure('<video class="motion" playsinline muted loop autoplay preload="auto" controls src="ip-movie.mp4"></video>','3 秒视频演示')+figure(img('cover'),'无字主画参考'),edit:figure(img('before'),'修改前')+'<i class="bulb">→</i>'+figure(img('after'),'恢复完整取景')})[k];
 let id,meta,attached=false,timer;
-const refresh=()=>{let ok=by('input').value.trim().length>0;by('send').disabled=!attached||!ok;by('tip').textContent=!attached?'还没附文件':!ok?'请粘贴指令':'文件和文字已就绪';by('tip').classList.toggle('successNote',attached&&ok)};
+const refresh=()=>{let ok=by('input').value.trim().length>0;if(id==='install'){
+ by('send').disabled=!ok;by('tip').textContent=ok?'安装指令已就绪':'粘贴安装指令即可';by('tip').classList.toggle('successNote',ok);return
+ }by('send').disabled=!attached||!ok;by('tip').textContent=!attached?'还没附文件':!ok?'请粘贴指令':'文件和文字已就绪';by('tip').classList.toggle('successNote',attached&&ok)};
 function attach(x=true){
- attached=x;by('chip').hidden=!x;by('attach').classList.toggle('done',x);
+ if(id==='install'){
+  attached=true;by('chip').hidden=true;by('attach').classList.toggle('done',x);by('attach').querySelector('.plus').textContent=x?'✓':'↗';
+  by('add').hidden=true;if(x)by('input').focus({preventScroll:true});refresh();return;
+ }
+ by('add').hidden=false;attached=x;by('chip').hidden=!x;by('attach').classList.toggle('done',x);
  by('attach').querySelector('.plus').textContent=x?'✓':'＋';
  if(x){by('chip').innerHTML=demoFile(id)+'<span>'+meta.fields[2]+'</span><button id="del" aria-label="移除示例附件">×</button>';by('del').onclick=()=>attach(false)}
  by('add').textContent=x?'✓ 已附上':'＋ 附件';refresh();
@@ -88,7 +95,8 @@ function attach(x=true){
 function openPractice(k){
  clearTimeout(timer);id=ids.includes(k)?k:'install';meta=courses[id];by('pick').value=id;
  const [name,kind,file,sub,desc]=meta.fields;
- by('goal').textContent=desc;by('attach').innerHTML=demoFile(id)+'<div class="info"><b>'+file+'</b><small>'+sub+'</small></div><span class="plus">＋</span>';
+ by('readyTitle').textContent=id==='install'?'粘贴一条安装指令':'先附文件，再粘贴指令';
+ by('firstAction').textContent=id==='install'?'打开可生图的 Agent':'点一下，附上示例文件';by('sentFile').hidden=id==='install';by('attach').draggable=id!=='install';by('goal').textContent=desc;by('attach').innerHTML=demoFile(id)+'<div class="info"><b>'+file+'</b><small>'+sub+'</small></div><span class="plus">＋</span>';
  by('art').innerHTML=art(id);by('hintTxt').textContent=meta.prompt;by('hintTxt').scrollTop=0;by('copy').textContent='复制本段指令';
  by('example').replaceChildren();by('input').value='';by('reply').hidden=by('after').hidden=true;by('compose').hidden=by('welcome').hidden=false;
  by('attach').disabled=false;by('next').textContent=ids.indexOf(id)<ids.length-1?'下一步 · '+courses[ids[ids.indexOf(id)+1]].fields[0]+' →':'完成练习，返回教程';
@@ -97,7 +105,7 @@ function openPractice(k){
 const returnLink=()=>{let here=new URL(location.href);let off=here.searchParams.get('from');return '../'+(off==='local'?'微信红包封面工坊.html':off==='offline'?'红包小帮手.html':'index.html')+'#tutorial-'+('agent-'+id)};
 ids.forEach((k,i)=>{const o=document.createElement('option');o.value=k;o.textContent='0'+(i+1)+'　'+courses[k].fields[0];by('pick').append(o)});
 by('pick').onchange=()=>openPractice(by('pick').value);
-by('attach').onclick=by('add').onclick=()=>attach();by('attach').ondragstart=e=>e.dataTransfer.setData('text/plain','hb-demo-file');
+by('attach').onclick=by('add').onclick=()=>{if(id==='install'){openPractice('install')}attach()};by('attach').ondragstart=e=>e.dataTransfer.setData('text/plain','hb-demo-file');
 by('chat').ondragover=e=>{e.preventDefault();by('chat').classList.add('over')};
 by('chat').ondragleave=()=>by('chat').classList.remove('over');
 by('chat').ondrop=e=>{e.preventDefault();by('chat').classList.remove('over');if(e.dataTransfer.getData('text/plain')==='hb-demo-file')attach()};
