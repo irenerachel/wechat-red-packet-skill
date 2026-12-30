@@ -6,6 +6,12 @@
 
 用一张照片或已有的卡通形象，做一套自己的 2027 羊年微信红包。先生成角色三视图，再挑喜欢的画面，就可以让能生图的 Agent 按你的形象制作红包。
 
+**跟着动图做一遍**
+
+[安装 Skill](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-install) · [生成三视图](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-views) · [静态红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-still) · [GIF 红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-gif) · [视频红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-video) · [修改与导出](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-agent-edit)
+
+点网页右上角的「GIF 使用教程」也能找到这六章。点「去练习」可以试着附图、粘贴和发送。练习只显示示例回复，正式制作请回到自己的 Agent。
+
 **[下载全部提示词](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/hongbao-prompts.md)**　·　[更新记录](docs/releases/CHANGELOG.md)
 
 <p align="center">
@@ -23,7 +29,9 @@
 
 强烈推荐使用支持图片生成的 **Codex**。也可以使用已经支持图片生成和 Skill 的 Antigravity。制作视频还需要可用的视频模型，调用前请留意自己的额度。
 
-把下面这条指令发给 Agent。安装完成后，按应用提示刷新或新开对话。已安装可直接进入下一步。
+在首页点「复制安装指令」，回到能生成图片的 Agent，点对话框粘贴。Mac 按 `Command + V`，Windows 按 `Ctrl + V`，手机长按输入框选「粘贴」。看见完整的仓库地址和安装要求后，点发送箭头。这一步只发文字，Agent 会从 GitHub 安装 Skill。
+
+也可以直接复制下面这段。根据 Agent 的提示刷新或新开对话。已经装好就从第 02 步开始。
 
 ```text
 请从 GitHub 仓库 https://github.com/irenerachel/wechat-red-packet-skill 下载并安装「红包小帮手」。使用 main 分支，先检查根目录的 SKILL.md 和脚本，再将完整项目安装到当前 Agent 的个人 Skill 目录，文件夹命名为 wechat-red-packet。已有同名版本请先备份。安装后核对 136 款模板、三类提示词和 272 张挂件，并告诉我如何启动。
@@ -31,7 +39,7 @@
 
 ## 02　发照片，生成角色三视图
 
-把一张清晰的正面照片或已有的 IP 图发给同一个 Agent，再选下面一种画风。看清正面、正侧面和背面的人物比例、发型轮廓和颜色是否一致，确认后保存这张三视图。已有三视图可以跳过这一步。
+先选手绘或 3D 搪胶，点「复制三视图指令」。在 Agent 输入框旁点「＋」附一张清晰正面照或已有的 IP 图，粘贴对应指令，确认照片缩略图和文字都在，再一起发送。看清正面、正侧面和背面的人物比例、发型轮廓和颜色是否一致，确认后保存这张三视图。已有三视图可以跳过这一步。
 
 **手绘卡通**
 
@@ -50,9 +58,9 @@
 ## 03　选款，带上三视图一起发送
 
 - 打开[网页版](https://irenerachel.github.io/wechat-red-packet-skill/)或 Agent 给你的选款页。离线选款时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
-- 点红包看大图，点「复制提示词」直接复制这一款。要先看文字，点卡片上的「选择」，再切换静态图、GIF 或视频。
+- 先选「静态图」「GIF 红包」或「视频红包」，点红包看大图，再点「复制提示词」。要先看文字，点卡片上的「选择」，再切换静态图、GIF 或视频。
 - 批量制作时点「继续选款」，通过「使用所选」选择所需类型，复制整套指令或下载已选提示词。
-- **把复制的提示词和上一步生成的三视图一起发回同一个 Agent。** 想改祝福语、颜色或动作，直接补充在同一条消息里。
+- **把复制的提示词和上一步生成的三视图一起发回同一个 Agent。** 回到对话框，点「＋」附上三视图，粘贴指令。想改祝福语、颜色或动作，写在同一条消息里再发送。
 
 想先试一款，可以附上三视图，发送这句。
 
@@ -62,10 +70,10 @@
 
 ## 04　导入自己的图，调整裁剪
 
-1. 在完整版网页点「做自己的红包」。只下载了 Skill，也可双击 `assets/workshop.html` 进入工作区。
+1. 在网页点「做自己的红包」。手机先展开「上传素材」。已安装 Skill 也可双击 `assets/workshop.html` 进入工作区。
 2. 点「导入主封面」，拖动、缩放调整取景，再点「确认裁剪并使用」。视频可选择起点、时长和声音。
 3. 用气泡挂件和封面挂件旁的「＋ 上传」分别导入文件。检查聊天气泡、红包封面和领取详情，确认角色、挂件与边缘衔接自然，点开、收起时画面保持完整。
-4. 点「整套导出」，将结果保存到本机。若已拿到无字主画，也可用 `assets/linked.html` 按款号联动排版。
+4. 在「微信效果预览」检查开合，点「整套导出」，核对文件清单，再点「确认导出」。若已拿到无字主画，也可用 `assets/linked.html` 按款号联动排版。
 
 ## 05　分清预览文件和上传文件
 
@@ -85,7 +93,7 @@
 
 **照片要传到 GitHub 吗？** 不用。把照片发给你选择的 Agent。工作区的裁剪和素材导出在浏览器本地完成，关闭页面前请先保存成品。
 
-**没有生图或视频模型怎么办？** 仍可选款、复制提示词或用已有素材排版。生成全新的图片和视频需要相应工具。网页版和Skill不包含模型额度。
+**没有生图或视频模型怎么办？** 仍可选款、复制提示词或用已有素材排版。生成全新的图片和视频需要相应工具。网页版和 Skill不包含模型额度。
 
 **只想查看提示词？** 可以在网页多选后下载，也可以直接阅读[从照片到红包](assets/从照片到微信红包-通用提示词.md)、[136 款 GIF 提示词](assets/136款静图转GIF提示词.md)和[136 款视频提示词](assets/136款红包图生视频提示词.md)。
 
