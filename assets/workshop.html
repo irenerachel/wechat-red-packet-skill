@@ -12683,8 +12683,8 @@ const out=t=>1-Math.pow(1-t,3),soft=t=>t*t*(3-2*t);
 function arcPath(g,top){
  g.beginPath();g.moveTo(-40,1260);g.bezierCurveTo(260,1436,793,1436,1093,1260);g.lineTo(1093,top?-25:1800);g.lineTo(-40,top?-25:1800);g.closePath()
 }
-function peel(layers,nick,wish,pend){
- const cover=openCanvas(layers,nick,wish,pend,false),receipt=detailCanvas(layers,nick,wish,false);
+function peel(layers,nick,wish,pend,receiptLayers=layers){
+ const cover=openCanvas(layers,nick,wish,pend,false),receipt=detailCanvas(receiptLayers,nick,wish,false);
  
  return (g,t)=>{
  const apart=out(clamp((t-.32)/.68,0,1));
@@ -12699,12 +12699,12 @@ function peel(layers,nick,wish,pend){
  }
 }
 function receiptDraw(g,images,name,wish,progress){const a=detailCanvas(images,name,wish,progress),w=1746*a.width/a.height;g.drawImage(a,(1053-w)/2,0,w,1746)}
-function stepFrame(canvas,layer,name,wish,pend,from,to,paint,finish){
+function stepFrame(canvas,layer,name,wish,pend,from,to,paint,finish,receiptLayers=layer){
  if(to==='opening')return;
  if(from==='open'&&to==='small'||(from==='small'||from==='tall')&&to==='open'){
-  const draw=peel(layer,name,wish,pend);tween(canvas,520,v=>paint(g=>draw(g,to==='small'?v:1-v)),finish)
+  const draw=peel(layer,name,wish,pend,receiptLayers);tween(canvas,520,v=>paint(g=>draw(g,to==='small'?v:1-v)),finish)
  }else if(from==='small'&&to==='tall'||from==='tall'&&to==='small'){
-  tween(canvas,320,v=>paint(g=>receiptDraw(g,layer,name,wish,to==='tall'?soft(v):1-soft(v))),finish)
+  tween(canvas,320,v=>paint(g=>receiptDraw(g,receiptLayers,name,wish,to==='tall'?soft(v):1-soft(v))),finish)
  }else if(from==='chat'&&to==='open'){
   const sealed=openCanvas(layer,name,wish,pend);
   tween(canvas,300,t=>paint(g=>{let z=out(t);g.save();g.globalAlpha=z;g.drawImage(sealed,0,0);g.restore()}),finish)
@@ -12717,7 +12717,7 @@ function editorTransition(next){
  let dim=ctx(preview),start=performance.now();
  const paint=draw=>{dim.save();dim.fillStyle=prev==='tall'||next==='tall'?'#fff':'#403432';dim.fillRect(0,0,900,1380);
  const z=(next==='open'||prev==='open')?0:1;const open=mix(742/1053,1380/1746,z);dim.translate((900-1053*open)/2,19*(1-z));dim.scale(open,open);draw(dim);dim.restore()};
- stepFrame(preview,imgs,u,w,use,prev,next,paint,outside)
+ stepFrame(preview,imgs,u,w,use,prev,next,paint,outside,window.wxStudio?.receipt39(imgs)||imgs)
 }
 function editorClick(ev){
  if(motion.has(preview))return;
@@ -13628,7 +13628,13 @@ window.wxStudio=(()=>{
  }
  async function confirm(){
    if(!draft||$('cConfirm27').disabled)return;
+   
    const a=draft,k=a.k,btn=$('cConfirm27'),old=btn.textContent;
+   const same39=!!a.prev&&a.src===a.prev.src&&a.owner===cur;
+   if(same39&&memo(a)===memo(a.prev)&&(k!==5||a.prev.caption===$('cCaption27').value.trim().slice(0,40))){
+     cancel();return
+   }
+ 
    btn.disabled=true;btn.textContent='正在应用…';play(false);$('cErr27').hidden=true;
    try{
     const fr=await a.src.frame(sourceTime(a,0));if(a!==draft)return;
@@ -13658,11 +13664,21 @@ window.wxStudio=(()=>{
     if(k===0){
       cur.name=cleanName(a.src.file.name.replace(/\.[^.]+$/,''));cur.im=ref;
       const seed={id:cur.id,name:cur.name,image:pic,style:'none',wish:$('wish').value};cur.seed=seed;
-      const v=fresh(seed);cur.v[0]=v[0];cur.v[1]=v[1];cur.initial[0]={...v[0]};cur.initial[1]={...v[1]};
-      for(const i of [2,3])if(!s[K[i]]){cur.v[i]=v[i];cur.initial[i]={...v[i]}}
+      
+   if(!same39){
+     const v=fresh(seed);cur.v[0]=v[0];cur.v[1]=v[1];cur.initial[0]={...v[0]};cur.initial[1]={...v[1]};
+     for(const i of [2,3])if(!s[K[i]]){cur.v[i]=v[i];cur.initial[i]={...v[i]}}
+   }
+ 
       s.empty=false
     }else if(isMark(k)){
-      cur.v[k]={style:'custom',custom:still,part:'full',x:0,y:0,z:100,lower:false};cur.initial[k]={...cur.v[k]};$('showPend').checked=true
+      
+   if(same39&&cur.v[k].style==='custom'){
+     cur.v[k]={...cur.v[k],custom:still};cur.initial[k]={...cur.initial[k],custom:still}
+   }else{
+     cur.v[k]={style:'custom',custom:still,part:'full',x:0,y:0,z:100,lower:false};cur.initial[k]={...cur.v[k]};$('showPend').checked=true
+   }
+ 
     }
     if(k===5&&prev&&s.story.includes(prev))s.story[s.story.indexOf(prev)]=a;
     else if(k===5)s.story.push(a);
@@ -13679,9 +13695,7 @@ window.wxStudio=(()=>{
    return a
  }
  function layers(cin){
-    const a=scene==='detail'&&data(cur)?.detail;
-    if(!a)return cin;
-    const out=cin.slice();out[0]=a.poster;return out
+    return scene==='detail'?receipt39(cin):cin
  }
  function animateAssets(o=cur){
    const arr=[chosen(0,o),chosen(3,o),chosen(4,o)];return arr.filter(isMoving)
@@ -13738,7 +13752,16 @@ window.wxStudio=(()=>{
     if(mp&&(c.width!==dim(a)[0]||c.height!==dim(a)[1])){const d=cv(...dim(a));ctx(d).drawImage(c,0,0,d.width,d.height);return d}
     return c
  }
- let lastDraw=0,scheduled=0;
+ 
+   let lastDraw=0,scheduled=0,detailFrame39=null;
+   function receipt39(cin){
+     const a=data(cur)?.detail;
+     if(!a)return cin;
+     const out=cin.slice();
+     out[0]=detailFrame39?.owner===cur&&detailFrame39.asset===a&&detailFrame39.token===stamp?detailFrame39.frame:a.poster;
+     return out
+   }
+ 
  function scheduleMovie(){if(!scheduled)scheduled=requestAnimationFrame(pulse)}
  async function pulse(t){
     scheduled=0;if(top()||!cur||!previewOn||!animateAssets().length)return;
@@ -13754,7 +13777,10 @@ window.wxStudio=(()=>{
       if(isMoving(m)){base[0]=await draw(m);if(mode==='chat')base[1]=chatLayer(base[0],o.v[1])}
       if(mode==='open'&&isMoving(g))base[3]=await draw(g);
       if(o!==cur||mode!==scene||token!==stamp||busy||motion.has(preview)||!previewOn||top()||dlg.open)return;
-      const pane=sceneCanvas(base,scene,nick(),wish(),$('showPend').checked,detailOpen);ctx(preview).drawImage(pane,0,0)
+      
+    if(mode==='detail'&&s.detail&&isMoving(m))detailFrame39={owner:o,asset:m,token,frame:base[0]};
+    const pane=sceneCanvas(base,scene,nick(),wish(),$('showPend').checked,detailOpen);ctx(preview).drawImage(pane,0,0)
+ 
     }catch(e){if(o===cur&&e.name!=='AbortError'){previewOn=false;error(e)}}finally{animBusy=false;scheduleMovie()}
  }
  function motionCheck(i){
@@ -13895,7 +13921,7 @@ window.wxStudio=(()=>{
    working.oncancel=e=>{e.preventDefault();$('uStop27').click()};
    showRefresh()
  }
- return {wire,open,select,enter,refresh:showRefresh,layers,motionCheck}
+ return {wire,open,select,enter,refresh:showRefresh,layers,receipt39,motionCheck}
 })();
 
 ;init().then(async()=>{drawEdition();window.wxStudio.wire();await window.wxStudio.enter();document.documentElement.dataset.studioReady="true"}).catch(alertError);
