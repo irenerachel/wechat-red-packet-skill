@@ -1,8 +1,12 @@
 # 红包小帮手
 
+## [打开红包小帮手网页版 ↗](https://irenerachel.github.io/wechat-red-packet-skill/)
+
+直接打开就能看 136 款红包，手机和电脑都能用，无需登录 GitHub。想先逛逛，点一款红包试试开合。想换成自己的 IP，跟着下面五步做。
+
 用一张照片或已有的卡通形象，做一套自己的 2027 羊年微信红包。先生成角色三视图，再挑喜欢的画面，就可以让能生图的 Agent 按你的形象制作红包。
 
-**[下载 Skill 安装包](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/wechat-red-packet.zip)**　·　[查看全部下载](https://github.com/irenerachel/wechat-red-packet-skill/releases)　·　[已有三视图，直接去选款](#choose)
+**[下载 Skill 安装包](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/wechat-red-packet.zip)**　·　[完整离线版（1.69 GB）](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/hongbao-helper-offline.zip)　·　[下载全部提示词](https://github.com/irenerachel/wechat-red-packet-skill/releases/download/v1.0.0/hongbao-prompts.md)　·　[更新记录](docs/releases/CHANGELOG.md)
 
 <p align="center">
   <img src="docs/examples/A01.gif" width="23%" alt="A01 开门见喜">
@@ -47,7 +51,7 @@
 
 ## 03　选款，带上三视图一起发送
 
-- 打开 Agent 给你的选款页。手动打开时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
+- 打开[网页版](https://irenerachel.github.io/wechat-red-packet-skill/)或 Agent 给你的选款页。离线选款时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
 - 点卡片右上角的「＋ 选择」。按钮变成「✓ 已选」后，可继续选择其他款，再点一次就能取消。
 - 点「提示词」或「使用所选」，勾选静态红包、GIF 红包或视频红包。点「复制整套指令」，多款也可以下载指令 TXT。
 - **把复制的提示词和上一步生成的三视图一起发回同一个 Agent。** 想改祝福语、颜色或动作，直接补充在同一条消息里。
@@ -77,7 +81,9 @@
 
 ## 常见问题
 
-**怎么直接看示例？** 完整离线包全部解压后打开 `红包小帮手.html`。网页和「动态素材」「视频红包」文件夹要放在一起。网页的示例下载保留演示形象，用自己的三视图重新生成即可换成自己的 IP。
+**怎么查看新版内容？** 点网页标题旁的版本号即可查看更新记录。在长列表中，点右下角的向上箭头就能回到顶部，已选的款式会保留。
+
+**怎么直接看示例？** 打开[网页版](https://irenerachel.github.io/wechat-red-packet-skill/)即可。需要离线使用时，把完整离线包全部解压后打开 `红包小帮手.html`。网页和「动态素材」「视频红包」文件夹要放在一起。网页的示例下载保留演示形象，用自己的三视图重新生成即可换成自己的 IP。
 
 **照片要传到 GitHub 吗？** 不用。把照片发给你选择的 Agent。工作区的裁剪和素材导出在浏览器本地完成，关闭页面前请先保存成品。
 
