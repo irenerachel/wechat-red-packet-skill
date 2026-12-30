@@ -144,7 +144,12 @@ function exit(){if(parent!==window)parent.postMessage('hb27-return','*');else lo
 for(const [i,k] of ids.entries()){const opt=document.createElement('option');opt.value=k;opt.textContent='0'+(i+1)+'　'+data[k].fields[0];$('pick').append(opt)}
 $('pick').onchange=()=>start($('pick').value);$('attach').onclick=()=>attach();$('del').onclick=()=>attach(false);
 $('fill').onclick=()=>{input.value=data[id].prompt;refresh();input.focus({preventScroll:true});input.scrollTop=0};
-input.oninput=input.onfocus=input.onblur=refresh;input.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}};
+input.oninput=refresh;
+input.onfocus=input.onblur=()=>{
+ // 只更新录屏时的键位提示。点发送时保持输入框高度和容器滚动位置。
+ $('keys').hidden=!capture||!!input.value.trim()||document.activeElement!==input;
+};
+input.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}};
 $('send').onclick=send;$('return').onclick=exit;$('again').onclick=$('reset').onclick=()=>start(id);
 $('next').onclick=()=>ids.at(-1)===id?exit():start(ids[ids.indexOf(id)+1]);window.onresize=refresh;
 start(q.get('lesson'));document.documentElement.dataset.ready='true';
