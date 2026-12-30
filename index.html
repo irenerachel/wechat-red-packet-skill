@@ -2313,7 +2313,10 @@ body #edZoom .zoomTop{margin-inline:-5px!important}
 @media(prefers-reduced-motion:reduce){#edZoom #edView[data-wait27]::before{animation:none}}
 @media(max-width:380px){#edZoom #edView[data-wait27]::before{display:none}}
 </style>
-<style id="yearStyle27">.wx-loop[data-year-movie]::after{display:none!important;content:none!important}
+<style id="yearStyle27">
+/* 拆红包视频先到时，保留原静态气泡，动态底图就绪后再交接。 */
+body #edZoom[open] #edBig.wx-filming[data-frame=both][data-year-view=movie]:not(.yearChatReady27)>canvas:first-child:not([aria-busy=true]){opacity:1!important;clip-path:inset(76.29% 0 0)!important}
+.wx-loop[data-year-movie]::after{display:none!important;content:none!important}
 body.isEdition #edition #edgrid .edpic.wx-filming.yearChatReady27>canvas:first-child:not([aria-busy=true]),body #edZoom #edBig.wx-filming.yearChatReady27>canvas:first-child:not([aria-busy=true]){opacity:0!important;clip-path:none!important}
 body #edZoom #edBig[data-year-view=movie][data-frame=both]>canvas:first-child{height:var(--height)!important;max-height:none!important;width:auto!important}
 .wx-loop[data-year-movie]>.yearChat27{position:absolute;inset:76.2931034483% 0 0;display:none;pointer-events:none}
@@ -21271,8 +21274,23 @@ const year27=(function yearRuntime(index) {
   $('motionKit').querySelector('b').textContent='下载微信动态素材包'
  }
  // 将挂件原图和动图放在同一槽位。切换时只替换槽位中的图片，主画和固定界面永远不重挂。
+ const webCover121=new WeakMap();
+ async function coverForChat121(art,it){
+  const src=art?.files?.[0]?.blob;
+  if(!src)return readImage(it.image);
+  if(!webCover121.has(art)){
+   const local=URL.createObjectURL(src);
+   const img=readImage(local).finally(()=>URL.revokeObjectURL(local));
+   webCover121.set(art,img);
+   img.catch(()=>webCover121.delete(art))
+  }
+  return webCover121.get(art)
+ }
  function filmLayers(r,current) {
   const it=r.it,meta=index[it.id],controller=new AbortController(),urls=[],slots=[];
+  // 复用本款通过尺寸和校验检查的源文件。切换款式后不再写入旧节点。
+  const original121=galleryArt.get(it.id)||(r.area===$('edBig')?galleryOriginal(it):null);
+  const shared121=original121?original121.catch(()=>null):null;
   let playing=false;
   const alive=()=>current()&&!controller.signal.aborted;
   const update=slot=>{
@@ -21288,7 +21306,14 @@ const year27=(function yearRuntime(index) {
    slot.node.className='yearMark27';slot.node.dataset.part=slotName;
    const img=new Image();img.alt='';img.draggable=false;img.decoding='async';
    // 即使动图先到，暂停也立即切回静图节点，避免慢加载时仍显示播放中的挂件。
-   slot.still=img;img.onload=()=>update(slot);img.src=meta.files[slotName];
+   slot.still=img;img.onload=()=>update(slot);
+   if(!shared121)img.src=meta.files[slotName];
+   else shared121.then(art=>{
+    if(!alive())return;
+    const src=art?.files?.[slotName==='tag'?2:3]?.blob;
+    if(!src){img.src=meta.files[slotName];return}
+    const url=URL.createObjectURL(src);urls.push(url);img.src=url
+   }).catch(()=>{if(alive())img.src=meta.files[slotName]});
    slots.push(slot);host.append(slot.node);
    // 读取和解码在主视频之外异步进行。文件缺失或损坏时保留该款的透明静图。
    get(it.id,slotName+'Gif',controller.signal).then(async blob=>{
@@ -21301,7 +21326,9 @@ const year27=(function yearRuntime(index) {
    }).catch(()=>{if(alive()){slot.gif=null;update(slot)}});
   }
   async function chat(){
-   const image=await readImage(it.image);
+   const art=shared121&&await shared121;
+   if(!alive())return;
+   const image=await coverForChat121(art,it);
    if(!alive())return;
    const pic=bubblePicture(image,it),body=bubbleCanvas([null,pic],it.wish,false);
    const box=document.createElement('span');box.className='yearChat27';
