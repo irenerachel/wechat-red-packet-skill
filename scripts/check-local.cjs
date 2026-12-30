@@ -17,7 +17,7 @@ function png(fileName,w,h){
 }
 function check(){
  const book=json('assets/catalog.json'),notes=json('docs/releases/更新记录.json'),version=notes[0].版本;
- assert.equal(version,'1.2.1');assert.equal(book.version,version);
+ assert.equal(version,'1.2.2');assert.equal(book.version,version);
  assert.equal(book.count,144);assert.equal(book.items.length,book.count);
  const ids=book.items.map(x=>x.id);
  assert.equal(new Set(ids).size,book.count);assert.equal(new Set(book.items.map(x=>x.series)).size,21);

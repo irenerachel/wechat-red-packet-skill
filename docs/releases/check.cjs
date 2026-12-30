@@ -20,12 +20,36 @@ function data(html, key) {
   ensure(end > start, '无法读取 ' + key);
   return JSON.parse(html.slice(start, end));
 }
-function check(buf) {
+// 1.2.2 起，网页可将长文本按句去重，单独存为同源 JSON。原封装仍可直接核对。
+function readPrompts(html, paths, cards, prompts, plans) {
+  if(!html.includes('window.wxPromptDataURL122='))return;
+  const url=data(html,'window.wxPromptDataURL122=');
+  ensure(/^speed\/prompts-[0-9a-f]{16}\.json$/.test(url),'提示词文件路径不正确');
+  const bytes=fs.readFileSync(path.join(paths.dir,url)),sum=sha(bytes);
+  ensure(url==='speed/prompts-'+sum.slice(0,16)+'.json' && html.includes('window.wxPromptDataURL122,"'+sum+'",'+bytes.length+')'),'提示词文件版本不匹配');
+  const d=JSON.parse(bytes.toString('utf8'));
+  ensure(d.version===1 && Array.isArray(d.parts)&&d.parts.every(x=>typeof x==='string')&&d.prompts&&Object.keys(d.prompts).length===cards.length,'提示词索引有误');
+  const text=(id,k)=>{
+    const list=d.prompts[id]?.[k];
+    ensure(Array.isArray(list)&&list.length&&list.every(n=>Number.isSafeInteger(n)&&n>=0&&n<d.parts.length),id+' 缺少 '+k);
+    const out=list.map(n=>d.parts[n]).join('');
+    ensure(out.trim().length,id+' 文本为空 '+k);return out
+  };
+  for(const {id} of cards) {
+    ensure(prompts[id]&&plans[id],id+' 缺少元数据');
+    for(const k of ['still','gif','video'])prompts[id][k]=text(id,k);
+    plans[id].prompt=prompts[id].video;
+    for(const k of ['base','motion'])text(id,k)
+  }
+  paths.check.push({url,bytes});
+}
+function check(buf,paths={dir:process.cwd(),check:[]}) {
   const html = buf.toString('utf8').replace(/\r\n/g, '\n');
   const catalog = JSON.parse(read('assets/catalog.json'));
   const cards = data(html, 'const BUNDLE=');
   const {commands, prompts} = data(html, 'window.WX27=');
   const plans = data(html, 'window.WXFilmPlans=');
+  readPrompts(html,paths,cards,prompts,plans);
   const rows = catalog.items;
   ensure(rows.length && rows.length === catalog.count && new Set(rows.map(x => x.id)).size === rows.length, '目录计数或款号重复');
   for (const list of [cards, Object.keys(prompts), Object.keys(plans)]) {
@@ -63,12 +87,18 @@ function run(args) {
   ensure(files.length === 1 && !files[0].startsWith('-'), '用法  node docs/releases/check.cjs ../site/index.html [--live]');
   const file = path.resolve(files[0]);
   const buf = fs.readFileSync(file);
-  check(buf);
+  const paths={dir:path.dirname(file),check:[]};
+  check(buf,paths);
   if (!args.includes('--live')) return;
   const host = fs.readFileSync(path.join(path.dirname(file), 'CNAME'), 'utf8').trim();
   ensure(host === new URL(site).hostname, '待发布目录中的 CNAME 与正式域名不一致');
   const live = execFileSync('curl', ['-q', '--proto', '=https', '-fsS', '--compressed', '--connect-timeout', '20', '--max-time', '180', '--retry', '1', site], {maxBuffer: 48 * 1024 * 1024});
   ensure(buf.equals(live), '正式首页和待发布版本不同，请核对 gh-pages 构建进度和缓存。本地 ' + sha(buf) + '，线上 ' + sha(live));
+  for(const {url,bytes} of paths.check){
+    const online=execFileSync('curl',['-q','--proto','=https','-fsS','--compressed','--connect-timeout','20','--max-time','180','--retry','2',site+url],{maxBuffer:8*1024*1024});
+    ensure(bytes.equals(online),'线上提示词与本地不符 '+url);
+    console.log(url+' 线上提示词一致 · SHA-256 '+sha(online))
+  }
   console.log(site + ' 正式首页一致 · SHA-256 ' + sha(live));
 }
 if (require.main === module) {
@@ -76,3 +106,4 @@ if (require.main === module) {
   catch (err) { console.error('同步校验未通过 · ' + err.message); process.exitCode = 1; }
 }
 module.exports = check;
+
