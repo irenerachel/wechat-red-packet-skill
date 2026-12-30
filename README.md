@@ -1,6 +1,6 @@
 # 红包小帮手
 
-## [打开红包小帮手网页版 ↗](https://irenerachel.github.io/wechat-red-packet-skill/)
+## [打开红包小帮手网页版 ↗](https://hongbao.azhenai.cn/)
 
 直接打开就能看 136 款红包，手机和电脑都能用，无需登录 GitHub。想先逛逛，点一款红包试试开合。想换成自己的 IP，跟着下面五步做。
 
@@ -8,7 +8,7 @@
 
 **跟着动图做一遍**
 
-[安装 Skill](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-install) · [生成三视图](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-views) · [静态红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-still) · [GIF 红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-gif) · [视频红包](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-video) · [修改与导出](https://irenerachel.github.io/wechat-red-packet-skill/?v=agent111#tutorial-agent-edit)
+[安装 Skill](https://hongbao.azhenai.cn/?v=agent111#tutorial-install) · [生成三视图](https://hongbao.azhenai.cn/?v=agent111#tutorial-views) · [静态红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-still) · [GIF 红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-gif) · [视频红包](https://hongbao.azhenai.cn/?v=agent111#tutorial-video) · [修改与导出](https://hongbao.azhenai.cn/?v=agent111#tutorial-agent-edit)
 
 点网页右上角的「GIF 使用教程」也能找到这六章。点「去练习」可以试着附图、粘贴和发送。练习只显示示例回复，正式制作请回到自己的 Agent。
 
@@ -57,7 +57,7 @@
 
 ## 03　选款，带上三视图一起发送
 
-- 打开[网页版](https://irenerachel.github.io/wechat-red-packet-skill/)或 Agent 给你的选款页。离线选款时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
+- 打开[网页版](https://hongbao.azhenai.cn/)或 Agent 给你的选款页。离线选款时，双击安装目录中的 `assets/selector.html`。第一次可以先看带星标的 A、H、M、T 四组。
 - 先选「静态图」「GIF 红包」或「视频红包」，点红包看大图，再点「复制提示词」。要先看文字，点卡片上的「选择」，再切换静态图、GIF 或视频。
 - 批量制作时点「继续选款」，通过「使用所选」选择所需类型，复制整套指令或下载已选提示词。
 - **把复制的提示词和上一步生成的三视图一起发回同一个 Agent。** 回到对话框，点「＋」附上三视图，粘贴指令。想改祝福语、颜色或动作，写在同一条消息里再发送。
@@ -89,7 +89,7 @@
 
 **怎么查看新版内容？** 点网页标题旁的版本号即可查看更新记录。在长列表中，点右下角的向上箭头就能回到顶部，已选的款式会保留。
 
-**怎么直接看示例？** 打开[网页版](https://irenerachel.github.io/wechat-red-packet-skill/)即可。网页的示例下载保留演示形象，用自己的三视图重新生成即可换成自己的 IP。
+**怎么直接看示例？** 打开[网页版](https://hongbao.azhenai.cn/)即可。网页的示例下载保留演示形象，用自己的三视图重新生成即可换成自己的 IP。
 
 **照片要传到 GitHub 吗？** 不用。把照片发给你选择的 Agent。工作区的裁剪和素材导出在浏览器本地完成，关闭页面前请先保存成品。
 
